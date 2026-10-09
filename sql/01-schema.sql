@@ -43,11 +43,25 @@ CREATE TABLE dbo.Coupon (
  MinimumAmount decimal(10,2) NOT NULL, DiscountAmount decimal(10,2) NOT NULL,
  StartsAt datetime2(0) NOT NULL, ExpiresAt datetime2(0) NOT NULL
 );
+CREATE TABLE dbo.Promotion (
+ PromotionID int NOT NULL PRIMARY KEY, PromotionCode varchar(20) NOT NULL UNIQUE,
+ PromotionName nvarchar(60) NOT NULL, PromotionType varchar(20) NOT NULL,
+ ProductID int NULL REFERENCES dbo.Product(ProductID), DiscountRate decimal(5,4) NULL,
+ StartsAt datetime2(0) NOT NULL, ExpiresAt datetime2(0) NOT NULL, IsActive bit NOT NULL DEFAULT 1
+);
 CREATE TABLE dbo.MemberCoupon (
  MemberCouponID int NOT NULL PRIMARY KEY, MemberID int NOT NULL REFERENCES dbo.Member(MemberID),
  CouponID int NOT NULL REFERENCES dbo.Coupon(CouponID), Status varchar(12) NOT NULL DEFAULT 'AVAILABLE',
  UNIQUE(MemberID, CouponID), UNIQUE(MemberCouponID, MemberID)
 );
+CREATE TABLE dbo.RechargeRecord (
+ RechargeID int NOT NULL PRIMARY KEY, RechargeNo varchar(30) NOT NULL UNIQUE,
+ MemberID int NOT NULL REFERENCES dbo.Member(MemberID), PromotionID int NULL REFERENCES dbo.Promotion(PromotionID),
+ PrincipalAmount decimal(10,2) NOT NULL, BonusAmount decimal(10,2) NOT NULL DEFAULT 0,
+ Status varchar(12) NOT NULL DEFAULT 'PENDING', ExternalReferenceNo varchar(60) NULL,
+ RequestedAt datetime2(0) NOT NULL DEFAULT SYSDATETIME(), ConfirmedAt datetime2(0) NULL
+);
+CREATE UNIQUE INDEX UX_Recharge_ExternalReference ON dbo.RechargeRecord(ExternalReferenceNo) WHERE ExternalReferenceNo IS NOT NULL;
 CREATE TABLE dbo.SalesOrder (
  OrderID int NOT NULL PRIMARY KEY, OrderNo varchar(30) NOT NULL UNIQUE,
  MemberID int NULL REFERENCES dbo.Member(MemberID), EmployeeID int NULL REFERENCES dbo.Employee(EmployeeID),
@@ -66,8 +80,14 @@ CREATE TABLE dbo.OrderItem (
  OrderID int NOT NULL REFERENCES dbo.SalesOrder(OrderID), LineNumber int NOT NULL,
  ProductID int NOT NULL REFERENCES dbo.Product(ProductID), ProductName nvarchar(60) NOT NULL,
  CupSize nvarchar(10) NOT NULL, Quantity int NOT NULL, UnitPrice decimal(10,2) NOT NULL,
- Sugar nvarchar(10) NOT NULL, Temperature nvarchar(10) NOT NULL,
+ IsGift bit NOT NULL DEFAULT 0, Sugar nvarchar(10) NOT NULL, Temperature nvarchar(10) NOT NULL,
  LineAmount AS (Quantity * UnitPrice) PERSISTED, PRIMARY KEY(OrderID, LineNumber)
+);
+CREATE TABLE dbo.OrderPromotionUsage (
+ OrderID int NOT NULL PRIMARY KEY REFERENCES dbo.SalesOrder(OrderID),
+ PromotionID int NULL REFERENCES dbo.Promotion(PromotionID), MemberCouponID int NULL REFERENCES dbo.MemberCoupon(MemberCouponID),
+ SourceType varchar(12) NOT NULL, PromotionNameSnapshot nvarchar(60) NOT NULL,
+ DiscountAmount decimal(10,2) NOT NULL, AppliedAt datetime2(0) NOT NULL DEFAULT SYSDATETIME()
 );
 CREATE TABLE dbo.Payment (
  PaymentID int NOT NULL PRIMARY KEY, OrderID int NOT NULL REFERENCES dbo.SalesOrder(OrderID),
@@ -81,13 +101,23 @@ CREATE TABLE dbo.WalletLedger (
  WalletID int NOT NULL PRIMARY KEY, MemberID int NOT NULL REFERENCES dbo.Member(MemberID),
  Kind varchar(10) NOT NULL, Delta decimal(10,2) NOT NULL,
  OrderID int NULL REFERENCES dbo.SalesOrder(OrderID),
+ RechargeID int NULL REFERENCES dbo.RechargeRecord(RechargeID), FundingType varchar(12) NOT NULL DEFAULT 'PRINCIPAL',
  ReferenceNo varchar(60) NOT NULL UNIQUE, CreatedAt datetime2(0) NOT NULL DEFAULT SYSDATETIME()
+);
+CREATE TABLE dbo.PointExchange (
+ ExchangeID int NOT NULL PRIMARY KEY, ExchangeNo varchar(30) NOT NULL UNIQUE,
+ MemberID int NOT NULL REFERENCES dbo.Member(MemberID), CouponID int NOT NULL REFERENCES dbo.Coupon(CouponID),
+ MemberCouponID int NOT NULL REFERENCES dbo.MemberCoupon(MemberCouponID), PointsCost int NOT NULL,
+ Status varchar(12) NOT NULL DEFAULT 'SUCCESS', ExchangedAt datetime2(0) NOT NULL DEFAULT SYSDATETIME()
 );
 CREATE TABLE dbo.PointLedger (
  PointID int NOT NULL PRIMARY KEY, MemberID int NOT NULL REFERENCES dbo.Member(MemberID),
- OrderID int NOT NULL REFERENCES dbo.SalesOrder(OrderID), Kind varchar(10) NOT NULL,
- Delta int NOT NULL, UNIQUE(OrderID, Kind)
+ OrderID int NULL REFERENCES dbo.SalesOrder(OrderID), ExchangeID int NULL REFERENCES dbo.PointExchange(ExchangeID), Kind varchar(12) NOT NULL,
+ Delta int NOT NULL
 );
+-- SQL Server的普通UNIQUE约束会把多个NULL组合视为重复；仅对实际关联的订单/兑换做幂等校验。
+CREATE UNIQUE INDEX UX_PointLedger_OrderKind ON dbo.PointLedger(OrderID, Kind) WHERE OrderID IS NOT NULL;
+CREATE UNIQUE INDEX UX_PointLedger_ExchangeKind ON dbo.PointLedger(ExchangeID, Kind) WHERE ExchangeID IS NOT NULL;
 CREATE TABLE dbo.Delivery (
  OrderID int NOT NULL PRIMARY KEY REFERENCES dbo.SalesOrder(OrderID),
  Recipient nvarchar(40) NOT NULL, Phone varchar(20) NOT NULL, Address nvarchar(200) NOT NULL,
@@ -100,6 +130,12 @@ CREATE TABLE dbo.StockMovement (
  OrderID int NULL REFERENCES dbo.SalesOrder(OrderID),
  EmployeeID int NOT NULL REFERENCES dbo.Employee(EmployeeID), Note nvarchar(200) NOT NULL,
  CreatedAt datetime2(0) NOT NULL DEFAULT SYSDATETIME()
+);
+CREATE TABLE dbo.StockReservation (
+ ReservationID int NOT NULL PRIMARY KEY, OrderID int NOT NULL REFERENCES dbo.SalesOrder(OrderID),
+ IngredientID int NOT NULL REFERENCES dbo.Ingredient(IngredientID), ReservedQuantity decimal(12,3) NOT NULL,
+ Status varchar(12) NOT NULL DEFAULT 'RESERVED', ReservedAt datetime2(0) NOT NULL DEFAULT SYSDATETIME(),
+ ReleasedAt datetime2(0) NULL, UNIQUE(OrderID, IngredientID)
 );
 COMMIT;
 GO

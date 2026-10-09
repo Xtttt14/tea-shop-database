@@ -1,0 +1,48 @@
+﻿已将数据库上下文更改为 "TeaShopVerify_20261003_131319_A"。
+Step                  DemoRows   
+--------------------- -----------
+PRODUCT BEFORE INSERT           0
+ProductID   ProductCode          ProductName                                                  CupSize    Price        IsActive
+----------- -------------------- ------------------------------------------------------------ ---------- ------------ --------
+        900 DEMO-TEMP            演示商品                                                         中杯                15.00        1
+Step                 ProductID   Price       
+-------------------- ----------- ------------
+PRODUCT AFTER UPDATE         900        16.00
+Step                 DemoRows   
+-------------------- -----------
+PRODUCT AFTER DELETE           0
+PASS: product CRUD
+IngredientID IngredientName                                               Unit       OnHand         Reserved       Available      
+------------ ------------------------------------------------------------ ---------- -------------- -------------- ---------------
+           1 茶汤                                                           毫升               9100.000           .000        9100.000
+PASS: stock receipt rollback
+Step                DemoRows   
+------------------- -----------
+STOCK BEFORE INSERT           0
+Step               IngredientID OnHand         Reserved      
+------------------ ------------ -------------- --------------
+STOCK AFTER INSERT          990           .000           .000
+Step               IngredientID OnHand         Reserved      
+------------------ ------------ -------------- --------------
+STOCK AFTER UPDATE          990        100.000           .000
+Step               DemoRows   
+------------------ -----------
+STOCK AFTER DELETE           0
+PASS: stock INSERT SELECT UPDATE DELETE, rolled back
+Step                DemoRows   
+------------------- -----------
+ORDER BEFORE INSERT           0
+Step               OrderID     Status           Quantity    LineAmount              Payable       
+------------------ ----------- ---------------- ----------- ----------------------- --------------
+ORDER AFTER INSERT         990 PENDING                    1                   12.00          12.00
+Step               OrderID     Quantity    LineAmount              Payable       
+------------------ ----------- ----------- ----------------------- --------------
+ORDER AFTER UPDATE         990           2                   24.00          24.00
+Step               DemoRows   
+------------------ -----------
+ORDER AFTER DELETE           0
+PASS: order and detail INSERT SELECT UPDATE DELETE, rolled back
+OrderID     OrderNo                        Channel    Fulfillment Status           GoodsAmount  DiscountAmount DeliveryFee  Payable       
+----------- ------------------------------ ---------- ----------- ---------------- ------------ -------------- ------------ --------------
+        900 DEMO-CRUD-ORDER                ONLINE     PICKUP      COMPLETED               18.00            .00          .00          18.00
+PASS: complete order / stock / payment / points flow, rolled back

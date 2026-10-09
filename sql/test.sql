@@ -11,14 +11,22 @@ GO
 SET NOCOUNT ON;
 SET XACT_ABORT OFF;
 -- Assertions are executable; failures cause sqlcmd -b to exit nonzero.
+IF (SELECT COUNT(*) FROM sys.tables WHERE schema_id=SCHEMA_ID('dbo'))<>20 THROW 51200,'Table count',1;
+IF (SELECT COUNT(*) FROM sys.views WHERE schema_id=SCHEMA_ID('dbo'))<>10 THROW 51200,'View count',1;
+IF (SELECT COUNT(*) FROM sys.database_principals WHERE type='R' AND name LIKE 'tea[_]%')<>7 THROW 51200,'Role count',1;
 IF (SELECT COUNT(*) FROM dbo.Product)<>3 THROW 51200,'Seed product count',1;
-IF (SELECT ReceiptTotal FROM dbo.v_DailySales WHERE SalesDate='2026-09-09')<>70 THROW 51200,'Daily receipt total',1;
-IF (SELECT SUM(Cups) FROM dbo.v_ProductSales)<>5 THROW 51200,'Cups total',1;
+IF COALESCE((SELECT ReceiptTotal FROM dbo.v_DailySales WHERE SalesDate='2026-09-09'),-1)<>104.20 THROW 51200,'Daily receipt total',1;
+IF (SELECT SUM(Cups) FROM dbo.v_ProductSales)<>7 THROW 51200,'Cups total',1;
 IF EXISTS(SELECT 1 FROM dbo.SalesOrder o OUTER APPLY(SELECT SUM(LineAmount) Amount FROM dbo.OrderItem d WHERE d.OrderID=o.OrderID)x WHERE x.Amount IS NULL OR x.Amount<>o.GoodsAmount) THROW 51200,'Order item totals',1;
 IF EXISTS(SELECT 1 FROM dbo.Member m OUTER APPLY(SELECT SUM(Delta) Amount FROM dbo.WalletLedger w WHERE w.MemberID=m.MemberID)x WHERE m.Balance<>COALESCE(x.Amount,0)) THROW 51200,'Wallet reconciliation',1;
 IF EXISTS(SELECT 1 FROM dbo.Member m OUTER APPLY(SELECT SUM(Delta) Amount FROM dbo.PointLedger p WHERE p.MemberID=m.MemberID)x WHERE m.Points<>COALESCE(x.Amount,0)) THROW 51200,'Points reconciliation',1;
 IF EXISTS(SELECT 1 FROM dbo.Stock s OUTER APPLY(SELECT SUM(Delta) Amount FROM dbo.StockMovement t WHERE t.IngredientID=s.IngredientID)x WHERE s.OnHand<>COALESCE(x.Amount,0)) THROW 51200,'Stock reconciliation',1;
 IF EXISTS(SELECT 1 FROM dbo.SalesOrder o JOIN dbo.Payment p ON p.OrderID=o.OrderID AND p.Kind='PAY' AND p.Status='SUCCESS' WHERE p.Amount<>o.Payable) THROW 51200,'Payment reconciliation',1;
+IF (SELECT COUNT(*) FROM dbo.SalesOrder)<>6 THROW 51200,'Seed order count',1;
+IF (SELECT COUNT(*) FROM dbo.StockReservation)<>18 THROW 51200,'Reservation coverage',1;
+IF EXISTS(SELECT 1 FROM dbo.Stock s OUTER APPLY(SELECT SUM(ReservedQuantity) Qty FROM dbo.StockReservation r WHERE r.IngredientID=s.IngredientID AND r.Status='RESERVED')x WHERE s.Reserved<>COALESCE(x.Qty,0)) THROW 51200,'Reservation reconciliation',1;
+IF EXISTS(SELECT 1 FROM dbo.SalesOrder o LEFT JOIN dbo.OrderPromotionUsage u ON o.OrderID=u.OrderID WHERE o.DiscountAmount<>COALESCE(u.DiscountAmount,0)) THROW 51200,'Promotion snapshot totals',1;
+IF EXISTS(SELECT 1 FROM dbo.PointLedger p JOIN dbo.SalesOrder o ON p.OrderID=o.OrderID WHERE p.Kind='EARN' AND p.Delta<>FLOOR(o.GoodsAmount-o.DiscountAmount)) THROW 51200,'Points must exclude delivery fees',1;
 PRINT 'PASS: seed totals / order items / wallet / points / stock / payments';
 DECLARE @cases TABLE(ID int PRIMARY KEY,Label varchar(80),Statement nvarchar(max),Expected int);
 INSERT @cases VALUES
@@ -36,9 +44,22 @@ INSERT @cases VALUES
 (12,'invalid delivery time',N'UPDATE dbo.Delivery SET DeliveredAt=''2026-09-09T09:00:00'' WHERE OrderID=1',547),
 (13,'online anonymous order',N'UPDATE dbo.SalesOrder SET Channel=''ONLINE'' WHERE OrderID=2',547),
 (14,'reuse active coupon',N'UPDATE dbo.SalesOrder SET MemberCouponID=1 WHERE OrderID=4',2601),
-(15,'invalid wallet direction',N'UPDATE dbo.WalletLedger SET Delta=1 WHERE WalletID=2',547);
+(15,'invalid wallet direction',N'UPDATE dbo.WalletLedger SET Delta=1 WHERE WalletID=2',547),
+(16,'missing discount rate',N'UPDATE dbo.Promotion SET DiscountRate=NULL WHERE PromotionID=1',547),
+(17,'missing gift product',N'UPDATE dbo.Promotion SET ProductID=NULL WHERE PromotionID=2',547),
+(18,'recharge promotion with product',N'UPDATE dbo.Promotion SET ProductID=1 WHERE PromotionID=3',547),
+(19,'reservation time reversed',N'UPDATE dbo.StockReservation SET ReleasedAt=DATEADD(second,-1,ReservedAt) WHERE ReservationID=1',547),
+(20,'null required product name',N'UPDATE dbo.Product SET ProductName=NULL WHERE ProductID=1',515),
+(21,'duplicate recharge reference',N'UPDATE dbo.RechargeRecord SET ExternalReferenceNo=''DEMO-TOPUP-001'' WHERE RechargeID=2',2601);
+-- Nullable external reference allows multiple requests awaiting provider results.
+BEGIN TRANSACTION;
+INSERT dbo.RechargeRecord(RechargeID,RechargeNo,MemberID,PrincipalAmount)
+VALUES(990,'TEST-PENDING-990',1,10),(991,'TEST-PENDING-991',2,10);
+IF (SELECT COUNT(*) FROM dbo.RechargeRecord WHERE RechargeID IN (990,991) AND ExternalReferenceNo IS NULL)<>2 THROW 51205,'Pending recharge NULL references',1;
+ROLLBACK;
+PRINT 'PASS: multiple pending recharge requests without external reference';
 DECLARE @i int=1,@sql nvarchar(max),@label varchar(80),@expected int,@error int;
-WHILE @i<=15
+WHILE @i<=(SELECT COUNT(*) FROM @cases)
 BEGIN
  SELECT @sql=Statement,@label=Label,@expected=Expected FROM @cases WHERE ID=@i;
  SET @error=0;
@@ -72,6 +93,10 @@ REVERT;
 BEGIN TRANSACTION;
 EXECUTE AS USER='demo_manager';
 BEGIN TRY
+ SELECT 'MANAGER DAILY SALES' AS Evidence;
+ SELECT * FROM dbo.v_DailySales;
+ SELECT 'MANAGER PRODUCT SALES' AS Evidence;
+ SELECT * FROM dbo.v_ProductSales ORDER BY ProductID;
  UPDATE dbo.Product SET Price=Price+1 WHERE ProductID=1;
 END TRY
 BEGIN CATCH
@@ -109,6 +134,17 @@ END CATCH;
 REVERT;
 IF @error<>229 THROW 51203,'Maker confidential read was not rejected',1;
 PRINT 'PASS: maker member read denied (229)';
+SET @error=0;
+EXECUTE AS USER='demo_maker';
+BEGIN TRY
+ SELECT * FROM dbo.v_DailySales;
+END TRY
+BEGIN CATCH
+ SET @error=ERROR_NUMBER();
+END CATCH;
+REVERT;
+IF @error<>229 THROW 51206,'Maker financial statistics access was not rejected',1;
+PRINT 'PASS: maker daily sales view denied (229), manager access allowed';
 PRINT 'ALL TESTS PASSED';
 GO
 

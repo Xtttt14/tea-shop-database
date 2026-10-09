@@ -1,0 +1,14 @@
+﻿已将数据库上下文更改为 "TeaShopVerify_20261003_131319_B"。
+Step                   OrderID     Status          
+---------------------- ----------- ----------------
+BEFORE CUSTOMER CANCEL         970 PAID            
+Step                  OrderID     Status          
+--------------------- ----------- ----------------
+AFTER CUSTOMER CANCEL         970 CANCELLED       
+IngredientID ReservedQuantity Status      
+------------ ---------------- ------------
+           1          200.000 RELEASED    
+           2          100.000 RELEASED    
+           3            1.000 RELEASED    
+PASS: paid cancellation before making / refund / release / no points
+PASS: customer cancellation during MAKING rejected (51300)

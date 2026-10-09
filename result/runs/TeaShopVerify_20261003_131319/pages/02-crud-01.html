@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>TeaShop v0.1 | 02-crud-01</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#142b35;padding:42px 48px;font-family:Arial,'Microsoft YaHei',sans-serif}
+h1{font-size:28px;margin:0 0 14px}p{font-size:16px;color:#45616c;margin:8px 0}pre{font:13px/23px Consolas,'Microsoft YaHei',monospace;white-space:pre;margin-top:24px;padding:24px;background:#f4f7f8;border:1px solid #cbd7db}footer{font-size:13px;margin-top:16px;color:#45616c}</style>
+<h1>TeaShop v0.1 / 02-crud-01</h1><p>Verbatim SQL output | A-crud.txt | lines 1-44</p>
+<p>Run: TeaShopVerify_20261003_131319 | SQL verification: PASSED</p><pre>已将数据库上下文更改为 &quot;TeaShopVerify_20261003_131319_A&quot;。
+Step                  DemoRows   
+--------------------- -----------
+PRODUCT BEFORE INSERT           0
+ProductID   ProductCode          ProductName                                                  CupSize    Price        IsActive
+----------- -------------------- ------------------------------------------------------------ ---------- ------------ --------
+        900 DEMO-TEMP            演示商品                                                         中杯                15.00        1
+Step                 ProductID   Price       
+-------------------- ----------- ------------
+PRODUCT AFTER UPDATE         900        16.00
+Step                 DemoRows   
+-------------------- -----------
+PRODUCT AFTER DELETE           0
+PASS: product CRUD
+IngredientID IngredientName                                               Unit       OnHand         Reserved       Available      
+------------ ------------------------------------------------------------ ---------- -------------- -------------- ---------------
+           1 茶汤                                                           毫升               9100.000           .000        9100.000
+PASS: stock receipt rollback
+Step                DemoRows   
+------------------- -----------
+STOCK BEFORE INSERT           0
+Step               IngredientID OnHand         Reserved      
+------------------ ------------ -------------- --------------
+STOCK AFTER INSERT          990           .000           .000
+Step               IngredientID OnHand         Reserved      
+------------------ ------------ -------------- --------------
+STOCK AFTER UPDATE          990        100.000           .000
+Step               DemoRows   
+------------------ -----------
+STOCK AFTER DELETE           0
+PASS: stock INSERT SELECT UPDATE DELETE, rolled back
+Step                DemoRows   
+------------------- -----------
+ORDER BEFORE INSERT           0
+Step               OrderID     Status           Quantity    LineAmount              Payable       
+------------------ ----------- ---------------- ----------- ----------------------- --------------
+ORDER AFTER INSERT         990 PENDING                    1                   12.00          12.00
+Step               OrderID     Quantity    LineAmount              Payable       
+------------------ ----------- ----------- ----------------------- --------------
+ORDER AFTER UPDATE         990           2                   24.00          24.00
+Step               DemoRows   
+------------------ -----------
+ORDER AFTER DELETE           0
+PASS: order and detail INSERT SELECT UPDATE DELETE, rolled back</pre>
+<footer>SHA-256: 2D671EA1F0983FB6DB6145D2AE22804AE8B85DD07917BC57D505DCE1F4663961<br>Actual browser screenshot of a local result page. This is not an SSMS screenshot.</footer></html>

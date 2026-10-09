@@ -1,0 +1,46 @@
+﻿DatabaseName                                                                                                                     ServerVersion                 
+-------------------------------------------------------------------------------------------------------------------------------- ------------------------------
+TeaShopVerify_20261003_131319_B                                                                                                  17.0.1000.7                   
+BusinessTables Views       BusinessRoles
+-------------- ----------- -------------
+            20          10             7
+TableName                                                                                                                       
+--------------------------------------------------------------------------------------------------------------------------------
+Coupon                                                                                                                          
+Delivery                                                                                                                        
+Employee                                                                                                                        
+Ingredient                                                                                                                      
+Member                                                                                                                          
+MemberCoupon                                                                                                                    
+OrderItem                                                                                                                       
+OrderPromotionUsage                                                                                                             
+Payment                                                                                                                         
+PointExchange                                                                                                                   
+PointLedger                                                                                                                     
+Product                                                                                                                         
+Promotion                                                                                                                       
+RechargeRecord                                                                                                                  
+Recipe                                                                                                                          
+SalesOrder                                                                                                                      
+Stock                                                                                                                           
+StockMovement                                                                                                                   
+StockReservation                                                                                                                
+WalletLedger                                                                                                                    
+SalesDate        OrderCount           GoodsTotal                               DiscountTotal                            DeliveryTotal                            ReceiptTotal                            
+---------------- -------------------- ---------------------------------------- ---------------------------------------- ---------------------------------------- ----------------------------------------
+      2026-09-09                    6                                   100.00                                     4.80                                     9.00                                   104.20
+ProductID   Cups        GrossSales                              
+----------- ----------- ----------------------------------------
+          1           4                                    48.00
+          2           1                                    16.00
+          3           2                                    36.00
+MemberID    Balance      Points     
+----------- ------------ -----------
+          1        88.00          45
+          2          .00          24
+IngredientID OnHand         Reserved      
+------------ -------------- --------------
+           1       8600.000           .000
+           2       9050.000           .000
+           3        993.000           .000
+PASS: database creation and seed inspection

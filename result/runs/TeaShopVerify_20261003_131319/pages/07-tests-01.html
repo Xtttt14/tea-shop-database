@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>TeaShop v0.1 | 07-tests-01</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#142b35;padding:42px 48px;font-family:Arial,'Microsoft YaHei',sans-serif}
+h1{font-size:28px;margin:0 0 14px}p{font-size:16px;color:#45616c;margin:8px 0}pre{font:13px/23px Consolas,'Microsoft YaHei',monospace;white-space:pre;margin-top:24px;padding:24px;background:#f4f7f8;border:1px solid #cbd7db}footer{font-size:13px;margin-top:16px;color:#45616c}</style>
+<h1>TeaShop v0.1 / 07-tests-01</h1><p>Verbatim SQL output | A-test.txt | lines 1-44</p>
+<p>Run: TeaShopVerify_20261003_131319 | SQL verification: PASSED</p><pre>已将数据库上下文更改为 &quot;TeaShopVerify_20261003_131319_A&quot;。
+PASS: seed totals / order items / wallet / points / stock / payments
+PASS: multiple pending recharge requests without external reference
+PASS: negative price rejected (547)
+PASS: negative stock rejected (547)
+PASS: over-reservation rejected (547)
+PASS: negative balance rejected (547)
+PASS: orphan detail rejected (547)
+PASS: duplicate product code rejected (2627)
+PASS: delete referenced product rejected (547)
+PASS: invalid coupon dates rejected (547)
+PASS: wrong coupon owner rejected (547)
+PASS: zero item quantity rejected (547)
+PASS: duplicate payment reference rejected (2627)
+PASS: invalid delivery time rejected (547)
+PASS: online anonymous order rejected (547)
+PASS: reuse active coupon rejected (2601)
+PASS: invalid wallet direction rejected (547)
+PASS: missing discount rate rejected (547)
+PASS: missing gift product rejected (547)
+PASS: recharge promotion with product rejected (547)
+PASS: reservation time reversed rejected (547)
+PASS: null required product name rejected (515)
+PASS: duplicate recharge reference rejected (2601)
+OrderID     OrderNo                        Status           Fulfillment LineNumber  ProductName                                                  CupSize    Quantity    Sugar      Temperature
+----------- ------------------------------ ---------------- ----------- ----------- ------------------------------------------------------------ ---------- ----------- ---------- -----------
+StockRows  
+-----------
+          3
+MenuRows   
+-----------
+          3
+Evidence           
+-------------------
+MANAGER DAILY SALES
+SalesDate        OrderCount           GoodsTotal                               DiscountTotal                            DeliveryTotal                            ReceiptTotal                            
+---------------- -------------------- ---------------------------------------- ---------------------------------------- ---------------------------------------- ----------------------------------------
+      2026-09-09                    6                                   100.00                                     4.80                                     9.00                                   104.20
+Evidence             
+---------------------
+MANAGER PRODUCT SALES
+ProductID   ProductName                                                  CupSize    Cups        GrossSales                              
+----------- ------------------------------------------------------------ ---------- ----------- ----------------------------------------
+          1 原味奶茶                                                         中杯                   4                                    48.00</pre>
+<footer>SHA-256: DB6C6F20F5362E0F74F50743D26A04DD16CAE630129DBFC683CA1E751A61AE58<br>Actual browser screenshot of a local result page. This is not an SSMS screenshot.</footer></html>

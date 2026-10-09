@@ -1,0 +1,23 @@
+﻿已将数据库上下文更改为 "TeaShopVerify_20261003_131319_B"。
+Evidence             ProductID   IsActive OnHand         Reserved      
+-------------------- ----------- -------- -------------- --------------
+LEGAL + DEFAULT + FK         990        1        100.000           .000
+RejectedCase                             ActualError ExpectedError
+---------------------------------------- ----------- -------------
+PRIMARY KEY                                     2627          2627
+RejectedCase                             ActualError ExpectedError
+---------------------------------------- ----------- -------------
+UNIQUE SKU                                      2627          2627
+RejectedCase                             ActualError ExpectedError
+---------------------------------------- ----------- -------------
+CHECK price                                      547           547
+RejectedCase                             ActualError ExpectedError
+---------------------------------------- ----------- -------------
+NOT NULL                                         515           515
+RejectedCase                             ActualError ExpectedError
+---------------------------------------- ----------- -------------
+FOREIGN KEY                                      547           547
+RejectedCase                             ActualError ExpectedError
+---------------------------------------- ----------- -------------
+CHECK stock                                      547           547
+PASS: constraint.sql legal / defaults / six illegal cases; all test rows rolled back

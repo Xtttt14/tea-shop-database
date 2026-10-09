@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>TeaShop v0.1 | 05-constraints-01</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#142b35;padding:42px 48px;font-family:Arial,'Microsoft YaHei',sans-serif}
+h1{font-size:28px;margin:0 0 14px}p{font-size:16px;color:#45616c;margin:8px 0}pre{font:13px/23px Consolas,'Microsoft YaHei',monospace;white-space:pre;margin-top:24px;padding:24px;background:#f4f7f8;border:1px solid #cbd7db}footer{font-size:13px;margin-top:16px;color:#45616c}</style>
+<h1>TeaShop v0.1 / 05-constraints-01</h1><p>Verbatim SQL output | A-constraint.txt | lines 1-23</p>
+<p>Run: TeaShopVerify_20261003_131319 | SQL verification: PASSED</p><pre>已将数据库上下文更改为 &quot;TeaShopVerify_20261003_131319_A&quot;。
+Evidence             ProductID   IsActive OnHand         Reserved      
+-------------------- ----------- -------- -------------- --------------
+LEGAL + DEFAULT + FK         990        1        100.000           .000
+RejectedCase                             ActualError ExpectedError
+---------------------------------------- ----------- -------------
+PRIMARY KEY                                     2627          2627
+RejectedCase                             ActualError ExpectedError
+---------------------------------------- ----------- -------------
+UNIQUE SKU                                      2627          2627
+RejectedCase                             ActualError ExpectedError
+---------------------------------------- ----------- -------------
+CHECK price                                      547           547
+RejectedCase                             ActualError ExpectedError
+---------------------------------------- ----------- -------------
+NOT NULL                                         515           515
+RejectedCase                             ActualError ExpectedError
+---------------------------------------- ----------- -------------
+FOREIGN KEY                                      547           547
+RejectedCase                             ActualError ExpectedError
+---------------------------------------- ----------- -------------
+CHECK stock                                      547           547
+PASS: constraint.sql legal / defaults / six illegal cases; all test rows rolled back</pre>
+<footer>SHA-256: DF57BA78CB7738F7805A144614C804FBC9B232AA7DFC23B8C2B69191FE55301A<br>Actual browser screenshot of a local result page. This is not an SSMS screenshot.</footer></html>

@@ -1,0 +1,4 @@
+﻿已将数据库上下文更改为 "TeaShopVerify_20261003_131319_A"。
+PASS: recharge / coupon / balance payment / stock / delivery / points
+PASS: full refund / wallet reversal / coupon release / points reversal
+PASS: service demonstration rolled back
