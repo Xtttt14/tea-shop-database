@@ -2,8 +2,8 @@ param([Parameter(Mandatory=$true)][string]$RunDirectory)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 $run = (Resolve-Path -LiteralPath $RunDirectory).Path
-$allowedRoot = [IO.Path]::GetFullPath((Join-Path $root 'result/runs')) + [IO.Path]::DirectorySeparatorChar
-if (-not $run.StartsWith($allowedRoot,[StringComparison]::OrdinalIgnoreCase)) { throw 'Run directory must be inside result/runs.' }
+$allowedRoot = [IO.Path]::GetFullPath((Join-Path $root 'result/generated/stage1')) + [IO.Path]::DirectorySeparatorChar
+if (-not $run.StartsWith($allowedRoot,[StringComparison]::OrdinalIgnoreCase)) { throw 'Run directory must be inside result/generated/stage1.' }
 $manifest = Get-Content -LiteralPath (Join-Path $run 'manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 if ($manifest.status -ne 'PASSED') { throw 'SQL verification has not passed.' }
 # Screenshots are real headless browser captures of verbatim SQL output pages, not SSMS images.

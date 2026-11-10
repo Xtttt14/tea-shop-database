@@ -1,0 +1,292 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2300" height="3350" viewBox="0 0 2300 3350">
+<rect width="2300" height="3350" fill="#fbfcfa"/>
+<text x="80" y="65" font-family="Arial" font-size="36" fill="#203d30">TEA SHOP / v01 ER MODEL</text>
+<text x="80" y="104" font-family="Arial" font-size="18" fill="#526359">20 active entities | Numbered FK links: full cardinality legend below | Editable source: .drawio / .mmd</text>
+<path d="M 285 325 C 285 585.0 285 585.0 285 845" stroke="#8d9d93" stroke-width="1.3" fill="none"/>
+<circle cx="285.0" cy="585.0" r="12" fill="white" stroke="#71867b"/><text x="285.0" y="589.0" text-anchor="middle" font-family="Arial" font-size="10">1</text>
+<path d="M 285 1365 C 285 1105.0 285 1105.0 285 845" stroke="#8d9d93" stroke-width="1.3" fill="none"/>
+<circle cx="285.0" cy="1105.0" r="12" fill="white" stroke="#71867b"/><text x="285.0" y="1109.0" text-anchor="middle" font-family="Arial" font-size="10">2</text>
+<path d="M 285 1365 C 285 1625.0 285 1625.0 285 1885" stroke="#8d9d93" stroke-width="1.3" fill="none"/>
+<circle cx="285.0" cy="1625.0" r="12" fill="white" stroke="#71867b"/><text x="285.0" y="1629.0" text-anchor="middle" font-family="Arial" font-size="10">3</text>
+<path d="M 285 325 C 285 325.0 825 325.0 825 325" stroke="#8d9d93" stroke-width="1.3" fill="none"/>
+<circle cx="555.0" cy="325.0" r="12" fill="white" stroke="#71867b"/><text x="555.0" y="329.0" text-anchor="middle" font-family="Arial" font-size="10">4</text>
+<path d="M 1905 325 C 1905 845.0 1905 845.0 1905 1365" stroke="#8d9d93" stroke-width="1.3" fill="none"/>
+<circle cx="1905.0" cy="845.0" r="12" fill="white" stroke="#71867b"/><text x="1905.0" y="849.0" text-anchor="middle" font-family="Arial" font-size="10">5</text>
+<path d="M 1905 845 C 1905 1105.0 1905 1105.0 1905 1365" stroke="#8d9d93" stroke-width="1.3" fill="none"/>
+<circle cx="1905.0" cy="1105.0" r="12" fill="white" stroke="#71867b"/><text x="1905.0" y="1109.0" text-anchor="middle" font-family="Arial" font-size="10">6</text>
+<path d="M 1905 325 C 1905 1105.0 1365 1105.0 1365 1885" stroke="#8d9d93" stroke-width="1.3" fill="none"/>
+<circle cx="1635.0" cy="1105.0" r="12" fill="white" stroke="#71867b"/><text x="1635.0" y="1109.0" text-anchor="middle" font-family="Arial" font-size="10">7</text>
+<path d="M 825 325 C 825 1105.0 1365 1105.0 1365 1885" stroke="#8d9d93" stroke-width="1.3" fill="none"/>
+<circle cx="1095.0" cy="1105.0" r="12" fill="white" stroke="#71867b"/><text x="1095.0" y="1109.0" text-anchor="middle" font-family="Arial" font-size="10">8</text>
+<path d="M 1905 325 C 1905 585.0 825 585.0 825 845" stroke="#8d9d93" stroke-width="1.3" fill="none"/>
+<circle cx="1365.0" cy="585.0" r="12" fill="white" stroke="#71867b"/><text x="1365.0" y="589.0" text-anchor="middle" font-family="Arial" font-size="10">9</text>
+<path d="M 1365 325 C 1365 585.0 825 585.0 825 845" stroke="#8d9d93" stroke-width="1.3" fill="none"/>
+<circle cx="1095.0" cy="585.0" r="12" fill="white" stroke="#71867b"/><text x="1095.0" y="589.0" text-anchor="middle" font-family="Arial" font-size="10">10</text>
+<path d="M 1905 1365 C 1905 1105.0 825 1105.0 825 845" stroke="#8d9d93" stroke-width="1.3" fill="none"/>
+<circle cx="1365.0" cy="1105.0" r="12" fill="white" stroke="#71867b"/><text x="1365.0" y="1109.0" text-anchor="middle" font-family="Arial" font-size="10">11</text>
+<path d="M 825 845 C 825 1105.0 825 1105.0 825 1365" stroke="#8d9d93" stroke-width="1.3" fill="none"/>
+<circle cx="825.0" cy="1105.0" r="12" fill="white" stroke="#71867b"/><text x="825.0" y="1109.0" text-anchor="middle" font-family="Arial" font-size="10">12</text>
+<path d="M 285 325 C 285 845.0 825 845.0 825 1365" stroke="#8d9d93" stroke-width="1.3" fill="none"/>
+<circle cx="555.0" cy="845.0" r="12" fill="white" stroke="#71867b"/><text x="555.0" y="849.0" text-anchor="middle" font-family="Arial" font-size="10">13</text>
+<path d="M 825 845 C 825 1105.0 1365 1105.0 1365 1365" stroke="#8d9d93" stroke-width="1.3" fill="none"/>
+<circle cx="1095.0" cy="1105.0" r="12" fill="white" stroke="#71867b"/><text x="1095.0" y="1109.0" text-anchor="middle" font-family="Arial" font-size="10">14</text>
+<path d="M 825 325 C 825 845.0 1365 845.0 1365 1365" stroke="#8d9d93" stroke-width="1.3" fill="none"/>
+<circle cx="1095.0" cy="845.0" r="12" fill="white" stroke="#71867b"/><text x="1095.0" y="849.0" text-anchor="middle" font-family="Arial" font-size="10">15</text>
+<path d="M 1905 1365 C 1905 1365.0 1365 1365.0 1365 1365" stroke="#8d9d93" stroke-width="1.3" fill="none"/>
+<circle cx="1635.0" cy="1365.0" r="12" fill="white" stroke="#71867b"/><text x="1635.0" y="1369.0" text-anchor="middle" font-family="Arial" font-size="10">16</text>
+<path d="M 825 845 C 825 1365.0 825 1365.0 825 1885" stroke="#8d9d93" stroke-width="1.3" fill="none"/>
+<circle cx="825.0" cy="1365.0" r="12" fill="white" stroke="#71867b"/><text x="825.0" y="1369.0" text-anchor="middle" font-family="Arial" font-size="10">17</text>
+<path d="M 1030 1795 C 1125 1705 1125 1920 1030 1870" stroke="#8d9d93" stroke-width="1.3" fill="none"/>
+<circle cx="1060" cy="1815" r="12" fill="white" stroke="#71867b"/><text x="1060" y="1819" text-anchor="middle" font-family="Arial" font-size="10">18</text>
+<path d="M 1905 325 C 1905 1365.0 1365 1365.0 1365 2405" stroke="#8d9d93" stroke-width="1.3" fill="none"/>
+<circle cx="1635.0" cy="1365.0" r="12" fill="white" stroke="#71867b"/><text x="1635.0" y="1369.0" text-anchor="middle" font-family="Arial" font-size="10">19</text>
+<path d="M 825 845 C 825 1625.0 1365 1625.0 1365 2405" stroke="#8d9d93" stroke-width="1.3" fill="none"/>
+<circle cx="1095.0" cy="1625.0" r="12" fill="white" stroke="#71867b"/><text x="1095.0" y="1629.0" text-anchor="middle" font-family="Arial" font-size="10">20</text>
+<path d="M 1365 1885 C 1365 2145.0 1365 2145.0 1365 2405" stroke="#8d9d93" stroke-width="1.3" fill="none"/>
+<circle cx="1365.0" cy="2145.0" r="12" fill="white" stroke="#71867b"/><text x="1365.0" y="2149.0" text-anchor="middle" font-family="Arial" font-size="10">21</text>
+<path d="M 1905 325 C 1905 1105.0 1905 1105.0 1905 1885" stroke="#8d9d93" stroke-width="1.3" fill="none"/>
+<circle cx="1905.0" cy="1105.0" r="12" fill="white" stroke="#71867b"/><text x="1905.0" y="1109.0" text-anchor="middle" font-family="Arial" font-size="10">22</text>
+<path d="M 1905 845 C 1905 1365.0 1905 1365.0 1905 1885" stroke="#8d9d93" stroke-width="1.3" fill="none"/>
+<circle cx="1905.0" cy="1365.0" r="12" fill="white" stroke="#71867b"/><text x="1905.0" y="1369.0" text-anchor="middle" font-family="Arial" font-size="10">23</text>
+<path d="M 1905 1365 C 1905 1625.0 1905 1625.0 1905 1885" stroke="#8d9d93" stroke-width="1.3" fill="none"/>
+<circle cx="1905.0" cy="1625.0" r="12" fill="white" stroke="#71867b"/><text x="1905.0" y="1629.0" text-anchor="middle" font-family="Arial" font-size="10">24</text>
+<path d="M 1905 325 C 1905 1365.0 1905 1365.0 1905 2405" stroke="#8d9d93" stroke-width="1.3" fill="none"/>
+<circle cx="1905.0" cy="1365.0" r="12" fill="white" stroke="#71867b"/><text x="1905.0" y="1369.0" text-anchor="middle" font-family="Arial" font-size="10">25</text>
+<path d="M 825 845 C 825 1625.0 1905 1625.0 1905 2405" stroke="#8d9d93" stroke-width="1.3" fill="none"/>
+<circle cx="1365.0" cy="1625.0" r="12" fill="white" stroke="#71867b"/><text x="1365.0" y="1629.0" text-anchor="middle" font-family="Arial" font-size="10">26</text>
+<path d="M 1905 1885 C 1905 2145.0 1905 2145.0 1905 2405" stroke="#8d9d93" stroke-width="1.3" fill="none"/>
+<circle cx="1905.0" cy="2145.0" r="12" fill="white" stroke="#71867b"/><text x="1905.0" y="2149.0" text-anchor="middle" font-family="Arial" font-size="10">27</text>
+<path d="M 825 845 C 825 845.0 1365 845.0 1365 845" stroke="#8d9d93" stroke-width="1.3" fill="none"/>
+<circle cx="1095.0" cy="845.0" r="12" fill="white" stroke="#71867b"/><text x="1095.0" y="849.0" text-anchor="middle" font-family="Arial" font-size="10">28</text>
+<path d="M 1365 325 C 1365 585.0 1365 585.0 1365 845" stroke="#8d9d93" stroke-width="1.3" fill="none"/>
+<circle cx="1365.0" cy="585.0" r="12" fill="white" stroke="#71867b"/><text x="1365.0" y="589.0" text-anchor="middle" font-family="Arial" font-size="10">29</text>
+<path d="M 285 1365 C 285 1885.0 285 1885.0 285 2405" stroke="#8d9d93" stroke-width="1.3" fill="none"/>
+<circle cx="285.0" cy="1885.0" r="12" fill="white" stroke="#71867b"/><text x="285.0" y="1889.0" text-anchor="middle" font-family="Arial" font-size="10">30</text>
+<path d="M 825 845 C 825 1625.0 285 1625.0 285 2405" stroke="#8d9d93" stroke-width="1.3" fill="none"/>
+<circle cx="555.0" cy="1625.0" r="12" fill="white" stroke="#71867b"/><text x="555.0" y="1629.0" text-anchor="middle" font-family="Arial" font-size="10">31</text>
+<path d="M 1365 325 C 1365 1365.0 285 1365.0 285 2405" stroke="#8d9d93" stroke-width="1.3" fill="none"/>
+<circle cx="825.0" cy="1365.0" r="12" fill="white" stroke="#71867b"/><text x="825.0" y="1369.0" text-anchor="middle" font-family="Arial" font-size="10">32</text>
+<path d="M 825 845 C 825 1625.0 825 1625.0 825 2405" stroke="#8d9d93" stroke-width="1.3" fill="none"/>
+<circle cx="825.0" cy="1625.0" r="12" fill="white" stroke="#71867b"/><text x="825.0" y="1629.0" text-anchor="middle" font-family="Arial" font-size="10">33</text>
+<path d="M 285 1365 C 285 1885.0 825 1885.0 825 2405" stroke="#8d9d93" stroke-width="1.3" fill="none"/>
+<circle cx="555.0" cy="1885.0" r="12" fill="white" stroke="#71867b"/><text x="555.0" y="1889.0" text-anchor="middle" font-family="Arial" font-size="10">34</text>
+<rect x="80" y="180" width="410" height="204" fill="#f1f7f4" stroke="#426856" stroke-width="2"/>
+<rect x="80" y="180" width="410" height="42" fill="#203d30"/><text x="94" y="208" fill="white" font-family="Consolas,monospace" font-size="20">Product</text>
+<text x="94" y="245" fill="#203d30" font-family="Consolas,monospace" font-size="15">PK ProductID : int</text>
+<text x="94" y="269" fill="#203d30" font-family="Consolas,monospace" font-size="15">UK ProductCode : varchar(20)</text>
+<text x="94" y="293" fill="#203d30" font-family="Consolas,monospace" font-size="15">ProductName : nvarchar(60)</text>
+<text x="94" y="317" fill="#203d30" font-family="Consolas,monospace" font-size="15">CupSize : nvarchar(10)</text>
+<text x="94" y="341" fill="#203d30" font-family="Consolas,monospace" font-size="15">Price : decimal(10,2)</text>
+<text x="94" y="365" fill="#203d30" font-family="Consolas,monospace" font-size="15">IsActive : bit</text>
+<rect x="80" y="700" width="410" height="132" fill="#f1f7f4" stroke="#426856" stroke-width="2"/>
+<rect x="80" y="700" width="410" height="42" fill="#203d30"/><text x="94" y="728" fill="white" font-family="Consolas,monospace" font-size="20">Recipe</text>
+<text x="94" y="765" fill="#203d30" font-family="Consolas,monospace" font-size="15">PK FK ProductID : int</text>
+<text x="94" y="789" fill="#203d30" font-family="Consolas,monospace" font-size="15">PK FK IngredientID : int</text>
+<text x="94" y="813" fill="#203d30" font-family="Consolas,monospace" font-size="15">Quantity : decimal(12,3)</text>
+<rect x="80" y="1220" width="410" height="132" fill="#f1f7f4" stroke="#426856" stroke-width="2"/>
+<rect x="80" y="1220" width="410" height="42" fill="#203d30"/><text x="94" y="1248" fill="white" font-family="Consolas,monospace" font-size="20">Ingredient</text>
+<text x="94" y="1285" fill="#203d30" font-family="Consolas,monospace" font-size="15">PK IngredientID : int</text>
+<text x="94" y="1309" fill="#203d30" font-family="Consolas,monospace" font-size="15">UK IngredientName : nvarchar(60)</text>
+<text x="94" y="1333" fill="#203d30" font-family="Consolas,monospace" font-size="15">Unit : nvarchar(10)</text>
+<rect x="80" y="1740" width="410" height="132" fill="#f1f7f4" stroke="#426856" stroke-width="2"/>
+<rect x="80" y="1740" width="410" height="42" fill="#203d30"/><text x="94" y="1768" fill="white" font-family="Consolas,monospace" font-size="20">Stock</text>
+<text x="94" y="1805" fill="#203d30" font-family="Consolas,monospace" font-size="15">PK FK IngredientID : int</text>
+<text x="94" y="1829" fill="#203d30" font-family="Consolas,monospace" font-size="15">OnHand : decimal(12,3)</text>
+<text x="94" y="1853" fill="#203d30" font-family="Consolas,monospace" font-size="15">Reserved : decimal(12,3)</text>
+<rect x="80" y="2260" width="410" height="252" fill="#f1f7f4" stroke="#426856" stroke-width="2"/>
+<rect x="80" y="2260" width="410" height="42" fill="#203d30"/><text x="94" y="2288" fill="white" font-family="Consolas,monospace" font-size="20">StockMovement</text>
+<text x="94" y="2325" fill="#203d30" font-family="Consolas,monospace" font-size="15">PK MovementID : int</text>
+<text x="94" y="2349" fill="#203d30" font-family="Consolas,monospace" font-size="15">FK IngredientID : int</text>
+<text x="94" y="2373" fill="#203d30" font-family="Consolas,monospace" font-size="15">Kind : varchar(12)</text>
+<text x="94" y="2397" fill="#203d30" font-family="Consolas,monospace" font-size="15">Delta : decimal(12,3)</text>
+<text x="94" y="2421" fill="#203d30" font-family="Consolas,monospace" font-size="15">FK OrderID : int</text>
+<text x="94" y="2445" fill="#203d30" font-family="Consolas,monospace" font-size="15">FK EmployeeID : int</text>
+<text x="94" y="2469" fill="#203d30" font-family="Consolas,monospace" font-size="15">Note : nvarchar(200)</text>
+<text x="94" y="2493" fill="#203d30" font-family="Consolas,monospace" font-size="15">CreatedAt : datetime2(0)</text>
+<rect x="620" y="180" width="410" height="276" fill="#f1f7f4" stroke="#426856" stroke-width="2"/>
+<rect x="620" y="180" width="410" height="42" fill="#203d30"/><text x="634" y="208" fill="white" font-family="Consolas,monospace" font-size="20">Promotion</text>
+<text x="634" y="245" fill="#203d30" font-family="Consolas,monospace" font-size="15">PK PromotionID : int</text>
+<text x="634" y="269" fill="#203d30" font-family="Consolas,monospace" font-size="15">UK PromotionCode : varchar(20)</text>
+<text x="634" y="293" fill="#203d30" font-family="Consolas,monospace" font-size="15">PromotionName : nvarchar(60)</text>
+<text x="634" y="317" fill="#203d30" font-family="Consolas,monospace" font-size="15">PromotionType : varchar(20)</text>
+<text x="634" y="341" fill="#203d30" font-family="Consolas,monospace" font-size="15">FK ProductID : int</text>
+<text x="634" y="365" fill="#203d30" font-family="Consolas,monospace" font-size="15">DiscountRate : decimal(5,4)</text>
+<text x="634" y="389" fill="#203d30" font-family="Consolas,monospace" font-size="15">StartsAt : datetime2(0)</text>
+<text x="634" y="413" fill="#203d30" font-family="Consolas,monospace" font-size="15">ExpiresAt : datetime2(0)</text>
+<text x="634" y="437" fill="#203d30" font-family="Consolas,monospace" font-size="15">IsActive : bit</text>
+<rect x="620" y="700" width="410" height="396" fill="#f1f7f4" stroke="#426856" stroke-width="2"/>
+<rect x="620" y="700" width="410" height="42" fill="#203d30"/><text x="634" y="728" fill="white" font-family="Consolas,monospace" font-size="20">SalesOrder</text>
+<text x="634" y="765" fill="#203d30" font-family="Consolas,monospace" font-size="15">PK OrderID : int</text>
+<text x="634" y="789" fill="#203d30" font-family="Consolas,monospace" font-size="15">UK OrderNo : varchar(30)</text>
+<text x="634" y="813" fill="#203d30" font-family="Consolas,monospace" font-size="15">FK MemberID : int</text>
+<text x="634" y="837" fill="#203d30" font-family="Consolas,monospace" font-size="15">FK EmployeeID : int</text>
+<text x="634" y="861" fill="#203d30" font-family="Consolas,monospace" font-size="15">Channel : varchar(10)</text>
+<text x="634" y="885" fill="#203d30" font-family="Consolas,monospace" font-size="15">Fulfillment : varchar(10)</text>
+<text x="634" y="909" fill="#203d30" font-family="Consolas,monospace" font-size="15">Status : varchar(16)</text>
+<text x="634" y="933" fill="#203d30" font-family="Consolas,monospace" font-size="15">CreatedAt : datetime2(0)</text>
+<text x="634" y="957" fill="#203d30" font-family="Consolas,monospace" font-size="15">CompletedAt : datetime2(0)</text>
+<text x="634" y="981" fill="#203d30" font-family="Consolas,monospace" font-size="15">GoodsAmount : decimal(10,2)</text>
+<text x="634" y="1005" fill="#203d30" font-family="Consolas,monospace" font-size="15">DiscountAmount : decimal(10,2)</text>
+<text x="634" y="1029" fill="#203d30" font-family="Consolas,monospace" font-size="15">DeliveryFee : decimal(10,2)</text>
+<text x="634" y="1053" fill="#203d30" font-family="Consolas,monospace" font-size="15">Payable : decimal(12,2)</text>
+<text x="634" y="1077" fill="#203d30" font-family="Consolas,monospace" font-size="15">FK MemberCouponID : int</text>
+<rect x="620" y="1220" width="410" height="324" fill="#f1f7f4" stroke="#426856" stroke-width="2"/>
+<rect x="620" y="1220" width="410" height="42" fill="#203d30"/><text x="634" y="1248" fill="white" font-family="Consolas,monospace" font-size="20">OrderItem</text>
+<text x="634" y="1285" fill="#203d30" font-family="Consolas,monospace" font-size="15">PK FK OrderID : int</text>
+<text x="634" y="1309" fill="#203d30" font-family="Consolas,monospace" font-size="15">PK LineNumber : int</text>
+<text x="634" y="1333" fill="#203d30" font-family="Consolas,monospace" font-size="15">FK ProductID : int</text>
+<text x="634" y="1357" fill="#203d30" font-family="Consolas,monospace" font-size="15">ProductName : nvarchar(60)</text>
+<text x="634" y="1381" fill="#203d30" font-family="Consolas,monospace" font-size="15">CupSize : nvarchar(10)</text>
+<text x="634" y="1405" fill="#203d30" font-family="Consolas,monospace" font-size="15">Quantity : int</text>
+<text x="634" y="1429" fill="#203d30" font-family="Consolas,monospace" font-size="15">UnitPrice : decimal(10,2)</text>
+<text x="634" y="1453" fill="#203d30" font-family="Consolas,monospace" font-size="15">IsGift : bit</text>
+<text x="634" y="1477" fill="#203d30" font-family="Consolas,monospace" font-size="15">Sugar : nvarchar(10)</text>
+<text x="634" y="1501" fill="#203d30" font-family="Consolas,monospace" font-size="15">Temperature : nvarchar(10)</text>
+<text x="634" y="1525" fill="#203d30" font-family="Consolas,monospace" font-size="15">LineAmount : decimal(21,2)</text>
+<rect x="620" y="1740" width="410" height="276" fill="#f1f7f4" stroke="#426856" stroke-width="2"/>
+<rect x="620" y="1740" width="410" height="42" fill="#203d30"/><text x="634" y="1768" fill="white" font-family="Consolas,monospace" font-size="20">Payment</text>
+<text x="634" y="1805" fill="#203d30" font-family="Consolas,monospace" font-size="15">PK PaymentID : int</text>
+<text x="634" y="1829" fill="#203d30" font-family="Consolas,monospace" font-size="15">FK OrderID : int</text>
+<text x="634" y="1853" fill="#203d30" font-family="Consolas,monospace" font-size="15">Kind : varchar(10)</text>
+<text x="634" y="1877" fill="#203d30" font-family="Consolas,monospace" font-size="15">Channel : varchar(10)</text>
+<text x="634" y="1901" fill="#203d30" font-family="Consolas,monospace" font-size="15">Amount : decimal(10,2)</text>
+<text x="634" y="1925" fill="#203d30" font-family="Consolas,monospace" font-size="15">Status : varchar(10)</text>
+<text x="634" y="1949" fill="#203d30" font-family="Consolas,monospace" font-size="15">UK ReferenceNo : varchar(60)</text>
+<text x="634" y="1973" fill="#203d30" font-family="Consolas,monospace" font-size="15">FK OriginalPaymentID : int</text>
+<text x="634" y="1997" fill="#203d30" font-family="Consolas,monospace" font-size="15">CreatedAt : datetime2(0)</text>
+<rect x="620" y="2260" width="410" height="228" fill="#f1f7f4" stroke="#426856" stroke-width="2"/>
+<rect x="620" y="2260" width="410" height="42" fill="#203d30"/><text x="634" y="2288" fill="white" font-family="Consolas,monospace" font-size="20">StockReservation</text>
+<text x="634" y="2325" fill="#203d30" font-family="Consolas,monospace" font-size="15">PK ReservationID : int</text>
+<text x="634" y="2349" fill="#203d30" font-family="Consolas,monospace" font-size="15">FK OrderID : int</text>
+<text x="634" y="2373" fill="#203d30" font-family="Consolas,monospace" font-size="15">FK IngredientID : int</text>
+<text x="634" y="2397" fill="#203d30" font-family="Consolas,monospace" font-size="15">ReservedQuantity : decimal(12,3)</text>
+<text x="634" y="2421" fill="#203d30" font-family="Consolas,monospace" font-size="15">Status : varchar(12)</text>
+<text x="634" y="2445" fill="#203d30" font-family="Consolas,monospace" font-size="15">ReservedAt : datetime2(0)</text>
+<text x="634" y="2469" fill="#203d30" font-family="Consolas,monospace" font-size="15">ReleasedAt : datetime2(0)</text>
+<rect x="1160" y="180" width="410" height="180" fill="#f1f7f4" stroke="#426856" stroke-width="2"/>
+<rect x="1160" y="180" width="410" height="42" fill="#203d30"/><text x="1174" y="208" fill="white" font-family="Consolas,monospace" font-size="20">Employee</text>
+<text x="1174" y="245" fill="#203d30" font-family="Consolas,monospace" font-size="15">PK EmployeeID : int</text>
+<text x="1174" y="269" fill="#203d30" font-family="Consolas,monospace" font-size="15">UK EmployeeCode : varchar(20)</text>
+<text x="1174" y="293" fill="#203d30" font-family="Consolas,monospace" font-size="15">EmployeeName : nvarchar(40)</text>
+<text x="1174" y="317" fill="#203d30" font-family="Consolas,monospace" font-size="15">Job : varchar(20)</text>
+<text x="1174" y="341" fill="#203d30" font-family="Consolas,monospace" font-size="15">IsActive : bit</text>
+<rect x="1160" y="700" width="410" height="276" fill="#f1f7f4" stroke="#426856" stroke-width="2"/>
+<rect x="1160" y="700" width="410" height="42" fill="#203d30"/><text x="1174" y="728" fill="white" font-family="Consolas,monospace" font-size="20">Delivery</text>
+<text x="1174" y="765" fill="#203d30" font-family="Consolas,monospace" font-size="15">PK FK OrderID : int</text>
+<text x="1174" y="789" fill="#203d30" font-family="Consolas,monospace" font-size="15">Recipient : nvarchar(40)</text>
+<text x="1174" y="813" fill="#203d30" font-family="Consolas,monospace" font-size="15">Phone : varchar(20)</text>
+<text x="1174" y="837" fill="#203d30" font-family="Consolas,monospace" font-size="15">Address : nvarchar(200)</text>
+<text x="1174" y="861" fill="#203d30" font-family="Consolas,monospace" font-size="15">FK RiderID : int</text>
+<text x="1174" y="885" fill="#203d30" font-family="Consolas,monospace" font-size="15">Status : varchar(12)</text>
+<text x="1174" y="909" fill="#203d30" font-family="Consolas,monospace" font-size="15">PickedAt : datetime2(0)</text>
+<text x="1174" y="933" fill="#203d30" font-family="Consolas,monospace" font-size="15">DeliveredAt : datetime2(0)</text>
+<text x="1174" y="957" fill="#203d30" font-family="Consolas,monospace" font-size="15">ExceptionNote : nvarchar(200)</text>
+<rect x="1160" y="1220" width="410" height="228" fill="#f1f7f4" stroke="#426856" stroke-width="2"/>
+<rect x="1160" y="1220" width="410" height="42" fill="#203d30"/><text x="1174" y="1248" fill="white" font-family="Consolas,monospace" font-size="20">OrderPromotionUsage</text>
+<text x="1174" y="1285" fill="#203d30" font-family="Consolas,monospace" font-size="15">PK FK OrderID : int</text>
+<text x="1174" y="1309" fill="#203d30" font-family="Consolas,monospace" font-size="15">FK PromotionID : int</text>
+<text x="1174" y="1333" fill="#203d30" font-family="Consolas,monospace" font-size="15">FK MemberCouponID : int</text>
+<text x="1174" y="1357" fill="#203d30" font-family="Consolas,monospace" font-size="15">SourceType : varchar(12)</text>
+<text x="1174" y="1381" fill="#203d30" font-family="Consolas,monospace" font-size="15">PromotionNameSnapshot : nvarchar(60)</text>
+<text x="1174" y="1405" fill="#203d30" font-family="Consolas,monospace" font-size="15">DiscountAmount : decimal(10,2)</text>
+<text x="1174" y="1429" fill="#203d30" font-family="Consolas,monospace" font-size="15">AppliedAt : datetime2(0)</text>
+<rect x="1160" y="1740" width="410" height="300" fill="#f1f7f4" stroke="#426856" stroke-width="2"/>
+<rect x="1160" y="1740" width="410" height="42" fill="#203d30"/><text x="1174" y="1768" fill="white" font-family="Consolas,monospace" font-size="20">RechargeRecord</text>
+<text x="1174" y="1805" fill="#203d30" font-family="Consolas,monospace" font-size="15">PK RechargeID : int</text>
+<text x="1174" y="1829" fill="#203d30" font-family="Consolas,monospace" font-size="15">UK RechargeNo : varchar(30)</text>
+<text x="1174" y="1853" fill="#203d30" font-family="Consolas,monospace" font-size="15">FK MemberID : int</text>
+<text x="1174" y="1877" fill="#203d30" font-family="Consolas,monospace" font-size="15">FK PromotionID : int</text>
+<text x="1174" y="1901" fill="#203d30" font-family="Consolas,monospace" font-size="15">PrincipalAmount : decimal(10,2)</text>
+<text x="1174" y="1925" fill="#203d30" font-family="Consolas,monospace" font-size="15">BonusAmount : decimal(10,2)</text>
+<text x="1174" y="1949" fill="#203d30" font-family="Consolas,monospace" font-size="15">Status : varchar(12)</text>
+<text x="1174" y="1973" fill="#203d30" font-family="Consolas,monospace" font-size="15">ExternalReferenceNo : varchar(60)</text>
+<text x="1174" y="1997" fill="#203d30" font-family="Consolas,monospace" font-size="15">RequestedAt : datetime2(0)</text>
+<text x="1174" y="2021" fill="#203d30" font-family="Consolas,monospace" font-size="15">ConfirmedAt : datetime2(0)</text>
+<rect x="1160" y="2260" width="410" height="276" fill="#f1f7f4" stroke="#426856" stroke-width="2"/>
+<rect x="1160" y="2260" width="410" height="42" fill="#203d30"/><text x="1174" y="2288" fill="white" font-family="Consolas,monospace" font-size="20">WalletLedger</text>
+<text x="1174" y="2325" fill="#203d30" font-family="Consolas,monospace" font-size="15">PK WalletID : int</text>
+<text x="1174" y="2349" fill="#203d30" font-family="Consolas,monospace" font-size="15">FK MemberID : int</text>
+<text x="1174" y="2373" fill="#203d30" font-family="Consolas,monospace" font-size="15">Kind : varchar(10)</text>
+<text x="1174" y="2397" fill="#203d30" font-family="Consolas,monospace" font-size="15">Delta : decimal(10,2)</text>
+<text x="1174" y="2421" fill="#203d30" font-family="Consolas,monospace" font-size="15">FK OrderID : int</text>
+<text x="1174" y="2445" fill="#203d30" font-family="Consolas,monospace" font-size="15">FK RechargeID : int</text>
+<text x="1174" y="2469" fill="#203d30" font-family="Consolas,monospace" font-size="15">FundingType : varchar(12)</text>
+<text x="1174" y="2493" fill="#203d30" font-family="Consolas,monospace" font-size="15">UK ReferenceNo : varchar(60)</text>
+<text x="1174" y="2517" fill="#203d30" font-family="Consolas,monospace" font-size="15">CreatedAt : datetime2(0)</text>
+<rect x="1700" y="180" width="410" height="204" fill="#f1f7f4" stroke="#426856" stroke-width="2"/>
+<rect x="1700" y="180" width="410" height="42" fill="#203d30"/><text x="1714" y="208" fill="white" font-family="Consolas,monospace" font-size="20">Member</text>
+<text x="1714" y="245" fill="#203d30" font-family="Consolas,monospace" font-size="15">PK MemberID : int</text>
+<text x="1714" y="269" fill="#203d30" font-family="Consolas,monospace" font-size="15">UK MemberCode : varchar(20)</text>
+<text x="1714" y="293" fill="#203d30" font-family="Consolas,monospace" font-size="15">DisplayName : nvarchar(40)</text>
+<text x="1714" y="317" fill="#203d30" font-family="Consolas,monospace" font-size="15">UK Phone : varchar(20)</text>
+<text x="1714" y="341" fill="#203d30" font-family="Consolas,monospace" font-size="15">Balance : decimal(10,2)</text>
+<text x="1714" y="365" fill="#203d30" font-family="Consolas,monospace" font-size="15">Points : int</text>
+<rect x="1700" y="700" width="410" height="204" fill="#f1f7f4" stroke="#426856" stroke-width="2"/>
+<rect x="1700" y="700" width="410" height="42" fill="#203d30"/><text x="1714" y="728" fill="white" font-family="Consolas,monospace" font-size="20">Coupon</text>
+<text x="1714" y="765" fill="#203d30" font-family="Consolas,monospace" font-size="15">PK CouponID : int</text>
+<text x="1714" y="789" fill="#203d30" font-family="Consolas,monospace" font-size="15">CouponName : nvarchar(60)</text>
+<text x="1714" y="813" fill="#203d30" font-family="Consolas,monospace" font-size="15">MinimumAmount : decimal(10,2)</text>
+<text x="1714" y="837" fill="#203d30" font-family="Consolas,monospace" font-size="15">DiscountAmount : decimal(10,2)</text>
+<text x="1714" y="861" fill="#203d30" font-family="Consolas,monospace" font-size="15">StartsAt : datetime2(0)</text>
+<text x="1714" y="885" fill="#203d30" font-family="Consolas,monospace" font-size="15">ExpiresAt : datetime2(0)</text>
+<rect x="1700" y="1220" width="410" height="156" fill="#f1f7f4" stroke="#426856" stroke-width="2"/>
+<rect x="1700" y="1220" width="410" height="42" fill="#203d30"/><text x="1714" y="1248" fill="white" font-family="Consolas,monospace" font-size="20">MemberCoupon</text>
+<text x="1714" y="1285" fill="#203d30" font-family="Consolas,monospace" font-size="15">PK MemberCouponID : int</text>
+<text x="1714" y="1309" fill="#203d30" font-family="Consolas,monospace" font-size="15">FK MemberID : int</text>
+<text x="1714" y="1333" fill="#203d30" font-family="Consolas,monospace" font-size="15">FK CouponID : int</text>
+<text x="1714" y="1357" fill="#203d30" font-family="Consolas,monospace" font-size="15">Status : varchar(12)</text>
+<rect x="1700" y="1740" width="410" height="252" fill="#f1f7f4" stroke="#426856" stroke-width="2"/>
+<rect x="1700" y="1740" width="410" height="42" fill="#203d30"/><text x="1714" y="1768" fill="white" font-family="Consolas,monospace" font-size="20">PointExchange</text>
+<text x="1714" y="1805" fill="#203d30" font-family="Consolas,monospace" font-size="15">PK ExchangeID : int</text>
+<text x="1714" y="1829" fill="#203d30" font-family="Consolas,monospace" font-size="15">UK ExchangeNo : varchar(30)</text>
+<text x="1714" y="1853" fill="#203d30" font-family="Consolas,monospace" font-size="15">FK MemberID : int</text>
+<text x="1714" y="1877" fill="#203d30" font-family="Consolas,monospace" font-size="15">FK CouponID : int</text>
+<text x="1714" y="1901" fill="#203d30" font-family="Consolas,monospace" font-size="15">FK MemberCouponID : int</text>
+<text x="1714" y="1925" fill="#203d30" font-family="Consolas,monospace" font-size="15">PointsCost : int</text>
+<text x="1714" y="1949" fill="#203d30" font-family="Consolas,monospace" font-size="15">Status : varchar(12)</text>
+<text x="1714" y="1973" fill="#203d30" font-family="Consolas,monospace" font-size="15">ExchangedAt : datetime2(0)</text>
+<rect x="1700" y="2260" width="410" height="204" fill="#f1f7f4" stroke="#426856" stroke-width="2"/>
+<rect x="1700" y="2260" width="410" height="42" fill="#203d30"/><text x="1714" y="2288" fill="white" font-family="Consolas,monospace" font-size="20">PointLedger</text>
+<text x="1714" y="2325" fill="#203d30" font-family="Consolas,monospace" font-size="15">PK PointID : int</text>
+<text x="1714" y="2349" fill="#203d30" font-family="Consolas,monospace" font-size="15">FK MemberID : int</text>
+<text x="1714" y="2373" fill="#203d30" font-family="Consolas,monospace" font-size="15">FK OrderID : int</text>
+<text x="1714" y="2397" fill="#203d30" font-family="Consolas,monospace" font-size="15">FK ExchangeID : int</text>
+<text x="1714" y="2421" fill="#203d30" font-family="Consolas,monospace" font-size="15">Kind : varchar(12)</text>
+<text x="1714" y="2445" fill="#203d30" font-family="Consolas,monospace" font-size="15">Delta : int</text>
+<text x="80" y="2665" font-family="Arial" font-size="24" fill="#203d30">RELATIONSHIP LEGEND / Parent -&gt; Child.ForeignKey</text>
+<text x="80" y="2700" font-family="Arial" font-size="17" fill="#526359">[parents per child : children per parent] | Nullable FKs may be required in particular business states; see business rules.</text>
+<text x="80" y="2745" font-family="Consolas,monospace" font-size="16" fill="#203d30">01  Product -&gt; Recipe.ProductID [1 : 0..N]</text>
+<text x="80" y="2776" font-family="Consolas,monospace" font-size="16" fill="#203d30">02  Ingredient -&gt; Recipe.IngredientID [1 : 0..N]</text>
+<text x="80" y="2807" font-family="Consolas,monospace" font-size="16" fill="#203d30">03  Ingredient -&gt; Stock.IngredientID [1 : 0..1]</text>
+<text x="80" y="2838" font-family="Consolas,monospace" font-size="16" fill="#203d30">04  Product -&gt; Promotion.ProductID [0..1 : 0..N]</text>
+<text x="80" y="2869" font-family="Consolas,monospace" font-size="16" fill="#203d30">05  Member -&gt; MemberCoupon.MemberID [1 : 0..N]</text>
+<text x="80" y="2900" font-family="Consolas,monospace" font-size="16" fill="#203d30">06  Coupon -&gt; MemberCoupon.CouponID [1 : 0..N]</text>
+<text x="80" y="2931" font-family="Consolas,monospace" font-size="16" fill="#203d30">07  Member -&gt; RechargeRecord.MemberID [1 : 0..N]</text>
+<text x="80" y="2962" font-family="Consolas,monospace" font-size="16" fill="#203d30">08  Promotion -&gt; RechargeRecord.PromotionID [0..1 : 0..N]</text>
+<text x="80" y="2993" font-family="Consolas,monospace" font-size="16" fill="#203d30">09  Member -&gt; SalesOrder.MemberID [0..1 : 0..N]</text>
+<text x="80" y="3024" font-family="Consolas,monospace" font-size="16" fill="#203d30">10  Employee -&gt; SalesOrder.EmployeeID [0..1 : 0..N]</text>
+<text x="80" y="3055" font-family="Consolas,monospace" font-size="16" fill="#203d30">11  MemberCoupon -&gt; SalesOrder.MemberCouponID,MemberID [0..1 : 0..N]</text>
+<text x="80" y="3086" font-family="Consolas,monospace" font-size="16" fill="#203d30">12  SalesOrder -&gt; OrderItem.OrderID [1 : 0..N]</text>
+<text x="80" y="3117" font-family="Consolas,monospace" font-size="16" fill="#203d30">13  Product -&gt; OrderItem.ProductID [1 : 0..N]</text>
+<text x="80" y="3148" font-family="Consolas,monospace" font-size="16" fill="#203d30">14  SalesOrder -&gt; OrderPromotionUsage.OrderID [1 : 0..1]</text>
+<text x="80" y="3179" font-family="Consolas,monospace" font-size="16" fill="#203d30">15  Promotion -&gt; OrderPromotionUsage.PromotionID [0..1 : 0..N]</text>
+<text x="80" y="3210" font-family="Consolas,monospace" font-size="16" fill="#203d30">16  MemberCoupon -&gt; OrderPromotionUsage.MemberCouponID [0..1 : 0..N]</text>
+<text x="80" y="3241" font-family="Consolas,monospace" font-size="16" fill="#203d30">17  SalesOrder -&gt; Payment.OrderID [1 : 0..N]</text>
+<text x="1200" y="2745" font-family="Consolas,monospace" font-size="16" fill="#203d30">18  Payment -&gt; Payment.OriginalPaymentID [0..1 : 0..N]</text>
+<text x="1200" y="2776" font-family="Consolas,monospace" font-size="16" fill="#203d30">19  Member -&gt; WalletLedger.MemberID [1 : 0..N]</text>
+<text x="1200" y="2807" font-family="Consolas,monospace" font-size="16" fill="#203d30">20  SalesOrder -&gt; WalletLedger.OrderID [0..1 : 0..N]</text>
+<text x="1200" y="2838" font-family="Consolas,monospace" font-size="16" fill="#203d30">21  RechargeRecord -&gt; WalletLedger.RechargeID [0..1 : 0..N]</text>
+<text x="1200" y="2869" font-family="Consolas,monospace" font-size="16" fill="#203d30">22  Member -&gt; PointExchange.MemberID [1 : 0..N]</text>
+<text x="1200" y="2900" font-family="Consolas,monospace" font-size="16" fill="#203d30">23  Coupon -&gt; PointExchange.CouponID [1 : 0..N]</text>
+<text x="1200" y="2931" font-family="Consolas,monospace" font-size="16" fill="#203d30">24  MemberCoupon -&gt; PointExchange.MemberCouponID [1 : 0..N]</text>
+<text x="1200" y="2962" font-family="Consolas,monospace" font-size="16" fill="#203d30">25  Member -&gt; PointLedger.MemberID [1 : 0..N]</text>
+<text x="1200" y="2993" font-family="Consolas,monospace" font-size="16" fill="#203d30">26  SalesOrder -&gt; PointLedger.OrderID [0..1 : 0..3]</text>
+<text x="1200" y="3024" font-family="Consolas,monospace" font-size="16" fill="#203d30">27  PointExchange -&gt; PointLedger.ExchangeID [0..1 : 0..2]</text>
+<text x="1200" y="3055" font-family="Consolas,monospace" font-size="16" fill="#203d30">28  SalesOrder -&gt; Delivery.OrderID [1 : 0..1]</text>
+<text x="1200" y="3086" font-family="Consolas,monospace" font-size="16" fill="#203d30">29  Employee -&gt; Delivery.RiderID [0..1 : 0..N]</text>
+<text x="1200" y="3117" font-family="Consolas,monospace" font-size="16" fill="#203d30">30  Ingredient -&gt; StockMovement.IngredientID [1 : 0..N]</text>
+<text x="1200" y="3148" font-family="Consolas,monospace" font-size="16" fill="#203d30">31  SalesOrder -&gt; StockMovement.OrderID [0..1 : 0..N]</text>
+<text x="1200" y="3179" font-family="Consolas,monospace" font-size="16" fill="#203d30">32  Employee -&gt; StockMovement.EmployeeID [1 : 0..N]</text>
+<text x="1200" y="3210" font-family="Consolas,monospace" font-size="16" fill="#203d30">33  SalesOrder -&gt; StockReservation.OrderID [1 : 0..N]</text>
+<text x="1200" y="3241" font-family="Consolas,monospace" font-size="16" fill="#203d30">34  Ingredient -&gt; StockReservation.IngredientID [1 : 0..N]</text>
+</svg>

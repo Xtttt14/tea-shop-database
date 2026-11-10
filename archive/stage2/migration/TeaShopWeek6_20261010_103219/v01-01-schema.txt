@@ -1,0 +1,2 @@
+﻿Sqlcmd: 错误: Microsoft ODBC Driver 18 for SQL Server : 用户 'YQ-202507031922\Administrator' 登录失败。。
+Sqlcmd: 错误: Microsoft ODBC Driver 18 for SQL Server : 无法打开登录所请求的数据库 "TeaShopWeek6_20261010_103219_v01"。登录失败。。

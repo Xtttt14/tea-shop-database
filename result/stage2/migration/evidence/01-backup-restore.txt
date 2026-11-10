@@ -1,0 +1,8 @@
+﻿已为数据库 'TeaShopWeek6_20261014_Aligned_v01'，文件 'TeaShopWeek6_20261014_Aligned_v01' (位于文件 1 上)处理了 912 页。
+已为数据库 'TeaShopWeek6_20261014_Aligned_v01'，文件 'TeaShopWeek6_20261014_Aligned_v01_log' (位于文件 1 上)处理了 2 页。
+BACKUP DATABASE 成功处理了 914 页，花费 0.013 秒(548.978 MB/秒)。
+文件 1 上的备份集有效。
+已为数据库 'TeaShopWeek6_20261014_Aligned_v10'，文件 'TeaShopWeek6_20261014_Aligned_v01' (位于文件 1 上)处理了 912 页。
+已为数据库 'TeaShopWeek6_20261014_Aligned_v10'，文件 'TeaShopWeek6_20261014_Aligned_v01_log' (位于文件 1 上)处理了 2 页。
+RESTORE DATABASE 成功处理了 914 页，花费 0.010 秒(713.671 MB/秒)。
+D:\Program Files\Microsoft SQL Server\MSSQL17.SQLEXPRESS\MSSQL\DATA\TeaShopWeek6_20261014_Aligned.bak

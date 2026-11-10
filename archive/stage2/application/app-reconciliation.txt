@@ -1,0 +1,17 @@
+﻿Status Checks                                                                       
+------ -----------------------------------------------------------------------------
+PASSED stock bounds/reservations/movements/points/amounts/member eligibility/refunds
+OrderID     OrderNo                        Channel    MemberID    Status           Payable        PointsOptIn PointsAwardSnapshot
+----------- ------------------------------ ---------- ----------- ---------------- -------------- ----------- -------------------
+          7 WEB-7                          ONLINE               1 COMPLETED                 12.00           1                  12
+          8 WEB-8                          COUNTER           NULL COMPLETED                 12.00           0                   0
+          9 WEB-9                          COUNTER              1 COMPLETED                 12.00           0                   0
+         10 WEB-10                         ONLINE               1 CANCELLED                 12.00           1                  12
+         11 WEB-11                         ONLINE               1 COMPLETED                 12.00           1                  12
+         12 WEB-12                         COUNTER           NULL COMPLETED                 12.00           0                   0
+         13 WEB-13                         COUNTER              1 COMPLETED                 12.00           0                   0
+         14 WEB-14                         ONLINE               1 CANCELLED                 12.00           1                  12
+         15 WEB-15                         ONLINE               1 COMPLETED                 12.00           1                  12
+         16 WEB-16                         COUNTER           NULL COMPLETED                 12.00           0                   0
+         17 WEB-17                         COUNTER              1 COMPLETED                 12.00           0                   0
+         18 WEB-18                         ONLINE               1 CANCELLED                 12.00           1                  12

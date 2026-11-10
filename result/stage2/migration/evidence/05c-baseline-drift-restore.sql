@@ -1,0 +1,1 @@
+IF OBJECT_ID('dbo.PointExchangeEvent') IS NOT NULL THROW 56205,'Baseline rejection left a new table',1; ALTER TABLE dbo.Product WITH CHECK CHECK CONSTRAINT CK_Product_Price;

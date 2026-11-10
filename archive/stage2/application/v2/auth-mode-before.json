@@ -1,0 +1,17 @@
+{
+  "windows_authentication_only": 1,
+  "sql_logins": [
+    {
+      "name": "sa",
+      "disabled": true
+    },
+    {
+      "name": "##MS_PolicyEventProcessingLogin##",
+      "disabled": true
+    },
+    {
+      "name": "##MS_PolicyTsqlExecutionLogin##",
+      "disabled": true
+    }
+  ]
+}

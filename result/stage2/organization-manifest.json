@@ -1,0 +1,2492 @@
+{
+  "organized_on": "2026-10-29",
+  "scope": "目录整理与路径修正；未执行数据库、部署或业务测试",
+  "moves": [
+    {
+      "from": "docs/stage1_ailog.md",
+      "to": "archive/stage1/docs/stage1_ailog.md",
+      "sha256_before": "cec97a94ee099dcd9ab4c145c18df8fca7432148825e40f32d50c5ccb63656eb"
+    },
+    {
+      "from": "docs/stage1_report.md",
+      "to": "archive/stage1/docs/stage1_report.md",
+      "sha256_before": "482b391a1d727ec6cdc21b8bda2f0b3256c36a3c20386f6f41efc4d012cf6bcb"
+    },
+    {
+      "from": "docs/stage1_team.md",
+      "to": "archive/stage1/docs/stage1_team.md",
+      "sha256_before": "1cd65b48a051759c2ae43f92b350248f80ecc2df53f71d6365975fe0260dca51"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/A-00-create.sql",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/A-00-create.sql",
+      "sha256_before": "347f3aebcf574b6d455d6d6c76652325122002176f961a8cdbd7c40ff79e881f"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/A-00-create.txt",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/A-00-create.txt",
+      "sha256_before": "e0ce4cefccfc1553c8e2d88444259089bc164b95e4301e718a533adbf0a80591"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/A-01-schema.sql",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/A-01-schema.sql",
+      "sha256_before": "6b9558745b240facc584e7dfd461bcc8cdc56f8d2e9a97bee9c13fb3b40495ca"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/A-01-schema.txt",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/A-01-schema.txt",
+      "sha256_before": "5e3315e5dd78d43fe777de585adb8e9c6488c4c7f03d356e1c29f05d32f35afa"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/A-02-seed.sql",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/A-02-seed.sql",
+      "sha256_before": "90bb8e44bd202d8636d8d7a6621b25ffd6b0e18378e8e17b4cabcbf9b8dbcc81"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/A-02-seed.txt",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/A-02-seed.txt",
+      "sha256_before": "b1e7d2f24d41dffe6606a269727060166c1ffdcef7b23e7cffb137c7ef033021"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/A-after.sql",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/A-after.sql",
+      "sha256_before": "eba953bf1ab2457857896ae2607f17034c7d628f72ba40b34b50dad2eb46f547"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/A-after.txt",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/A-after.txt",
+      "sha256_before": "b850a2467c0252601fdd21f73f1ae8374a6fce7d0ac1bf26c18220eb62ac8ed9"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/A-before.sql",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/A-before.sql",
+      "sha256_before": "eba953bf1ab2457857896ae2607f17034c7d628f72ba40b34b50dad2eb46f547"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/A-before.txt",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/A-before.txt",
+      "sha256_before": "b850a2467c0252601fdd21f73f1ae8374a6fce7d0ac1bf26c18220eb62ac8ed9"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/A-cancellation.sql",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/A-cancellation.sql",
+      "sha256_before": "dd86a5911a135c004c912d60be9b1cd8f7d883b9a8284378aeda4ffaa842517c"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/A-cancellation.txt",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/A-cancellation.txt",
+      "sha256_before": "895f007a09acbec4a6ee1a176e65af78e2e3d0063247f9dd125f540a2802519f"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/A-constraint.sql",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/A-constraint.sql",
+      "sha256_before": "039425aa5b9e5262dd895661ace55060cf10fe580beeef30c6293f2ea46e6915"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/A-constraint.txt",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/A-constraint.txt",
+      "sha256_before": "df57ba78cb7738f7805a144614c804fbc9b232aa7dfc23b8c2b69191fe55301a"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/A-crud.sql",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/A-crud.sql",
+      "sha256_before": "656b0decf8982e25b329f51ffc9b9326f25d1591b202f9c432c143d2fc03cc2d"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/A-crud.txt",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/A-crud.txt",
+      "sha256_before": "2d671ea1f0983fb6db6145d2ae22804ae8b85dd07917bc57d505dce1f4663961"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/A-inspect.sql",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/A-inspect.sql",
+      "sha256_before": "77941e71e0c062b75ec200fd291f3e4da2c7b2693d8532ad5253b05d3d10e407"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/A-inspect.txt",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/A-inspect.txt",
+      "sha256_before": "fb3f4dfe83513494af1d54c9ab2ee95f9202dab47d4585e56cbedc23549ebaad"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/A-query.sql",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/A-query.sql",
+      "sha256_before": "df8c0f5c0674a13b4db1e1737944dcc24314a59847dd0772a2228e8efba6ada0"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/A-query.txt",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/A-query.txt",
+      "sha256_before": "3dbcadbee5bc34f030c63b84ae4900a7944604f5192c4467e411f76871a9e4af"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/A-role.sql",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/A-role.sql",
+      "sha256_before": "e5909a76e93e21c8110fe78c912fcec2959d613be3b6321ed8a89db4384904aa"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/A-role.txt",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/A-role.txt",
+      "sha256_before": "a6abd2cbceec021e5b519158543197ed51366dbfa778a08c58baa2e1b8706584"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/A-services.sql",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/A-services.sql",
+      "sha256_before": "a5aa14a08fdc5ebe22216d27034a4469e377faeda0b98ba080796e06519639ed"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/A-services.txt",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/A-services.txt",
+      "sha256_before": "a7e8c33afac17ce605daaf221de700247457c7b64e3c894cf2dfb21230b38ac6"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/A-test.sql",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/A-test.sql",
+      "sha256_before": "a7989f38f57b0baaa4cbfb2855383630b2509ed461135b35c9cfe7bad10b859b"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/A-test.txt",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/A-test.txt",
+      "sha256_before": "db6c6f20f5362e0f74f50743d26a04dd16cae630129dbfc683ca1e751a61ae58"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/A-view.sql",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/A-view.sql",
+      "sha256_before": "3cdcdc920e7e2f01613d0e78a5ed41a28d8e31eee16dab5eb5ef93f8dd3d305d"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/A-view.txt",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/A-view.txt",
+      "sha256_before": "fd94d6700965f8369f59a55deca3cff5313196be8295358eadd9f261e3d907d0"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/B-00-create.sql",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/B-00-create.sql",
+      "sha256_before": "b7b80900ba030493ed416fef1831c9df85349cb9c41caa76363e78335d677813"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/B-00-create.txt",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/B-00-create.txt",
+      "sha256_before": "e0ce4cefccfc1553c8e2d88444259089bc164b95e4301e718a533adbf0a80591"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/B-01-schema.sql",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/B-01-schema.sql",
+      "sha256_before": "6ecc92761517a30d8b06a5ed10322cc9697cd855d4e920f6b67a85e7831fcc80"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/B-01-schema.txt",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/B-01-schema.txt",
+      "sha256_before": "a9018e08c8e8fad6ffe20c9a8b91c42a9df5c6dadfb30a9f5dd4a9df65d97b73"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/B-02-seed.sql",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/B-02-seed.sql",
+      "sha256_before": "9028c6016b1272ef3ba3ca17b1ea9ebe7dfdb17d78bf5ceadbc7c4ce78d34c53"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/B-02-seed.txt",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/B-02-seed.txt",
+      "sha256_before": "9929e0685065f651ae6c27fb2f4675fb865d456ec8a51fcf8e8791ec2ba7e3d8"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/B-after.sql",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/B-after.sql",
+      "sha256_before": "eba953bf1ab2457857896ae2607f17034c7d628f72ba40b34b50dad2eb46f547"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/B-after.txt",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/B-after.txt",
+      "sha256_before": "b850a2467c0252601fdd21f73f1ae8374a6fce7d0ac1bf26c18220eb62ac8ed9"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/B-before.sql",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/B-before.sql",
+      "sha256_before": "eba953bf1ab2457857896ae2607f17034c7d628f72ba40b34b50dad2eb46f547"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/B-before.txt",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/B-before.txt",
+      "sha256_before": "b850a2467c0252601fdd21f73f1ae8374a6fce7d0ac1bf26c18220eb62ac8ed9"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/B-cancellation.sql",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/B-cancellation.sql",
+      "sha256_before": "42fb2e258b1ce46289944289ac003135a2dffa6ee5fc1a6c6c3b75fe4d800d4d"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/B-cancellation.txt",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/B-cancellation.txt",
+      "sha256_before": "f8c64048da92843a4ce00cde5c25526682fd34bd833b3dea308642ee4b2b6798"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/B-constraint.sql",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/B-constraint.sql",
+      "sha256_before": "d6a861370ff1049d93aa0e8cf7658c2758337b43830126363928c11a5a964b33"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/B-constraint.txt",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/B-constraint.txt",
+      "sha256_before": "66359d8a88d7feb973b753d450409aed10ead12274c2bcf3e1d96e885e8ce6fb"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/B-crud.sql",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/B-crud.sql",
+      "sha256_before": "c3030499d18d333125ce281ef3b0b6f940f8662ab1226ea50b7cbd6e49400da6"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/B-crud.txt",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/B-crud.txt",
+      "sha256_before": "c74ec64d373d5f584bec9a2eed4fadb0f27d694ce9db5105b0b709b001f0261e"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/B-inspect.sql",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/B-inspect.sql",
+      "sha256_before": "77941e71e0c062b75ec200fd291f3e4da2c7b2693d8532ad5253b05d3d10e407"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/B-inspect.txt",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/B-inspect.txt",
+      "sha256_before": "d6fe7f45100008036432971ea2cafd546e483bfb321ce2d52f45d2bbe11a1a9f"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/B-query.sql",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/B-query.sql",
+      "sha256_before": "10deadc7bc746cc586adf6b6901f9eb5e473134be7d51a5e7864e26a3ddf59dc"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/B-query.txt",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/B-query.txt",
+      "sha256_before": "079cf6d70a5799110b92aeb1d21fcf72ea494e023df621674477e2e18345908d"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/B-role.sql",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/B-role.sql",
+      "sha256_before": "e72168e903aa5d1dd8e8fc5884f31f22ddaf80868c6db068e88d63cc9cb50440"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/B-role.txt",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/B-role.txt",
+      "sha256_before": "ed1543aecc2d4c372c9538554e8cb9202cd930a74d94d5d0cecfe570da42827c"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/B-services.sql",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/B-services.sql",
+      "sha256_before": "044a378b217e42f4de126ee87f8c3c801f131d4eb84e8538d502992bbebf0295"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/B-services.txt",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/B-services.txt",
+      "sha256_before": "1c2914558ab52ebe739c1e71d9cba9af53df2c0f6b0b1b8d9d2e69e84a03c7c1"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/B-test.sql",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/B-test.sql",
+      "sha256_before": "a77faf300e25049b2127b8561d36fe1b0fc88a9a087c74cf69c3dcb7a0558451"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/B-test.txt",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/B-test.txt",
+      "sha256_before": "3f03e01faade3e05a0aacc626427f3863450413f6333ce72c9d8889cda913e65"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/B-view.sql",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/B-view.sql",
+      "sha256_before": "440c6841da67422a80e8757ab10a9f13ced700ee5dbbd47253eae41a94eebee8"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/B-view.txt",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/B-view.txt",
+      "sha256_before": "5d14f3261870bc693e5f095e109e8ec91f1e626f862cb02d805d31bbb6205614"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/manifest.json",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/manifest.json",
+      "sha256_before": "8c6de6ed435e25694c83c0bf78c59cf7ed9baa71d3cf5497ce86054ad933864c"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/README.md",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/README.md",
+      "sha256_before": "c954f5a1c7db1e00155cb782477d516a70efa88a1ff89ba1b467a329dbcab01d"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/submission.json",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/submission.json",
+      "sha256_before": "ce8663f96de195f3210425fad7d82d79eb6b99491758b6790dcecbcc0a576b9f"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/pages/01-database-01.html",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/pages/01-database-01.html",
+      "sha256_before": "2152b24049546097f045c94c5b43b5352df4112eb7394f30818588c067ee17fa"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/pages/01-database-02.html",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/pages/01-database-02.html",
+      "sha256_before": "cd23c978de3976d75096280cabfb559e2d1b26bf11c8424c77ff2f4f3aad4b72"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/pages/02-crud-01.html",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/pages/02-crud-01.html",
+      "sha256_before": "0b152c29892b4e7bd53e6a097e2c8e2326f4b9ad042e4ee62f2c98d1289773a6"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/pages/02-crud-02.html",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/pages/02-crud-02.html",
+      "sha256_before": "f0161797123c9b2a16046db6fb6d036b47e5cf2d2351de3479476ab2d660fda6"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/pages/03-queries-01.html",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/pages/03-queries-01.html",
+      "sha256_before": "38375ba31dfcc4d8245af8fd046cdefc863cfc0dcbaf4f6bb5c8715264ad929b"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/pages/03-queries-02.html",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/pages/03-queries-02.html",
+      "sha256_before": "4b8a1d9c99ac3e93fa33f85d895b19edb46f9ff6355297f363c3819e3e18014b"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/pages/04-views-01.html",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/pages/04-views-01.html",
+      "sha256_before": "91d635f56de543c79114f3dfc0d9b52ff4efa4c545f4db1dd416e24f744cfcc2"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/pages/05-constraints-01.html",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/pages/05-constraints-01.html",
+      "sha256_before": "0da6a26d258c8ebec1223181b97c0f5e48c89c1d1c10fd01dbcea775638fa76f"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/pages/06-roles-01.html",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/pages/06-roles-01.html",
+      "sha256_before": "620ac21773bd79263d8057dfe42332d50e436ec644f47c83af779a6bde264761"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/pages/06-roles-02.html",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/pages/06-roles-02.html",
+      "sha256_before": "dcd9ec6fcccef460372def9be1596f2b5dc474c7326cf0cfb0b14080276c34fa"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/pages/07-tests-01.html",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/pages/07-tests-01.html",
+      "sha256_before": "8b86e6434d5d5d4c003cb822ebced3e8b89e1aafad32604af2c7233e4e9b6c37"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/pages/07-tests-02.html",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/pages/07-tests-02.html",
+      "sha256_before": "719e50fa1e3aa93e274ead2751099f9e3ba45a6fcaa88798dcb370b864a5e58c"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/pages/08-services-01.html",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/pages/08-services-01.html",
+      "sha256_before": "6d77a1e8f8bf4d345607e8d4ff064423f484971b3ff641e2860af5992598bffc"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/pages/09-cancellation-01.html",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/pages/09-cancellation-01.html",
+      "sha256_before": "1415e4a6bf5dd14b7fafde8f4265f088302811c5318a15c4b88b67f7d6457f48"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/pages/10-reproduction-01.html",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/pages/10-reproduction-01.html",
+      "sha256_before": "3f283b99a1f907305901e6ce5d356f7f48ab29e031d3ce99ff7ac97ad38ed17f"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/screenshots/01-database-01.png",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/screenshots/01-database-01.png",
+      "sha256_before": "02ec87db8fd8571849a0c5daa9202e8424b699e1b1aa5ae4261d74256dddcf8f"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/screenshots/01-database-02.png",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/screenshots/01-database-02.png",
+      "sha256_before": "33d999daa47becc0f8de52b36a218d52fbfdc4ae53366bf183bd5b0c7e2d4ad3"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/screenshots/02-crud-01.png",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/screenshots/02-crud-01.png",
+      "sha256_before": "8b4e3cdd2a27acaa2c2581bfc17dde9a7ba0dfe354a27d9afd312249f15736d5"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/screenshots/02-crud-02.png",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/screenshots/02-crud-02.png",
+      "sha256_before": "f5d723dcf5ec638afb076ed3f991d87897dd77d9b95a2f4cea5c8af2c580d1d7"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/screenshots/03-queries-01.png",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/screenshots/03-queries-01.png",
+      "sha256_before": "32c562537d2a9e9ad574ec394ba19eafc5e7b9ebe9bdf992a7438fb04bd25d16"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/screenshots/03-queries-02.png",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/screenshots/03-queries-02.png",
+      "sha256_before": "ce20b4956490c45370fdcaf86b479f38c94b3a22bae627e8631b95e22d4cb7c7"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/screenshots/04-views-01.png",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/screenshots/04-views-01.png",
+      "sha256_before": "d879583bdbc25e8cab86cf17934f7d3d7626f5be59e6afa27916831371d947ef"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/screenshots/05-constraints-01.png",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/screenshots/05-constraints-01.png",
+      "sha256_before": "c797551805ffb3054e771093db2bb60cabe01841a7f423c628f7da08d0c1a1ad"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/screenshots/06-roles-01.png",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/screenshots/06-roles-01.png",
+      "sha256_before": "e613d1ae7f541ad1d0e059a755c301ba2018d9b8ecdf567ae1335ba24ef168b2"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/screenshots/06-roles-02.png",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/screenshots/06-roles-02.png",
+      "sha256_before": "fe3abe582325f65d0f6db8ac3da510c2bd917053f4fb1629f2edf80a3899ff29"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/screenshots/07-tests-01.png",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/screenshots/07-tests-01.png",
+      "sha256_before": "5441ecb71bfd02832c59cdeb7537da715b283bddab70482b965e81ec5de534fb"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/screenshots/07-tests-02.png",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/screenshots/07-tests-02.png",
+      "sha256_before": "62df1c467084e9483491e8a70cd542cc2ec9d736128202b704ffb1d1e3db7954"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/screenshots/08-services-01.png",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/screenshots/08-services-01.png",
+      "sha256_before": "5abd83aaac0b5b979da237db302f7323a92b4f271f709825d2e98b0a901483bb"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/screenshots/09-cancellation-01.png",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/screenshots/09-cancellation-01.png",
+      "sha256_before": "28089d26a3ebf438a0e1682fd9ca5c50b298252bc46e449ca7c57bebb633041d"
+    },
+    {
+      "from": "result/runs/TeaShopVerify_20261003_131319/screenshots/10-reproduction-01.png",
+      "to": "archive/stage1/results/TeaShopVerify_20261003_131319/screenshots/10-reproduction-01.png",
+      "sha256_before": "dde345260f3bb74c88ddfcdacf52c4df6da8faf8794cebc18465abb28090b31b"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103219/00-preflight.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103219/00-preflight.sql",
+      "sha256_before": "69643e547524d0b064255e6d0cee12841f56599c3091efd128c92822bf453ce0"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103219/00-preflight.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103219/00-preflight.txt",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103219/manifest.json",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103219/manifest.json",
+      "sha256_before": "85129c9c5415149990ec3e2c31306a810fbdae87d8a36e95fd7408bc7a0163c0"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103219/v01-00-create.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103219/v01-00-create.sql",
+      "sha256_before": "2f994069a4d5bb8ec0b342f606daf535fedf620fcacfb283ea923d033d8d7ad6"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103219/v01-00-create.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103219/v01-00-create.txt",
+      "sha256_before": "e0ce4cefccfc1553c8e2d88444259089bc164b95e4301e718a533adbf0a80591"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103219/v01-01-schema.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103219/v01-01-schema.sql",
+      "sha256_before": "8412481ff74ce3276671621770631f3c6e4ac800ff1e8b868b6a97b101b6339f"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103219/v01-01-schema.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103219/v01-01-schema.txt",
+      "sha256_before": "c22771c8b5c059107d7eecb6c34d1ccf13f7541bb070e91058f31691246c7218"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103250/00-preflight.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103250/00-preflight.sql",
+      "sha256_before": "0db8d2a1a4565a76a854be59204fb3b5c51d1b6f49042643680e597c5a52f661"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103250/00-preflight.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103250/00-preflight.txt",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103250/01-backup-restore.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103250/01-backup-restore.sql",
+      "sha256_before": "460aa4773ff26ef81077cd283ec19b8d4d093f5190d373a8683fe70f234c6eaf"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103250/01-backup-restore.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103250/01-backup-restore.txt",
+      "sha256_before": "0f593b967c8b94bff471f2edc4cfdfd8c96a44100bab0c0f433dfc5278dcb09e"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103250/02-baseline.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103250/02-baseline.sql",
+      "sha256_before": "0ed4ca8395ce94ac449f8ab8ac36b203d37bd45294dd39824cd96fd8756070fe"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103250/02-baseline.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103250/02-baseline.txt",
+      "sha256_before": "331e69c9ac712b08472d8518bcad4c74a974468ff7b3098d6aa427323509a5f2"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103250/copy-snapshot.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103250/copy-snapshot.sql",
+      "sha256_before": "eba953bf1ab2457857896ae2607f17034c7d628f72ba40b34b50dad2eb46f547"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103250/copy-snapshot.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103250/copy-snapshot.txt",
+      "sha256_before": "b60ab0a1d4ef61161fb1afb1f31241c577288b3010f313e0d41499ba73812248"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103250/manifest.json",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103250/manifest.json",
+      "sha256_before": "b9284f1915315bf01fdbbc0fe334dd647f9eacb78ed7547c5a5c9aea1d67913b"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103250/v01-00-create.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103250/v01-00-create.sql",
+      "sha256_before": "d9e7f8acb1bf0bcf63ebc2f6324264a29eb2e22e9c7133d2c00198312f40d57d"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103250/v01-00-create.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103250/v01-00-create.txt",
+      "sha256_before": "e0ce4cefccfc1553c8e2d88444259089bc164b95e4301e718a533adbf0a80591"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103250/v01-01-schema.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103250/v01-01-schema.sql",
+      "sha256_before": "c35e832723fd7a3d9739fe1ff91a107326d4da02cdb567117cd2724d01b1fac8"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103250/v01-01-schema.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103250/v01-01-schema.txt",
+      "sha256_before": "7fa60d2aa2834226127e32813e48dd20507f47cf42ac7ea5c623913735287963"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103250/v01-02-seed.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103250/v01-02-seed.sql",
+      "sha256_before": "fab0ff6946d75f149804ee5e6aec0883fe3a6d5235f6d6660b4e297e99bfc9d9"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103250/v01-02-seed.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103250/v01-02-seed.txt",
+      "sha256_before": "0e2ba83e94de565a5e88d74a81e850596d37cd850a53c132aa66b239172135b5"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103250/v01-constraint.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103250/v01-constraint.sql",
+      "sha256_before": "73cb12bc18ea98a4691611c5dafa182845a76acc3344a4d3d955a962fcf7848b"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103250/v01-constraint.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103250/v01-constraint.txt",
+      "sha256_before": "c310b16a4ed4e614a88eddac6991b818970b006b44a2607a6b9798df27abd3d2"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103250/v01-copy-only.bak",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103250/v01-copy-only.bak",
+      "sha256_before": "17c5cd9a4071873eb3fd3b43e236bac29a15000c8c7319fd4cb8cb83a05e2e8a"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103250/v01-role.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103250/v01-role.sql",
+      "sha256_before": "655f1a7385c2ca4f259fe8a21ab588701b2e84756aaa1065ce0cea4d55961a51"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103250/v01-role.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103250/v01-role.txt",
+      "sha256_before": "aa97eebbd10b5fbb0c33a6856f55020e83c5da077772918bec95eb8904f3e3d2"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103250/v01-snapshot-before.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103250/v01-snapshot-before.sql",
+      "sha256_before": "eba953bf1ab2457857896ae2607f17034c7d628f72ba40b34b50dad2eb46f547"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103250/v01-snapshot-before.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103250/v01-snapshot-before.txt",
+      "sha256_before": "b60ab0a1d4ef61161fb1afb1f31241c577288b3010f313e0d41499ba73812248"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103250/v01-test.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103250/v01-test.sql",
+      "sha256_before": "675ea879d219fcdce9c05ad96a82a9497888c1c8b1fed738d1d363de9be8b0ad"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103250/v01-test.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103250/v01-test.txt",
+      "sha256_before": "eca49142564afaadf5c04a55b6b301d3366efe6477c251a072f5270a2e9eaaf4"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103250/v01-view.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103250/v01-view.sql",
+      "sha256_before": "faae5bf8a7de3c668feecba0aac346b61e20ccddd05a4553c5d06f9136b9d457"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103250/v01-view.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103250/v01-view.txt",
+      "sha256_before": "1ddfeffde8fa7aa0519d9c90b7804604d8190d38130bcdd5d97b7476036d80d2"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/00-preflight.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/00-preflight.sql",
+      "sha256_before": "8add8fce138c0c47d1d8d58a0cee16ff0dd9897d296c9ab1ac1553fa09db4bbe"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/00-preflight.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/00-preflight.txt",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/01-backup-restore.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/01-backup-restore.sql",
+      "sha256_before": "88d3afaf67ed5a5bdef4f6734df5cb399b09faafb8ae60f65eefbb62ccf06ac7"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/01-backup-restore.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/01-backup-restore.txt",
+      "sha256_before": "681655791c89814ada433e5cb744b3af5ccbabe6a722ca455dc6e48d4325b882"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/02-baseline.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/02-baseline.sql",
+      "sha256_before": "28761f9f79580821db2a2ef3ce40fa516c3c9d1fe258ab846abdf25d1c64b945"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/02-baseline.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/02-baseline.txt",
+      "sha256_before": "17e4f86d83bc0a2b10bbef7808dfc69c9198acee7a0e2c18fe9689455414766a"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/03-conflict-inject.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/03-conflict-inject.sql",
+      "sha256_before": "62e5e3cb2f02dca738efaad2e985d01fd03cb7e1bfbc86934da739fbaf39b745"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/03-conflict-inject.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/03-conflict-inject.txt",
+      "sha256_before": "bfdb8c654e2e8a01033a1994dba8429f490403469781b7b0fd9f5bf1cf27f3ee"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/04-conflict-rejected.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/04-conflict-rejected.sql",
+      "sha256_before": "d0033a656b3a59b929343e5f83895df843a849668e0a5b19a82988c87462d68d"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/04-conflict-rejected.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/04-conflict-rejected.txt",
+      "sha256_before": "eb0af24610c81c053338c2a9630403989c0b1c32ee5e96db429683b49667853d"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/05-conflict-restore.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/05-conflict-restore.sql",
+      "sha256_before": "2916d4a6714849c3c446fa131b0b28d6c15086a97244e19336951fecc280dd7d"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/05-conflict-restore.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/05-conflict-restore.txt",
+      "sha256_before": "bfdb8c654e2e8a01033a1994dba8429f490403469781b7b0fd9f5bf1cf27f3ee"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/06-rollback-inject.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/06-rollback-inject.sql",
+      "sha256_before": "185e492887fa22e63ce356cdefc77a9a0e1c67f98d1a52eb8f0fd8d23bbfc6d9"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/06-rollback-inject.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/06-rollback-inject.txt",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/07-rollback-rejected.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/07-rollback-rejected.sql",
+      "sha256_before": "d0033a656b3a59b929343e5f83895df843a849668e0a5b19a82988c87462d68d"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/07-rollback-rejected.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/07-rollback-rejected.txt",
+      "sha256_before": "2f533ef2eb44b0b852b14f7db37591c2a7abd69c642f4eddc8fb0760fcf1e471"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/08-rollback-check.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/08-rollback-check.sql",
+      "sha256_before": "544d98bae8c1822f796f58e53dc3dc835837f9764813544dfdbecc87159b6ec2"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/08-rollback-check.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/08-rollback-check.txt",
+      "sha256_before": "b40d0eea14e63bc8eac4041f4390b07517f26eb05aacaf8e0ee716377e529389"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/09-migration.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/09-migration.sql",
+      "sha256_before": "d0033a656b3a59b929343e5f83895df843a849668e0a5b19a82988c87462d68d"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/09-migration.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/09-migration.txt",
+      "sha256_before": "a0cce3dcc6a8a826b98aa272365e15fe8e90ae8015d34e0c8e4eaf6191947960"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/10-regression.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/10-regression.sql",
+      "sha256_before": "78f3bcd7fb889b88a5f9afd3a2e29f59c68553647c95d0cccd13a355aca1b784"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/10-regression.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/10-regression.txt",
+      "sha256_before": "75634084d5b380de5fc28e0f62006ca1258545eee269fa0f414010945ebbe7a6"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/11-repeat-rejected.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/11-repeat-rejected.sql",
+      "sha256_before": "d0033a656b3a59b929343e5f83895df843a849668e0a5b19a82988c87462d68d"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/11-repeat-rejected.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/11-repeat-rejected.txt",
+      "sha256_before": "5b21b77ee4efe8bf641494a239f99130a60a17849fb140ca04735f821cda3bf4"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/copy-snapshot.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/copy-snapshot.sql",
+      "sha256_before": "eba953bf1ab2457857896ae2607f17034c7d628f72ba40b34b50dad2eb46f547"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/copy-snapshot.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/copy-snapshot.txt",
+      "sha256_before": "b60ab0a1d4ef61161fb1afb1f31241c577288b3010f313e0d41499ba73812248"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/manifest.json",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/manifest.json",
+      "sha256_before": "ef538785c6c121da51080b41101b959241f66bea0b96747233da8f7b84352848"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/v01-00-create.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/v01-00-create.sql",
+      "sha256_before": "f966a76eff46b57d888bedbad242c0d84d269350ba8708686bb970dded1e56f5"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/v01-00-create.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/v01-00-create.txt",
+      "sha256_before": "e0ce4cefccfc1553c8e2d88444259089bc164b95e4301e718a533adbf0a80591"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/v01-01-schema.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/v01-01-schema.sql",
+      "sha256_before": "c39b5a635cdaefab830c76fd800e6455787c009a714fd968454d624df225a820"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/v01-01-schema.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/v01-01-schema.txt",
+      "sha256_before": "94422c5e3c7ab81491d463f3f8ddc8872135d21f2762cf1d0baf0e01a86a6604"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/v01-02-seed.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/v01-02-seed.sql",
+      "sha256_before": "a9ad6d30a12aea60f72356fd98f06d5daab0bb6b08ad4d3af13e1234c58f6ef6"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/v01-02-seed.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/v01-02-seed.txt",
+      "sha256_before": "8963c6a88a73d11a19b98b50291035d1d4de522cb2d1a7ebfc789ea9dbe2b14c"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/v01-constraint.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/v01-constraint.sql",
+      "sha256_before": "4e1d1eaf0a857d4ba0ecbf509dae2e8d0ed28b292a9f86894e63888c918466ff"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/v01-constraint.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/v01-constraint.txt",
+      "sha256_before": "8fabc2dc40481f302db27a17bacb952d691819fb9842088e09b9def231aa109f"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/v01-copy-only.bak",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/v01-copy-only.bak",
+      "sha256_before": "41d45b289bbf241f0030d2d3eb28f692c56def89f3a56174a3d87b8556956030"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/v01-role.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/v01-role.sql",
+      "sha256_before": "c71da9b20654490905f8c43634475204e51e223892051a248b321e98277f9695"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/v01-role.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/v01-role.txt",
+      "sha256_before": "037c58359cafeb684253ced6a437ea56a62505544abebe53fb6e9d6330e34f0f"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/v01-snapshot-after.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/v01-snapshot-after.sql",
+      "sha256_before": "eba953bf1ab2457857896ae2607f17034c7d628f72ba40b34b50dad2eb46f547"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/v01-snapshot-after.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/v01-snapshot-after.txt",
+      "sha256_before": "b60ab0a1d4ef61161fb1afb1f31241c577288b3010f313e0d41499ba73812248"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/v01-snapshot-before.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/v01-snapshot-before.sql",
+      "sha256_before": "eba953bf1ab2457857896ae2607f17034c7d628f72ba40b34b50dad2eb46f547"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/v01-snapshot-before.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/v01-snapshot-before.txt",
+      "sha256_before": "b60ab0a1d4ef61161fb1afb1f31241c577288b3010f313e0d41499ba73812248"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/v01-test.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/v01-test.sql",
+      "sha256_before": "d578196f615378cb5ff5a1c6cd734d0441991a68600c0bbc35d25ec9f7077c0d"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/v01-test.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/v01-test.txt",
+      "sha256_before": "7d2c89ea4037ea84a3906664220e762fde7616ae803b8a77e5b1b2fa7918157a"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/v01-view.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/v01-view.sql",
+      "sha256_before": "50d92fbe3664214547f26037f1880b6cc3a34cf10f0871da5c4755ea6e2934d8"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/v01-view.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/v01-view.txt",
+      "sha256_before": "813d4af4552817a170228b51b4360899bb103cb19a1c01fc2050baa7d73a6a8e"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/v10-after-regression.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/v10-after-regression.sql",
+      "sha256_before": "eba953bf1ab2457857896ae2607f17034c7d628f72ba40b34b50dad2eb46f547"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/v10-after-regression.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/v10-after-regression.txt",
+      "sha256_before": "894c1505a15bb40cdd2f2e99ea4f02f67f978309fe701e4ad9e783d76f17d6d4"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/v10-before-regression.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/v10-before-regression.sql",
+      "sha256_before": "eba953bf1ab2457857896ae2607f17034c7d628f72ba40b34b50dad2eb46f547"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103320/v10-before-regression.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103320/v10-before-regression.txt",
+      "sha256_before": "894c1505a15bb40cdd2f2e99ea4f02f67f978309fe701e4ad9e783d76f17d6d4"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/00-preflight.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/00-preflight.sql",
+      "sha256_before": "0131e83db04e0a027e07db4690eb4ecbd0847e7bd73a0c89e2f0a983ea89495f"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/00-preflight.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/00-preflight.txt",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/01-backup-restore.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/01-backup-restore.sql",
+      "sha256_before": "7e180013f06bb0c1144ed743005716e35b19c1d322d775070d617018910bb20d"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/01-backup-restore.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/01-backup-restore.txt",
+      "sha256_before": "e63a0fb4670bb730b563d1277f1e0489ce282872693b419ce6f55566cea2fa6a"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/02-baseline.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/02-baseline.sql",
+      "sha256_before": "28761f9f79580821db2a2ef3ce40fa516c3c9d1fe258ab846abdf25d1c64b945"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/02-baseline.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/02-baseline.txt",
+      "sha256_before": "c907b4e4197f6eaf2fdc2efb17deb2bac74d947369121d777618910585a73833"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/03-conflict-inject.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/03-conflict-inject.sql",
+      "sha256_before": "62e5e3cb2f02dca738efaad2e985d01fd03cb7e1bfbc86934da739fbaf39b745"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/03-conflict-inject.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/03-conflict-inject.txt",
+      "sha256_before": "bfdb8c654e2e8a01033a1994dba8429f490403469781b7b0fd9f5bf1cf27f3ee"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/04-conflict-rejected.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/04-conflict-rejected.sql",
+      "sha256_before": "3206e27971e27c0949674b839062186ccecb5653552b5f3730280f263161949e"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/04-conflict-rejected.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/04-conflict-rejected.txt",
+      "sha256_before": "eb0af24610c81c053338c2a9630403989c0b1c32ee5e96db429683b49667853d"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/05-conflict-restore.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/05-conflict-restore.sql",
+      "sha256_before": "2916d4a6714849c3c446fa131b0b28d6c15086a97244e19336951fecc280dd7d"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/05-conflict-restore.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/05-conflict-restore.txt",
+      "sha256_before": "bfdb8c654e2e8a01033a1994dba8429f490403469781b7b0fd9f5bf1cf27f3ee"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/06-rollback-inject.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/06-rollback-inject.sql",
+      "sha256_before": "185e492887fa22e63ce356cdefc77a9a0e1c67f98d1a52eb8f0fd8d23bbfc6d9"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/06-rollback-inject.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/06-rollback-inject.txt",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/07-rollback-rejected.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/07-rollback-rejected.sql",
+      "sha256_before": "3206e27971e27c0949674b839062186ccecb5653552b5f3730280f263161949e"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/07-rollback-rejected.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/07-rollback-rejected.txt",
+      "sha256_before": "2f533ef2eb44b0b852b14f7db37591c2a7abd69c642f4eddc8fb0760fcf1e471"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/08-rollback-check.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/08-rollback-check.sql",
+      "sha256_before": "544d98bae8c1822f796f58e53dc3dc835837f9764813544dfdbecc87159b6ec2"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/08-rollback-check.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/08-rollback-check.txt",
+      "sha256_before": "b40d0eea14e63bc8eac4041f4390b07517f26eb05aacaf8e0ee716377e529389"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/09-migration.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/09-migration.sql",
+      "sha256_before": "3206e27971e27c0949674b839062186ccecb5653552b5f3730280f263161949e"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/09-migration.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/09-migration.txt",
+      "sha256_before": "a0cce3dcc6a8a826b98aa272365e15fe8e90ae8015d34e0c8e4eaf6191947960"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/10-regression.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/10-regression.sql",
+      "sha256_before": "84745023baa2e01e17ce99b03dd54b31a4a2e5e250e195ca6b3ca843b0775708"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/10-regression.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/10-regression.txt",
+      "sha256_before": "ab95a8a120f3933abec155e4fab62f662b1c4f2b90c60b900d4954ebe7875619"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/11-repeat-rejected.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/11-repeat-rejected.sql",
+      "sha256_before": "3206e27971e27c0949674b839062186ccecb5653552b5f3730280f263161949e"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/11-repeat-rejected.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/11-repeat-rejected.txt",
+      "sha256_before": "5b21b77ee4efe8bf641494a239f99130a60a17849fb140ca04735f821cda3bf4"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/artifact-check.json",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/artifact-check.json",
+      "sha256_before": "d343a0ee89ebbbaba4489d981aef1ddf3714560bc97055677f796c3d5ad2bd25"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/copy-snapshot.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/copy-snapshot.sql",
+      "sha256_before": "eba953bf1ab2457857896ae2607f17034c7d628f72ba40b34b50dad2eb46f547"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/copy-snapshot.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/copy-snapshot.txt",
+      "sha256_before": "b60ab0a1d4ef61161fb1afb1f31241c577288b3010f313e0d41499ba73812248"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/er-schema-check.json",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/er-schema-check.json",
+      "sha256_before": "e8bb6682aadd579742d8f87c29a208276aa2c2b08caf2dfde1baf5fbd711ddf8"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/manifest.json",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/manifest.json",
+      "sha256_before": "78895bebe03fae7c827d3bfd40ce4f4229399ec5f19c1d72854f7e68d4871336"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/README.md",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/README.md",
+      "sha256_before": "e6dd4e8bf36f37df9e11f4380b96cdff32f34ebf4f83edba491bf59521695661"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/v01-00-create.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/v01-00-create.sql",
+      "sha256_before": "b13a1fbd89e42527d543976340f4daff257137154d3259e9f51f0a020e354bc3"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/v01-00-create.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/v01-00-create.txt",
+      "sha256_before": "e0ce4cefccfc1553c8e2d88444259089bc164b95e4301e718a533adbf0a80591"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/v01-01-schema.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/v01-01-schema.sql",
+      "sha256_before": "569abd18b6e097525c4715f450dc586a6639d3de2a4cc622dab50768a0ba9a50"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/v01-01-schema.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/v01-01-schema.txt",
+      "sha256_before": "885b679a21e2e6756efef15039603bf6d0f73320955ca14b8c35a3a9a99b398e"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/v01-02-seed.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/v01-02-seed.sql",
+      "sha256_before": "f5e9d33d9f0043b06bfa7500b3c787918e8ddd766b2f510c8db7caaaa936eed8"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/v01-02-seed.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/v01-02-seed.txt",
+      "sha256_before": "43de233a6a0f2193758ac631581304803f9381352ae1cefad0d0ff82d151e963"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/v01-constraint.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/v01-constraint.sql",
+      "sha256_before": "974c898f731218cc04de31c2f00b4b748fb6bdd1ff26e6ff173e499d2e7d2373"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/v01-constraint.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/v01-constraint.txt",
+      "sha256_before": "4bf0e5e9b6f6c5488d58295d10b78ba0974c8680dda568e9490599e6e80c64a1"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/v01-copy-only.bak",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/v01-copy-only.bak",
+      "sha256_before": "6a937fa2e3361067b923b4beb9f5d9063a69093538ed3c615816a1877483b26e"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/v01-role.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/v01-role.sql",
+      "sha256_before": "dcb1929403f6f322825b7e757d84a6550954e6ee2a1e2bf5aba160776b7effa2"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/v01-role.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/v01-role.txt",
+      "sha256_before": "60036b94b139cc995088b3d3b6d7f18a3222d532cf8b60ae5c784373d42bff1e"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/v01-snapshot-after.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/v01-snapshot-after.sql",
+      "sha256_before": "eba953bf1ab2457857896ae2607f17034c7d628f72ba40b34b50dad2eb46f547"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/v01-snapshot-after.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/v01-snapshot-after.txt",
+      "sha256_before": "b60ab0a1d4ef61161fb1afb1f31241c577288b3010f313e0d41499ba73812248"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/v01-snapshot-before.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/v01-snapshot-before.sql",
+      "sha256_before": "eba953bf1ab2457857896ae2607f17034c7d628f72ba40b34b50dad2eb46f547"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/v01-snapshot-before.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/v01-snapshot-before.txt",
+      "sha256_before": "b60ab0a1d4ef61161fb1afb1f31241c577288b3010f313e0d41499ba73812248"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/v01-test.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/v01-test.sql",
+      "sha256_before": "b3b550efd144921b2f37ccd7d3473328d0b0b9ea79473104298b05a0c178c0ee"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/v01-test.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/v01-test.txt",
+      "sha256_before": "5f92f8ca2eb231c84431e35d9914e1087f95d80eeae173d101249934188f25c2"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/v01-view.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/v01-view.sql",
+      "sha256_before": "13dcfdd70a493398f2fbf7174214d5725b35897822870892527b07bf398919b4"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/v01-view.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/v01-view.txt",
+      "sha256_before": "616eb2c49abd37b478d6b7b007064f3353592eb93709dd176ad0d732e8a07e8d"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/v10-after-regression.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/v10-after-regression.sql",
+      "sha256_before": "eba953bf1ab2457857896ae2607f17034c7d628f72ba40b34b50dad2eb46f547"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/v10-after-regression.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/v10-after-regression.txt",
+      "sha256_before": "894c1505a15bb40cdd2f2e99ea4f02f67f978309fe701e4ad9e783d76f17d6d4"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/v10-before-regression.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/v10-before-regression.sql",
+      "sha256_before": "eba953bf1ab2457857896ae2607f17034c7d628f72ba40b34b50dad2eb46f547"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_103435/v10-before-regression.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_103435/v10-before-regression.txt",
+      "sha256_before": "894c1505a15bb40cdd2f2e99ea4f02f67f978309fe701e4ad9e783d76f17d6d4"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/00-preflight.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/00-preflight.sql",
+      "sha256_before": "9e5100bc2fcb1adced1539380743f32e1e67c2982133a8a355782b86690dce78"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/00-preflight.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/00-preflight.txt",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/01-backup-restore.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/01-backup-restore.sql",
+      "sha256_before": "5f7df681c3c1f7407506b9884743287675bcb5d46b79223008bc6fcaacf8dac4"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/01-backup-restore.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/01-backup-restore.txt",
+      "sha256_before": "854f91c27017472858c9762901027c90d258fb40a1d03e5397ef964a68db7347"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/02-baseline.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/02-baseline.sql",
+      "sha256_before": "28761f9f79580821db2a2ef3ce40fa516c3c9d1fe258ab846abdf25d1c64b945"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/02-baseline.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/02-baseline.txt",
+      "sha256_before": "17e4f86d83bc0a2b10bbef7808dfc69c9198acee7a0e2c18fe9689455414766a"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/03-conflict-inject.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/03-conflict-inject.sql",
+      "sha256_before": "62e5e3cb2f02dca738efaad2e985d01fd03cb7e1bfbc86934da739fbaf39b745"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/03-conflict-inject.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/03-conflict-inject.txt",
+      "sha256_before": "bfdb8c654e2e8a01033a1994dba8429f490403469781b7b0fd9f5bf1cf27f3ee"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/04-conflict-rejected.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/04-conflict-rejected.sql",
+      "sha256_before": "bf5a12fbcd84471bf809a782cfb3912a93ade653ed783667ed3e0d2522f15456"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/04-conflict-rejected.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/04-conflict-rejected.txt",
+      "sha256_before": "eb0af24610c81c053338c2a9630403989c0b1c32ee5e96db429683b49667853d"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/05-conflict-restore.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/05-conflict-restore.sql",
+      "sha256_before": "2916d4a6714849c3c446fa131b0b28d6c15086a97244e19336951fecc280dd7d"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/05-conflict-restore.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/05-conflict-restore.txt",
+      "sha256_before": "bfdb8c654e2e8a01033a1994dba8429f490403469781b7b0fd9f5bf1cf27f3ee"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/06-rollback-inject.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/06-rollback-inject.sql",
+      "sha256_before": "185e492887fa22e63ce356cdefc77a9a0e1c67f98d1a52eb8f0fd8d23bbfc6d9"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/06-rollback-inject.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/06-rollback-inject.txt",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/07-rollback-rejected.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/07-rollback-rejected.sql",
+      "sha256_before": "bf5a12fbcd84471bf809a782cfb3912a93ade653ed783667ed3e0d2522f15456"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/07-rollback-rejected.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/07-rollback-rejected.txt",
+      "sha256_before": "2f533ef2eb44b0b852b14f7db37591c2a7abd69c642f4eddc8fb0760fcf1e471"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/08-rollback-check.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/08-rollback-check.sql",
+      "sha256_before": "544d98bae8c1822f796f58e53dc3dc835837f9764813544dfdbecc87159b6ec2"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/08-rollback-check.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/08-rollback-check.txt",
+      "sha256_before": "b40d0eea14e63bc8eac4041f4390b07517f26eb05aacaf8e0ee716377e529389"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/09-migration.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/09-migration.sql",
+      "sha256_before": "bf5a12fbcd84471bf809a782cfb3912a93ade653ed783667ed3e0d2522f15456"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/09-migration.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/09-migration.txt",
+      "sha256_before": "a0cce3dcc6a8a826b98aa272365e15fe8e90ae8015d34e0c8e4eaf6191947960"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/10-regression.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/10-regression.sql",
+      "sha256_before": "05009cd249e612b36f522a13b41a39b09188350e10ac42e494b9400a76c2b556"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/10-regression.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/10-regression.txt",
+      "sha256_before": "9a9d97220f3df814b427de60e2a39cd6ad237618faff3c343d0639459958cc5d"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/11-repeat-rejected.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/11-repeat-rejected.sql",
+      "sha256_before": "bf5a12fbcd84471bf809a782cfb3912a93ade653ed783667ed3e0d2522f15456"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/11-repeat-rejected.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/11-repeat-rejected.txt",
+      "sha256_before": "5b21b77ee4efe8bf641494a239f99130a60a17849fb140ca04735f821cda3bf4"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/artifact-check.json",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/artifact-check.json",
+      "sha256_before": "7d36187088fb92ef4e16fad84e4fc209017015229ba5ad8e0284fd44485ada61"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/copy-snapshot.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/copy-snapshot.sql",
+      "sha256_before": "eba953bf1ab2457857896ae2607f17034c7d628f72ba40b34b50dad2eb46f547"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/copy-snapshot.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/copy-snapshot.txt",
+      "sha256_before": "b60ab0a1d4ef61161fb1afb1f31241c577288b3010f313e0d41499ba73812248"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/er-schema-check.json",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/er-schema-check.json",
+      "sha256_before": "e8bb6682aadd579742d8f87c29a208276aa2c2b08caf2dfde1baf5fbd711ddf8"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/manifest.json",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/manifest.json",
+      "sha256_before": "d848ef78f7cc9e969aa514b840d79d9ae801729c6a93abebc312c3e2c0a879ab"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/README.md",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/README.md",
+      "sha256_before": "23b3e3f335b1688806400a23a3a767d643442ccc7199ce1c3e7fd8c393d3df72"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/v01-00-create.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/v01-00-create.sql",
+      "sha256_before": "c4bd12f24bf10f9ac2d657c832eec1f54294f30b95bcb6ada266d1c5e18674ec"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/v01-00-create.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/v01-00-create.txt",
+      "sha256_before": "e0ce4cefccfc1553c8e2d88444259089bc164b95e4301e718a533adbf0a80591"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/v01-01-schema.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/v01-01-schema.sql",
+      "sha256_before": "2d5662eac1578fae2ef632209141f972ba456ab7ae24816e9088e1f8d9456723"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/v01-01-schema.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/v01-01-schema.txt",
+      "sha256_before": "8fa0855126cf70a590cac05fd09cc86919aa7cdaf4124569483174fd03ba6737"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/v01-02-seed.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/v01-02-seed.sql",
+      "sha256_before": "43e669efadc6d01dd2a883dfbad47fb20ad7db367042b96bcd00983fc68f8eda"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/v01-02-seed.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/v01-02-seed.txt",
+      "sha256_before": "5069a4c1ede6676760babee0fdcb247d1f1f2934dac61c6cce97e323e387f516"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/v01-constraint.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/v01-constraint.sql",
+      "sha256_before": "22157da5cc71eb8046ac304f592d6093e52dec7332657d27c8d4ecb034738fb6"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/v01-constraint.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/v01-constraint.txt",
+      "sha256_before": "6b2f56ec1e627c1dd1be3c1613e8022f079eaa4f6f1407b6d3f010b6a326ab8d"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/v01-copy-only.bak",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/v01-copy-only.bak",
+      "sha256_before": "9464554b886568b3851185ac1955f506a98de3fe37b87fda90360e99f9eced42"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/v01-role.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/v01-role.sql",
+      "sha256_before": "94056ebee514cd53b81fa7e7024372266dd7cc687794522c548dc462cfb8ba6b"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/v01-role.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/v01-role.txt",
+      "sha256_before": "1b6754f38f6224d816d381714e336306659ded8b474248b40fa257cb08ff4546"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/v01-snapshot-after.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/v01-snapshot-after.sql",
+      "sha256_before": "eba953bf1ab2457857896ae2607f17034c7d628f72ba40b34b50dad2eb46f547"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/v01-snapshot-after.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/v01-snapshot-after.txt",
+      "sha256_before": "b60ab0a1d4ef61161fb1afb1f31241c577288b3010f313e0d41499ba73812248"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/v01-snapshot-before.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/v01-snapshot-before.sql",
+      "sha256_before": "eba953bf1ab2457857896ae2607f17034c7d628f72ba40b34b50dad2eb46f547"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/v01-snapshot-before.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/v01-snapshot-before.txt",
+      "sha256_before": "b60ab0a1d4ef61161fb1afb1f31241c577288b3010f313e0d41499ba73812248"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/v01-test.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/v01-test.sql",
+      "sha256_before": "b756ea5dcb869089debb108a88df0f3688bf9410b1f816f215bea699b00f92b5"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/v01-test.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/v01-test.txt",
+      "sha256_before": "36d216cd69ff3ee59c328e7662fefea0f9be4aa47ed720c7762311fdec4c6f9b"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/v01-view.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/v01-view.sql",
+      "sha256_before": "bac7d10e5344879ca8d329570d8e458a62ce41c6f7a0b00f3b9e60da42a8ff05"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/v01-view.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/v01-view.txt",
+      "sha256_before": "9d1591ef12a90f08f149aeb6c0969b0e98b3998cac3107166c8772debad9a44e"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/v10-after-regression.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/v10-after-regression.sql",
+      "sha256_before": "eba953bf1ab2457857896ae2607f17034c7d628f72ba40b34b50dad2eb46f547"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/v10-after-regression.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/v10-after-regression.txt",
+      "sha256_before": "894c1505a15bb40cdd2f2e99ea4f02f67f978309fe701e4ad9e783d76f17d6d4"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/v10-before-regression.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/v10-before-regression.sql",
+      "sha256_before": "eba953bf1ab2457857896ae2607f17034c7d628f72ba40b34b50dad2eb46f547"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261010_Final/v10-before-regression.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261010_Final/v10-before-regression.txt",
+      "sha256_before": "894c1505a15bb40cdd2f2e99ea4f02f67f978309fe701e4ad9e783d76f17d6d4"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/00-preflight.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/00-preflight.sql",
+      "sha256_before": "b65cc3677e1f49e81f583c8b4663bddd6ec1610298fdb330fe1cd15337fd69e3"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/00-preflight.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/00-preflight.txt",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/01-backup-restore.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/01-backup-restore.sql",
+      "sha256_before": "8f7e9e713e02eed9d8fe1bebe0aa554966b463163d16226cb6cb7d5ebdd6bcaf"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/01-backup-restore.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/01-backup-restore.txt",
+      "sha256_before": "873644afa7f4724d5f4b8b33f7da2fb0eb82ea676ac686e0e33e4a82df652e36"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/02-baseline.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/02-baseline.sql",
+      "sha256_before": "28761f9f79580821db2a2ef3ce40fa516c3c9d1fe258ab846abdf25d1c64b945"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/02-baseline.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/02-baseline.txt",
+      "sha256_before": "17e4f86d83bc0a2b10bbef7808dfc69c9198acee7a0e2c18fe9689455414766a"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/03-conflict-inject.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/03-conflict-inject.sql",
+      "sha256_before": "62e5e3cb2f02dca738efaad2e985d01fd03cb7e1bfbc86934da739fbaf39b745"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/03-conflict-inject.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/03-conflict-inject.txt",
+      "sha256_before": "bfdb8c654e2e8a01033a1994dba8429f490403469781b7b0fd9f5bf1cf27f3ee"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/04-conflict-rejected.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/04-conflict-rejected.sql",
+      "sha256_before": "bf5a12fbcd84471bf809a782cfb3912a93ade653ed783667ed3e0d2522f15456"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/04-conflict-rejected.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/04-conflict-rejected.txt",
+      "sha256_before": "eb0af24610c81c053338c2a9630403989c0b1c32ee5e96db429683b49667853d"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/05-conflict-restore.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/05-conflict-restore.sql",
+      "sha256_before": "2916d4a6714849c3c446fa131b0b28d6c15086a97244e19336951fecc280dd7d"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/05-conflict-restore.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/05-conflict-restore.txt",
+      "sha256_before": "bfdb8c654e2e8a01033a1994dba8429f490403469781b7b0fd9f5bf1cf27f3ee"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/06-rollback-inject.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/06-rollback-inject.sql",
+      "sha256_before": "185e492887fa22e63ce356cdefc77a9a0e1c67f98d1a52eb8f0fd8d23bbfc6d9"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/06-rollback-inject.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/06-rollback-inject.txt",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/07-rollback-rejected.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/07-rollback-rejected.sql",
+      "sha256_before": "bf5a12fbcd84471bf809a782cfb3912a93ade653ed783667ed3e0d2522f15456"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/07-rollback-rejected.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/07-rollback-rejected.txt",
+      "sha256_before": "2f533ef2eb44b0b852b14f7db37591c2a7abd69c642f4eddc8fb0760fcf1e471"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/08-rollback-check.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/08-rollback-check.sql",
+      "sha256_before": "544d98bae8c1822f796f58e53dc3dc835837f9764813544dfdbecc87159b6ec2"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/08-rollback-check.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/08-rollback-check.txt",
+      "sha256_before": "b40d0eea14e63bc8eac4041f4390b07517f26eb05aacaf8e0ee716377e529389"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/09-migration.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/09-migration.sql",
+      "sha256_before": "bf5a12fbcd84471bf809a782cfb3912a93ade653ed783667ed3e0d2522f15456"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/09-migration.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/09-migration.txt",
+      "sha256_before": "a0cce3dcc6a8a826b98aa272365e15fe8e90ae8015d34e0c8e4eaf6191947960"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/10-regression.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/10-regression.sql",
+      "sha256_before": "05009cd249e612b36f522a13b41a39b09188350e10ac42e494b9400a76c2b556"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/10-regression.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/10-regression.txt",
+      "sha256_before": "9a9d97220f3df814b427de60e2a39cd6ad237618faff3c343d0639459958cc5d"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/11-repeat-rejected.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/11-repeat-rejected.sql",
+      "sha256_before": "bf5a12fbcd84471bf809a782cfb3912a93ade653ed783667ed3e0d2522f15456"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/11-repeat-rejected.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/11-repeat-rejected.txt",
+      "sha256_before": "5b21b77ee4efe8bf641494a239f99130a60a17849fb140ca04735f821cda3bf4"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/copy-snapshot.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/copy-snapshot.sql",
+      "sha256_before": "eba953bf1ab2457857896ae2607f17034c7d628f72ba40b34b50dad2eb46f547"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/copy-snapshot.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/copy-snapshot.txt",
+      "sha256_before": "b60ab0a1d4ef61161fb1afb1f31241c577288b3010f313e0d41499ba73812248"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/manifest.json",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/manifest.json",
+      "sha256_before": "2722311a1a3405b077623910c0c2215daac2887a61ba6dbf6b2a7345aab6c797"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/README.md",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/README.md",
+      "sha256_before": "d0ea2860e69addd55f5b0ee2f8b90e1f78cf322c69666138e7314e57627f153d"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/v01-00-create.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/v01-00-create.sql",
+      "sha256_before": "c1aeff4265ddfa6a74434955b30a8461ca5e7bdc00599790df318532bb1476f8"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/v01-00-create.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/v01-00-create.txt",
+      "sha256_before": "e0ce4cefccfc1553c8e2d88444259089bc164b95e4301e718a533adbf0a80591"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/v01-01-schema.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/v01-01-schema.sql",
+      "sha256_before": "45b6a7a37036dec4c406e85e7c3d7b288e762dcc714146d121c1086fe7d6fc58"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/v01-01-schema.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/v01-01-schema.txt",
+      "sha256_before": "3346e72e7c2d58ab9cb1c38541640a07e82f7a089d7416d113b7d8be6fe13f64"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/v01-02-seed.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/v01-02-seed.sql",
+      "sha256_before": "152187ff809eab670a87bde482a98903804680494b13b5c1db26b8394ae6f84a"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/v01-02-seed.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/v01-02-seed.txt",
+      "sha256_before": "cccdde7666f980a1e887f93dded3d0d25da561db7891adae4d88ff5b6f071c40"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/v01-constraint.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/v01-constraint.sql",
+      "sha256_before": "c26befb5da1c45346b46c8626d32d21584ec084a28f1f70cc91b09a0ced18318"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/v01-constraint.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/v01-constraint.txt",
+      "sha256_before": "06abde60139ac65307b9906a0c94cbea022fe8f98f6c514ab9bb121937127648"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/v01-copy-only.bak",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/v01-copy-only.bak",
+      "sha256_before": "62e94ac8eb39f4d888fc107f31da5e8af03890f9b41e7bd4b4e0333636053063"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/v01-role.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/v01-role.sql",
+      "sha256_before": "ebeeb7dd647335c89cbd5e7f13e39325dc78e12d6042963952a71c68608c52ec"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/v01-role.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/v01-role.txt",
+      "sha256_before": "2d64e62cb7b4f72a24088c8666ac46a82585e6e4a731b3de47a40fbe7f79f621"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/v01-snapshot-after.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/v01-snapshot-after.sql",
+      "sha256_before": "eba953bf1ab2457857896ae2607f17034c7d628f72ba40b34b50dad2eb46f547"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/v01-snapshot-after.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/v01-snapshot-after.txt",
+      "sha256_before": "b60ab0a1d4ef61161fb1afb1f31241c577288b3010f313e0d41499ba73812248"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/v01-snapshot-before.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/v01-snapshot-before.sql",
+      "sha256_before": "eba953bf1ab2457857896ae2607f17034c7d628f72ba40b34b50dad2eb46f547"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/v01-snapshot-before.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/v01-snapshot-before.txt",
+      "sha256_before": "b60ab0a1d4ef61161fb1afb1f31241c577288b3010f313e0d41499ba73812248"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/v01-test.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/v01-test.sql",
+      "sha256_before": "bf10802c9a0400dd9cddd81df94ddaff71831658baa15060426c062d5425cd7a"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/v01-test.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/v01-test.txt",
+      "sha256_before": "6a126a8e8d2ee1825d2bd93419213df1689595926a62ef8d7272868f74a79783"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/v01-view.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/v01-view.sql",
+      "sha256_before": "9ccf610d676216395e01f664cb8391f95ddd4bdbeb2cb5c564065244144c9bf8"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/v01-view.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/v01-view.txt",
+      "sha256_before": "6a98d017b0a421b4f8cbf1610541f138e3576e9616f20830edea700f6cf4fc32"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/v10-after-regression.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/v10-after-regression.sql",
+      "sha256_before": "eba953bf1ab2457857896ae2607f17034c7d628f72ba40b34b50dad2eb46f547"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/v10-after-regression.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/v10-after-regression.txt",
+      "sha256_before": "894c1505a15bb40cdd2f2e99ea4f02f67f978309fe701e4ad9e783d76f17d6d4"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/v10-before-regression.sql",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/v10-before-regression.sql",
+      "sha256_before": "eba953bf1ab2457857896ae2607f17034c7d628f72ba40b34b50dad2eb46f547"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_110343/v10-before-regression.txt",
+      "to": "archive/stage2/migration/TeaShopWeek6_20261014_110343/v10-before-regression.txt",
+      "sha256_before": "894c1505a15bb40cdd2f2e99ea4f02f67f978309fe701e4ad9e783d76f17d6d4"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/00-preflight.sql",
+      "to": "result/stage2/migration/evidence/00-preflight.sql",
+      "sha256_before": "36a5159ffe938e64faad4bcca7abf4d9abc292187f6e98b0466330e2166b1411"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/00-preflight.txt",
+      "to": "result/stage2/migration/evidence/00-preflight.txt",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/01-backup-restore.sql",
+      "to": "result/stage2/migration/evidence/01-backup-restore.sql",
+      "sha256_before": "cd83647d7ad32cdae8b3da68bbd369fd63151a2c84e36a55843144326c8b4bde"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/01-backup-restore.txt",
+      "to": "result/stage2/migration/evidence/01-backup-restore.txt",
+      "sha256_before": "0f8844bfb40435a8a7ed316dbc321bfb4f3af2b095b493e362dee26cad1ff2a6"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/02-baseline.sql",
+      "to": "result/stage2/migration/evidence/02-baseline.sql",
+      "sha256_before": "28761f9f79580821db2a2ef3ce40fa516c3c9d1fe258ab846abdf25d1c64b945"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/02-baseline.txt",
+      "to": "result/stage2/migration/evidence/02-baseline.txt",
+      "sha256_before": "17e4f86d83bc0a2b10bbef7808dfc69c9198acee7a0e2c18fe9689455414766a"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/03-conflict-inject.sql",
+      "to": "result/stage2/migration/evidence/03-conflict-inject.sql",
+      "sha256_before": "62e5e3cb2f02dca738efaad2e985d01fd03cb7e1bfbc86934da739fbaf39b745"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/03-conflict-inject.txt",
+      "to": "result/stage2/migration/evidence/03-conflict-inject.txt",
+      "sha256_before": "bfdb8c654e2e8a01033a1994dba8429f490403469781b7b0fd9f5bf1cf27f3ee"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/04-conflict-rejected.sql",
+      "to": "result/stage2/migration/evidence/04-conflict-rejected.sql",
+      "sha256_before": "13a2a274e0f4120f00a21ccec8fd27fe92e7bb9607b3690c33e694954dcfd728"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/04-conflict-rejected.txt",
+      "to": "result/stage2/migration/evidence/04-conflict-rejected.txt",
+      "sha256_before": "3bb9992e94f1928f3708506e94fcb7c2e518873f5c65a75db5b349ce8807fc28"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/05-conflict-restore.sql",
+      "to": "result/stage2/migration/evidence/05-conflict-restore.sql",
+      "sha256_before": "2916d4a6714849c3c446fa131b0b28d6c15086a97244e19336951fecc280dd7d"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/05-conflict-restore.txt",
+      "to": "result/stage2/migration/evidence/05-conflict-restore.txt",
+      "sha256_before": "bfdb8c654e2e8a01033a1994dba8429f490403469781b7b0fd9f5bf1cf27f3ee"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/05a-baseline-drift-inject.sql",
+      "to": "result/stage2/migration/evidence/05a-baseline-drift-inject.sql",
+      "sha256_before": "7d497fefa82e417b131754c64e67fb63d0fb5756bb04649c9d17901c394cf541"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/05a-baseline-drift-inject.txt",
+      "to": "result/stage2/migration/evidence/05a-baseline-drift-inject.txt",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/05b-baseline-drift-rejected.sql",
+      "to": "result/stage2/migration/evidence/05b-baseline-drift-rejected.sql",
+      "sha256_before": "13a2a274e0f4120f00a21ccec8fd27fe92e7bb9607b3690c33e694954dcfd728"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/05b-baseline-drift-rejected.txt",
+      "to": "result/stage2/migration/evidence/05b-baseline-drift-rejected.txt",
+      "sha256_before": "505ac25b4897710b0ce84f51532da1ed8da556c53b21548849fe2626f465fdb6"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/05c-baseline-drift-restore.sql",
+      "to": "result/stage2/migration/evidence/05c-baseline-drift-restore.sql",
+      "sha256_before": "f058f6e02cd0b5e3f54cf578123019e6842149adb1a4332e00033dde70f518a2"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/05c-baseline-drift-restore.txt",
+      "to": "result/stage2/migration/evidence/05c-baseline-drift-restore.txt",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/06-rollback-inject.sql",
+      "to": "result/stage2/migration/evidence/06-rollback-inject.sql",
+      "sha256_before": "185e492887fa22e63ce356cdefc77a9a0e1c67f98d1a52eb8f0fd8d23bbfc6d9"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/06-rollback-inject.txt",
+      "to": "result/stage2/migration/evidence/06-rollback-inject.txt",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/07-rollback-rejected.sql",
+      "to": "result/stage2/migration/evidence/07-rollback-rejected.sql",
+      "sha256_before": "13a2a274e0f4120f00a21ccec8fd27fe92e7bb9607b3690c33e694954dcfd728"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/07-rollback-rejected.txt",
+      "to": "result/stage2/migration/evidence/07-rollback-rejected.txt",
+      "sha256_before": "414627c6eed256e53d6df2b4125de626a8bfd642a63b4ea3786d7da9fd5517e3"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/08-rollback-check.sql",
+      "to": "result/stage2/migration/evidence/08-rollback-check.sql",
+      "sha256_before": "544d98bae8c1822f796f58e53dc3dc835837f9764813544dfdbecc87159b6ec2"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/08-rollback-check.txt",
+      "to": "result/stage2/migration/evidence/08-rollback-check.txt",
+      "sha256_before": "b40d0eea14e63bc8eac4041f4390b07517f26eb05aacaf8e0ee716377e529389"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/09-migration.sql",
+      "to": "result/stage2/migration/evidence/09-migration.sql",
+      "sha256_before": "13a2a274e0f4120f00a21ccec8fd27fe92e7bb9607b3690c33e694954dcfd728"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/09-migration.txt",
+      "to": "result/stage2/migration/evidence/09-migration.txt",
+      "sha256_before": "a0cce3dcc6a8a826b98aa272365e15fe8e90ae8015d34e0c8e4eaf6191947960"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/10-regression.sql",
+      "to": "result/stage2/migration/evidence/10-regression.sql",
+      "sha256_before": "581dff3d4a5c8c411e6d30e200baf9071da8546fa3ab3715a30f3b7a4aedbc41"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/10-regression.txt",
+      "to": "result/stage2/migration/evidence/10-regression.txt",
+      "sha256_before": "5d0ca37aa1d60eff2e00193fc363ad3355e7ba85189750ae56613ef68fed1d33"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/11-repeat-rejected.sql",
+      "to": "result/stage2/migration/evidence/11-repeat-rejected.sql",
+      "sha256_before": "13a2a274e0f4120f00a21ccec8fd27fe92e7bb9607b3690c33e694954dcfd728"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/11-repeat-rejected.txt",
+      "to": "result/stage2/migration/evidence/11-repeat-rejected.txt",
+      "sha256_before": "9418652a99127d7fb9d90b26aaaa75e2793b745f6f404ac3f4538e9ca994a202"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/artifact-check.json",
+      "to": "result/stage2/migration/evidence/artifact-check.json",
+      "sha256_before": "d14d5bb2db93868f297e461a89fbe6cefbc3054550b90bdf52fd02b28363e01c"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/copy-snapshot.sql",
+      "to": "result/stage2/migration/evidence/copy-snapshot.sql",
+      "sha256_before": "eba953bf1ab2457857896ae2607f17034c7d628f72ba40b34b50dad2eb46f547"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/copy-snapshot.txt",
+      "to": "result/stage2/migration/evidence/copy-snapshot.txt",
+      "sha256_before": "b60ab0a1d4ef61161fb1afb1f31241c577288b3010f313e0d41499ba73812248"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/er-schema-check.json",
+      "to": "result/stage2/migration/evidence/er-schema-check.json",
+      "sha256_before": "e8bb6682aadd579742d8f87c29a208276aa2c2b08caf2dfde1baf5fbd711ddf8"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/manifest.json",
+      "to": "result/stage2/migration/evidence/manifest.json",
+      "sha256_before": "885ea38b63b4485de6d7974969b78f958a053edf5a5d80df03f477e1d00f8a3d"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/README.md",
+      "to": "result/stage2/migration/evidence/README.md",
+      "sha256_before": "d12e49ef43001dd5d0318b20e7382434c01f0211f654b6d5d5745971511510ee"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/v01-00-create.sql",
+      "to": "result/stage2/migration/evidence/v01-00-create.sql",
+      "sha256_before": "b5d971a409a469253b13b3e39dd6784f3a4f2d16b0a3fb198bdcae5d2fb9ae4a"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/v01-00-create.txt",
+      "to": "result/stage2/migration/evidence/v01-00-create.txt",
+      "sha256_before": "e0ce4cefccfc1553c8e2d88444259089bc164b95e4301e718a533adbf0a80591"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/v01-01-schema.sql",
+      "to": "result/stage2/migration/evidence/v01-01-schema.sql",
+      "sha256_before": "d14c9fc8fb1e3d69dc0ef7817213528e775abba89e9922560b3623296ed06b6f"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/v01-01-schema.txt",
+      "to": "result/stage2/migration/evidence/v01-01-schema.txt",
+      "sha256_before": "d70270329bcef429f45a56fbf559244cf7fd740fd766760a85da5b8d90c907e1"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/v01-02-seed.sql",
+      "to": "result/stage2/migration/evidence/v01-02-seed.sql",
+      "sha256_before": "c12dbc69b3146de92ffc0bbe8687cc616d4fb5303533503d75f5a2239b6bd131"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/v01-02-seed.txt",
+      "to": "result/stage2/migration/evidence/v01-02-seed.txt",
+      "sha256_before": "58c79f72cc371e3ff556251b82cde6676cd01c0a3e599ce18c1cda2258564d51"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/v01-constraint.sql",
+      "to": "result/stage2/migration/evidence/v01-constraint.sql",
+      "sha256_before": "169248bfdc289254378d6306ebc535d8052ff16a3248b193d2a37db1e2f70fbe"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/v01-constraint.txt",
+      "to": "result/stage2/migration/evidence/v01-constraint.txt",
+      "sha256_before": "efb0eb60a8e8fa9a83089b83551d6062704c6362bbeea3b924fab18b8894380c"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/v01-copy-only.bak",
+      "to": "result/stage2/migration/evidence/v01-copy-only.bak",
+      "sha256_before": "fec209450d3ff1697e1e3dfde42544c5d7ae9d8fda8eb59c39f51a48c9984e9b"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/v01-role.sql",
+      "to": "result/stage2/migration/evidence/v01-role.sql",
+      "sha256_before": "287f2350b009ea7c49e7d8c3f18ad6038edf4d49cb56ba651010c67d17601dbb"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/v01-role.txt",
+      "to": "result/stage2/migration/evidence/v01-role.txt",
+      "sha256_before": "a50a86750a02ea1ba3431d5ae435dae34f5dd1b5c4e26f1130eb7433de5a2d58"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/v01-snapshot-after.sql",
+      "to": "result/stage2/migration/evidence/v01-snapshot-after.sql",
+      "sha256_before": "eba953bf1ab2457857896ae2607f17034c7d628f72ba40b34b50dad2eb46f547"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/v01-snapshot-after.txt",
+      "to": "result/stage2/migration/evidence/v01-snapshot-after.txt",
+      "sha256_before": "b60ab0a1d4ef61161fb1afb1f31241c577288b3010f313e0d41499ba73812248"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/v01-snapshot-before.sql",
+      "to": "result/stage2/migration/evidence/v01-snapshot-before.sql",
+      "sha256_before": "eba953bf1ab2457857896ae2607f17034c7d628f72ba40b34b50dad2eb46f547"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/v01-snapshot-before.txt",
+      "to": "result/stage2/migration/evidence/v01-snapshot-before.txt",
+      "sha256_before": "b60ab0a1d4ef61161fb1afb1f31241c577288b3010f313e0d41499ba73812248"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/v01-test.sql",
+      "to": "result/stage2/migration/evidence/v01-test.sql",
+      "sha256_before": "5d8ff66b83d4779e99f9590b1916373cdee912e918b6935bb8c08e5945fa8b4f"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/v01-test.txt",
+      "to": "result/stage2/migration/evidence/v01-test.txt",
+      "sha256_before": "ec8705ec8401071c575587a290a86b2cdb4488ca8316774385e91ce248d39528"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/v01-view.sql",
+      "to": "result/stage2/migration/evidence/v01-view.sql",
+      "sha256_before": "2c6ebe995f89552470f78ce767d281e8bae5751a2d757e57eb617c9e21e13a4b"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/v01-view.txt",
+      "to": "result/stage2/migration/evidence/v01-view.txt",
+      "sha256_before": "90350cb48c6a023c981779c00d1732a1509dba4230177f5275a57b1d6ffff882"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/v01-week5-audit.sql",
+      "to": "result/stage2/migration/evidence/v01-week5-audit.sql",
+      "sha256_before": "9a114239a4ef9eb80f20ea645e3636c5cdc10d13b438b638bab1858932e12506"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/v01-week5-audit.txt",
+      "to": "result/stage2/migration/evidence/v01-week5-audit.txt",
+      "sha256_before": "aa9d10539b046fde26c2ae04154c9cd99d0d4ea0b3a1c599ff75ce586b662e2f"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/v10-after-regression.sql",
+      "to": "result/stage2/migration/evidence/v10-after-regression.sql",
+      "sha256_before": "eba953bf1ab2457857896ae2607f17034c7d628f72ba40b34b50dad2eb46f547"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/v10-after-regression.txt",
+      "to": "result/stage2/migration/evidence/v10-after-regression.txt",
+      "sha256_before": "894c1505a15bb40cdd2f2e99ea4f02f67f978309fe701e4ad9e783d76f17d6d4"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/v10-before-regression.sql",
+      "to": "result/stage2/migration/evidence/v10-before-regression.sql",
+      "sha256_before": "eba953bf1ab2457857896ae2607f17034c7d628f72ba40b34b50dad2eb46f547"
+    },
+    {
+      "from": "result/week6/TeaShopWeek6_20261014_Aligned/v10-before-regression.txt",
+      "to": "result/stage2/migration/evidence/v10-before-regression.txt",
+      "sha256_before": "894c1505a15bb40cdd2f2e99ea4f02f67f978309fe701e4ad9e783d76f17d6d4"
+    },
+    {
+      "from": "result/week7-9/app-reconciliation.txt",
+      "to": "archive/stage2/application/app-reconciliation.txt",
+      "sha256_before": "9066b58d9ae7db39155ba40f68d39fb365a95f684aecf6d5a1a7daa336fe5745"
+    },
+    {
+      "from": "result/week7-9/delivery-manifest.json",
+      "to": "archive/stage2/application/delivery-manifest.json",
+      "sha256_before": "f6ea7bf46bce7ff89b63a8cf0a97be81816ac7df7f655d3d2c5b9524bd54bd86"
+    },
+    {
+      "from": "result/week7-9/evidence-database-check.txt",
+      "to": "archive/stage2/application/evidence-database-check.txt",
+      "sha256_before": "f940e27c5fa4633f76f89a85e85e58efcf8a053cc06518233e9c7f9841e16e1a"
+    },
+    {
+      "from": "result/week7-9/pytest-final.xml",
+      "to": "archive/stage2/application/pytest-final.xml",
+      "sha256_before": "c16e899b103db9cb567533f9382570b991abbf78b092670f757ce1da05fa3c4e"
+    },
+    {
+      "from": "result/week7-9/pytest-initial.xml",
+      "to": "archive/stage2/application/pytest-initial.xml",
+      "sha256_before": "9ed6fd0086eb1c1e9f94ebec89f85346faf98cad6acd466d5f585b768d7f4b8c"
+    },
+    {
+      "from": "result/week7-9/README.md",
+      "to": "archive/stage2/application/README.md",
+      "sha256_before": "8876d2e935319fe5b06cdbace2906abd4d81eeb7afe236146385e2ffd8766223"
+    },
+    {
+      "from": "result/week7-9/test-manifest.json",
+      "to": "archive/stage2/application/test-manifest.json",
+      "sha256_before": "a269829d7eba29b1e8768ad998597a92b92980332a81afb8cfeb5d86a291623c"
+    },
+    {
+      "from": "result/week7-9/audit-20261014/check_read_permissions.py",
+      "to": "archive/stage2/application/audit-20261014/check_read_permissions.py",
+      "sha256_before": "f03ce0f6a073598360bfb1e2cd14b9c44d5c074d344153b75027c1496737484e"
+    },
+    {
+      "from": "result/week7-9/audit-20261014/database-check.txt",
+      "to": "archive/stage2/application/audit-20261014/database-check.txt",
+      "sha256_before": "40d66d634f2a708445b6ec2cd5cbe3c39177b2f0d0aee3f4b543085755dc2868"
+    },
+    {
+      "from": "result/week7-9/audit-20261014/permission-scope.json",
+      "to": "archive/stage2/application/audit-20261014/permission-scope.json",
+      "sha256_before": "f90f00f0a6fcf6c8880166ddb8dbf0c23078547865eddc2d59354cbee21893c8"
+    },
+    {
+      "from": "result/week7-9/audit-20261014/read-only-check.sql",
+      "to": "archive/stage2/application/audit-20261014/read-only-check.sql",
+      "sha256_before": "696134124462d78f388f67e6462be61268b3a660dceea46a430689c1ca69d68f"
+    },
+    {
+      "from": "result/week7-9/browser/01-menu.png",
+      "to": "archive/stage2/application/browser/01-menu.png",
+      "sha256_before": "aae173612cde553de032a2db193ed72cb680b12404dcfbfaa7578478b6e698e2"
+    },
+    {
+      "from": "result/week7-9/browser/02-orders.png",
+      "to": "archive/stage2/application/browser/02-orders.png",
+      "sha256_before": "7503a526b815fada8ddf489366e64c98b453fb9162c9c8824b31686055d38526"
+    },
+    {
+      "from": "result/week7-9/browser/03-cancel-refund.png",
+      "to": "archive/stage2/application/browser/03-cancel-refund.png",
+      "sha256_before": "a5a16c142253b795bd9c5556a45653e3c70963ff55b9bb0dbb51665c299da4c3"
+    },
+    {
+      "from": "result/week7-9/browser/04-member-points.png",
+      "to": "archive/stage2/application/browser/04-member-points.png",
+      "sha256_before": "ef5cd9590872964203816857a601784e7ed8e54beaf54c9e17384b09e25178be"
+    },
+    {
+      "from": "result/week7-9/browser/05-product-recipe.png",
+      "to": "archive/stage2/application/browser/05-product-recipe.png",
+      "sha256_before": "1d4ed13cf6578c84c7887dc87c41da181ff6f7a6269e66652151a6b4075bbef4"
+    },
+    {
+      "from": "result/week7-9/browser/06-stock.png",
+      "to": "archive/stage2/application/browser/06-stock.png",
+      "sha256_before": "a40ec91d6648a300c19815bd247cf926673984a6a588cd2938fd3b1dfba4a65c"
+    },
+    {
+      "from": "result/week7-9/browser/07-mobile-menu.png",
+      "to": "archive/stage2/application/browser/07-mobile-menu.png",
+      "sha256_before": "a1a31bf3293b9a743e01f608e2233f6c76b413d69c32989c21cda74c1d95f49c"
+    },
+    {
+      "from": "result/week7-9/browser/diagnostic.png",
+      "to": "archive/stage2/application/browser/diagnostic.png",
+      "sha256_before": "b07a0ef2f770cc7cbd59046a31842bd52c1c1848c23bd7e7753a2b6e511eb957"
+    },
+    {
+      "from": "result/week7-9/browser/results.json",
+      "to": "archive/stage2/application/browser/results.json",
+      "sha256_before": "b88737632859491a5768591572942c8d0f97763ac30fa3ecdcf58c8fd6b9d72b"
+    },
+    {
+      "from": "result/week7-9/check-20261021/live-read-check.json",
+      "to": "archive/stage2/application/check-20261021/live-read-check.json",
+      "sha256_before": "66a7357a5968d897a661170a31a56fc418109ecaf84114a76cc8f1c02b298196"
+    },
+    {
+      "from": "result/week7-9/recheck-20261014/database-review.json",
+      "to": "archive/stage2/application/recheck-20261014/database-review.json",
+      "sha256_before": "52b3699a0e7ca4689900bc93d1f40a2d225f3d055cda4c59fdf01e50e6b475d7"
+    },
+    {
+      "from": "result/week7-9/recheck-20261014/README.md",
+      "to": "archive/stage2/application/recheck-20261014/README.md",
+      "sha256_before": "473346291bbb35399d96b11dfe3f4a022bcbd79a7c8de1e849c763fd236a5d80"
+    },
+    {
+      "from": "result/week7-9/recheck-20261014/recheck.py",
+      "to": "archive/stage2/application/recheck-20261014/recheck.py",
+      "sha256_before": "3d4e45d06a570b0f8e7a2933ea60431cd081b64ffb68f7fed4c0a9556ed66d63"
+    },
+    {
+      "from": "result/week7-9/recheck-20261014/review-manifest.json",
+      "to": "archive/stage2/application/recheck-20261014/review-manifest.json",
+      "sha256_before": "4387f5fc1dd0cb2c1050a924f16792487b4bdc719dde701b6df6dcd146203e6e"
+    },
+    {
+      "from": "result/week7-9/recheck-20261014/task-source.json",
+      "to": "archive/stage2/application/recheck-20261014/task-source.json",
+      "sha256_before": "208d0038090d334eac0d8b205602c50f97e70337317ba8d53b1d94ad24091ad3"
+    },
+    {
+      "from": "result/week7-9/recheck-20261014/task-source.txt",
+      "to": "archive/stage2/application/recheck-20261014/task-source.txt",
+      "sha256_before": "c483faf0b928d880b2599e8cc139519d49479db38dbba6a5096b57be7383e5e6"
+    },
+    {
+      "from": "result/week7-9/redundancy-review/database-check.txt",
+      "to": "archive/stage2/application/redundancy-review/database-check.txt",
+      "sha256_before": "f680fa0d5c17952e2f1cc68dd94c6b2ccb1855d25a138d3f0c2243e18ff7223b"
+    },
+    {
+      "from": "result/week7-9/redundancy-review/read-only-check.sql",
+      "to": "archive/stage2/application/redundancy-review/read-only-check.sql",
+      "sha256_before": "55d787e536ba355108e85baf1a025ef08f33d2262139bc9b23acb905b88c49ab"
+    },
+    {
+      "from": "result/week7-9/redundancy-review/README.md",
+      "to": "archive/stage2/application/redundancy-review/README.md",
+      "sha256_before": "4b07a50bfc544792962fd0bc87d0cb5939e6e8407190ecb45fe98452680b7b57"
+    },
+    {
+      "from": "result/week7-9/v2/app-reconciliation.txt",
+      "to": "archive/stage2/application/v2/app-reconciliation.txt",
+      "sha256_before": "197bd39b1c66d973b8e94f3a103a88fedce0019b7811f614887302fe248fe8e0"
+    },
+    {
+      "from": "result/week7-9/v2/application-er.png",
+      "to": "archive/stage2/application/v2/application-er.png",
+      "sha256_before": "38292623f3e0f0f4398ef712d09e09131171e9145f2405e1f5b3d8630ccbfe9e"
+    },
+    {
+      "from": "result/week7-9/v2/auth-mode-before.json",
+      "to": "archive/stage2/application/v2/auth-mode-before.json",
+      "sha256_before": "d45296774b3aa7124e9874f34ab239b251eddced319430030cd987cfb376f646"
+    },
+    {
+      "from": "result/week7-9/v2/connection-status.json",
+      "to": "archive/stage2/application/v2/connection-status.json",
+      "sha256_before": "d68ae4f13cdd2ec7bcdcaff8a12d7328bf38e12ef39a361831b86b0f9524a321"
+    },
+    {
+      "from": "result/week7-9/v2/delivery-manifest.json",
+      "to": "archive/stage2/application/v2/delivery-manifest.json",
+      "sha256_before": "8c279bf2f6bbdd0495751d3b60dd57a880db53e23e98fa27bb145e5afc74f32a"
+    },
+    {
+      "from": "result/week7-9/v2/evidence-database-check.txt",
+      "to": "archive/stage2/application/v2/evidence-database-check.txt",
+      "sha256_before": "f940e27c5fa4633f76f89a85e85e58efcf8a053cc06518233e9c7f9841e16e1a"
+    },
+    {
+      "from": "result/week7-9/v2/independent-connections.json",
+      "to": "archive/stage2/application/v2/independent-connections.json",
+      "sha256_before": "61dd18b6b0ef3b0ab082cf0c793b629de61dd04fed0086c1590ef482bbb45b0a"
+    },
+    {
+      "from": "result/week7-9/v2/pytest.xml",
+      "to": "archive/stage2/application/v2/pytest.xml",
+      "sha256_before": "630ad53cfdd6bc2fadb2d358404010b881a94df081d8c987fdd998e06058577c"
+    },
+    {
+      "from": "result/week7-9/v2/README.md",
+      "to": "archive/stage2/application/v2/README.md",
+      "sha256_before": "9487d7b4140a0ea26611b8cb762fcf7efb81c5c55c069250ac8ae8e986a9445b"
+    },
+    {
+      "from": "result/week7-9/v2/reproduction.json",
+      "to": "archive/stage2/application/v2/reproduction.json",
+      "sha256_before": "18dd0977983b52f7b490972e6f92179701e5d1af72990987f08965b6c0e4622c"
+    },
+    {
+      "from": "result/week7-9/v2/response-logs.txt",
+      "to": "archive/stage2/application/v2/response-logs.txt",
+      "sha256_before": "ed557e3f7f1797520ba55ce93088d89bd01d83b67e598b48303ae3b3d9125e7d"
+    },
+    {
+      "from": "result/week7-9/v2/responses.json",
+      "to": "archive/stage2/application/v2/responses.json",
+      "sha256_before": "3bef161497ab4c702e59faf212f59eb2e60ea68a2c45c1e0b169c5d6a613eaf5"
+    },
+    {
+      "from": "result/week7-9/v2/test-manifest.json",
+      "to": "archive/stage2/application/v2/test-manifest.json",
+      "sha256_before": "7a51be7caf10a6bd77b65f44e624caab2b36c51b9bc09784c1e5211710cb9919"
+    },
+    {
+      "from": "result/week7-9/v2/upgrade.json",
+      "to": "archive/stage2/application/v2/upgrade.json",
+      "sha256_before": "061d3f9048f93528f82c04c9fc11d361d73c7508541422533cc4dabe5549d026"
+    },
+    {
+      "from": "result/week7-9/v2/browser/01-menu.png",
+      "to": "archive/stage2/application/v2/browser/01-menu.png",
+      "sha256_before": "7b3eabc4fd5228865dd1c0790b982b1af2eeb7aa765bba13f3a842f9825d9f31"
+    },
+    {
+      "from": "result/week7-9/v2/browser/02-orders.png",
+      "to": "archive/stage2/application/v2/browser/02-orders.png",
+      "sha256_before": "c2cd56e3b8ba6837d31ecfc86faada55a23e2e30658f7d67a73cb8b1f1f2bc7c"
+    },
+    {
+      "from": "result/week7-9/v2/browser/03-cancel-refund.png",
+      "to": "archive/stage2/application/v2/browser/03-cancel-refund.png",
+      "sha256_before": "7e7121306ee58cfd08945a8327002dd258a23d2de485b240eeb5baba9e9e9caf"
+    },
+    {
+      "from": "result/week7-9/v2/browser/04-member-points.png",
+      "to": "archive/stage2/application/v2/browser/04-member-points.png",
+      "sha256_before": "ba062fe3de5e9d2f08a1fc718a995783d277910a379f9dea4c9302203298e3a1"
+    },
+    {
+      "from": "result/week7-9/v2/browser/05-product-recipe.png",
+      "to": "archive/stage2/application/v2/browser/05-product-recipe.png",
+      "sha256_before": "a3cfc5d6c2f7b67f4d62ce3cec63159202f88158c6ed8b14c04d19ae1ed04f89"
+    },
+    {
+      "from": "result/week7-9/v2/browser/06-stock.png",
+      "to": "archive/stage2/application/v2/browser/06-stock.png",
+      "sha256_before": "cb2eb0aab4551d6145a8e0c8016c57244c03825ff94ca88353fa8e27fc76175c"
+    },
+    {
+      "from": "result/week7-9/v2/browser/07-mobile-menu.png",
+      "to": "archive/stage2/application/v2/browser/07-mobile-menu.png",
+      "sha256_before": "a1a31bf3293b9a743e01f608e2233f6c76b413d69c32989c21cda74c1d95f49c"
+    },
+    {
+      "from": "result/week7-9/v2/browser/08-adjustment.png",
+      "to": "archive/stage2/application/v2/browser/08-adjustment.png",
+      "sha256_before": "981925a750136e1e45acfcab855e3e027be5d1df304d8caf431096e098ba0519"
+    },
+    {
+      "from": "result/week7-9/v2/browser/results.json",
+      "to": "archive/stage2/application/v2/browser/results.json",
+      "sha256_before": "8d589990f7c743a3ebdfe842327d4656f172a0a4a2bc0dba136632bf25c264dd"
+    },
+    {
+      "from": "result/week7-9/v3/delivery-manifest.json",
+      "to": "result/stage2/application/evidence/delivery-manifest.json",
+      "sha256_before": "e99c8666f55272f678ed1d6b58bd51e3b1d4b8f78ad07b43aeddc583b2fa661d"
+    },
+    {
+      "from": "result/week7-9/v3/deploy.py",
+      "to": "result/stage2/application/evidence/deploy.py",
+      "sha256_before": "71464c56fe9859d7c754b90063b6a6e8125f3ad5339801ccb84c0a89a24734e6"
+    },
+    {
+      "from": "result/week7-9/v3/deployment.json",
+      "to": "result/stage2/application/evidence/deployment.json",
+      "sha256_before": "f952b6d6431368e08424c1ecefcab493ecbdea0cb580b9dc9c2aff040401f37a"
+    },
+    {
+      "from": "result/week7-9/v3/final-check.json",
+      "to": "result/stage2/application/evidence/final-check.json",
+      "sha256_before": "9f406afd3bb4367f3f04098ea6b8c1cf2bd70806bb1a273e8eee494b97868b81"
+    },
+    {
+      "from": "result/week7-9/v3/pytest.xml",
+      "to": "result/stage2/application/evidence/pytest.xml",
+      "sha256_before": "6c436e8e0adc13deeef622b769cd00c88268089c62fb87a1d3c3f68b0d91446b"
+    },
+    {
+      "from": "result/week7-9/v3/README.md",
+      "to": "result/stage2/application/evidence/README.md",
+      "sha256_before": "e0f0fbc13e259d461ac38a89b4b3bd6d60c68cfc60b1dd36aa4dadcac5dbb431"
+    },
+    {
+      "from": "result/week7-9/v3/seal.py",
+      "to": "result/stage2/application/evidence/seal.py",
+      "sha256_before": "42f85657a41dd36ff97098bca036cd496f6ade65cd29eda89e7e496362259de9"
+    },
+    {
+      "from": "result/week7-9/v3/test-manifest.json",
+      "to": "result/stage2/application/evidence/test-manifest.json",
+      "sha256_before": "04939ce02f6cb304c6398a5cf5599d25e7ca8c96ea8cef5068eaf639a351edb4"
+    },
+    {
+      "from": "result/week7-9/v3/verify.py",
+      "to": "result/stage2/application/evidence/verify.py",
+      "sha256_before": "2094ed40133ba36019e94e5e2d22a4e8f449cf14da54fed4120126d6cc6d6465"
+    },
+    {
+      "from": "result/week7-9/v3/browser/01-menu.png",
+      "to": "result/stage2/application/evidence/browser/01-menu.png",
+      "sha256_before": "aae173612cde553de032a2db193ed72cb680b12404dcfbfaa7578478b6e698e2"
+    },
+    {
+      "from": "result/week7-9/v3/browser/02-orders.png",
+      "to": "result/stage2/application/evidence/browser/02-orders.png",
+      "sha256_before": "ed388dd1508474ce89ca620e9544777c702c1400924929067d99e960ac0915af"
+    },
+    {
+      "from": "result/week7-9/v3/browser/03-cancel-refund.png",
+      "to": "result/stage2/application/evidence/browser/03-cancel-refund.png",
+      "sha256_before": "2bfc7bd7abbcd301b98ee5f055064ea4fcb011c5101e6187f59629363423e1c1"
+    },
+    {
+      "from": "result/week7-9/v3/browser/04-member-points.png",
+      "to": "result/stage2/application/evidence/browser/04-member-points.png",
+      "sha256_before": "c42aac1d39ca65ecc134acd2af191c900661fea9a8147ccd6a520858b90d8646"
+    },
+    {
+      "from": "result/week7-9/v3/browser/05-product-recipe.png",
+      "to": "result/stage2/application/evidence/browser/05-product-recipe.png",
+      "sha256_before": "a3cfc5d6c2f7b67f4d62ce3cec63159202f88158c6ed8b14c04d19ae1ed04f89"
+    },
+    {
+      "from": "result/week7-9/v3/browser/06-stock.png",
+      "to": "result/stage2/application/evidence/browser/06-stock.png",
+      "sha256_before": "f482d9c7f3430667548488e81db5f4bffa948fb1ecd6b036f7da4c674408f1ad"
+    },
+    {
+      "from": "result/week7-9/v3/browser/07-mobile-menu.png",
+      "to": "result/stage2/application/evidence/browser/07-mobile-menu.png",
+      "sha256_before": "a1a31bf3293b9a743e01f608e2233f6c76b413d69c32989c21cda74c1d95f49c"
+    },
+    {
+      "from": "result/week7-9/v3/browser/08-adjustment.png",
+      "to": "result/stage2/application/evidence/browser/08-adjustment.png",
+      "sha256_before": "ce062bce816a4c3c13b192cdbf8d58f3094c84aaf844a4901f6e6c171ce5d7f3"
+    },
+    {
+      "from": "result/week7-9/v3/browser/results.json",
+      "to": "result/stage2/application/evidence/browser/results.json",
+      "sha256_before": "11449cb2364bcb106a2d9f29309ea4c2d5b5b0beb66cbbbd88914e626107c683"
+    }
+  ],
+  "updated_files": [
+    "README.md",
+    "archive/stage1/docs/stage1_report.md",
+    "archive/stage2/application/README.md",
+    "archive/stage2/application/recheck-20261014/README.md",
+    "archive/stage2/application/redundancy-review/README.md",
+    "archive/stage2/application/v2/README.md",
+    "archive/stage2/migration/TeaShopWeek6_20261010_103435/README.md",
+    "archive/stage2/migration/TeaShopWeek6_20261010_Final/README.md",
+    "docs/application/api.md",
+    "docs/application/data-design.md",
+    "docs/application/inventory-security.md",
+    "docs/application/manual.md",
+    "docs/business.md",
+    "docs/design/README.md",
+    "docs/stage2_ailog.md",
+    "docs/stage2_report.md",
+    "docs/stage2_team.md",
+    "result/README.md",
+    "result/stage2/README.md",
+    "result/stage2/application/README.md",
+    "result/stage2/application/evidence/README.md",
+    "result/stage2/design/normalization.md",
+    "result/stage2/migration/README.md",
+    "result/stage2/migration/evidence/README.md",
+    "result/stage2/reviews.md",
+    "sql/tools/build-week5-er.py",
+    "sql/tools/export-results.ps1",
+    "sql/tools/verify-week6.ps1",
+    "sql/tools/verify.ps1",
+    "webapp/export_connections.py",
+    "webapp/export_evidence.py",
+    "webapp/export_reproduction.py",
+    "webapp/export_samples.py",
+    "webapp/manage.py",
+    "webapp/tests/browser_flow.py",
+    "webapp/tests/conftest.py"
+  ],
+  "deleted": [
+    {
+      "path": "webapp/.pytest_cache",
+      "reason": "可重新生成的 Python/pytest 缓存"
+    },
+    {
+      "path": "webapp/__pycache__",
+      "reason": "可重新生成的 Python/pytest 缓存"
+    },
+    {
+      "path": "webapp/tea_shop/__pycache__",
+      "reason": "可重新生成的 Python/pytest 缓存"
+    },
+    {
+      "path": "webapp/tests/__pycache__",
+      "reason": "可重新生成的 Python/pytest 缓存"
+    }
+  ],
+  "evidence_policy": "原始 SQL、JSON、XML、截图和证据脚本保持字节不变；Markdown 链接随位置更新。历史 manifest 的路径和源码哈希仅说明原批次，不代表当前源码。",
+  "previous_organization_manifest": "organization-manifest-20261021.json",
+  "current_file_sha256": {
+    "README.md": "901c46037ab9231be9a40d59ad4afc7d7cc7d7b11cd1e2c9b398d91132ac89b3",
+    ".gitignore": "842f53cf150cb1a90dbdcb3c59d8efa6bfdd4e573ced121e1f258f4f3bc075a6",
+    "docs/business.md": "16d9d2bfda1ce778acace9004410d41cd52734be0ff5fe4b8cffc57829ae81cd",
+    "docs/data-dictionary-v1.md": "c959a6c257826b7865a31b74451e7007a108404c838c461d406870daece6b5ff",
+    "docs/data-dictionary.md": "feed4e9f7e4f94f474b3fb7719d75147396c439b50142253a24e5fae938d757f",
+    "docs/er-model.md": "ade956d0d2af984ffb4f4edb54bdeb15e8a976d082545ff758413441687f24ce",
+    "docs/stage2_ailog.md": "4414b2513105b7fc9df64de4e198290fbf935da48b3f2d4241ff85b94fcfb422",
+    "docs/stage2_report.md": "56e3b73af52fd35c40d20b5404f156c9ac9b7d658858e046917179ea8fc3abe1",
+    "docs/stage2_team.md": "2c58689f8c2e3b87e72806f51f8ee2e211693d7a90389a93c115ba0dccccecf6",
+    "docs/application/api.md": "801b59ebebb480a9303b98ba2a157b7556382feb25788027bb74e35e93186745",
+    "docs/application/architecture.md": "b79560eacfaa0769bbab4159578145a0f14816221f8ccd0e96623c3e9db2fe39",
+    "docs/application/data-design.md": "fda145b0b4ae158d958f9fba840ddb35db52d604b5af0238167231262fd14ed6",
+    "docs/application/inventory-security.md": "f7ec5bead080372ec881ec69d016c9dcabe5d6b4b13c83166f5b4d7a5a57cbb7",
+    "docs/application/manual.md": "f2a5f6c25862528bcd8dac5b9d3bf7f244ede66dfe254582cbf25cebe4daff75",
+    "docs/design/coverage.json": "20a08a3164dd345999fdae965ff7185a64b8a2a7a5904aa11b596d08775a24b7",
+    "docs/design/diagrams.md": "85fa4a223f98521f27f4b3b997a170e5ed8ddef6bca960b5db0228d00301738a",
+    "docs/design/entities.md": "27863242abffb97a147dea3269b8785dfca8d20b87029d323e3967ff77f29242",
+    "docs/design/issues.md": "5c87b072d33b09aa25b69fdd658b9a912f175fd04105dccdfbb7419e3311455b",
+    "docs/design/README.md": "c83c98f5f5562bc8ca80e162a3a6c3b5b358a91c0f84904ca45cc0c627f04af3",
+    "docs/design/relationships.md": "24f0142e25e86460bc3e07eb3f38ce1935bb38dab239334d60322d5182131fe2",
+    "docs/design/rules.md": "d55d31338e8db940de6d996c08e34825488f402b364e1885fa47dcd0564bb55d",
+    "docs/diagrams/application-er.svg": "2acfca3aac2bdab673176dbc691eebe02c9fc91245f5ed319f3ce4a54995fa91",
+    "docs/diagrams/er-v01-relations.md": "375cd89519a4ff67241d513fab174ede40833075649ca7af5c7e13c296686733",
+    "docs/diagrams/er-v01.drawio": "abd23e47d776abe183e3af19c7c3810b2adff0da600e481b28365150bd5da659",
+    "docs/diagrams/er-v01.mmd": "2355ff03d52c465e230696467fc3d902d95193dd6a6cdd780458277afd71698e",
+    "docs/diagrams/er-v01.svg": "56a3dfd82dcb175e4a0f086b5094571e97a09f922d6d1f5b1db7d34bc637bf30",
+    "docs/diagrams/er-v1-relations.md": "e7851163cc14a649b8ca89f56c1c4beeb302f42bb91a33ad39a7a31f4b3c09f4",
+    "docs/diagrams/er-v1.drawio": "cd7934844365343309513fbdba3ab923a74de6449f7b19a94997ae77c9272c45",
+    "docs/diagrams/er-v1.mmd": "f4eba4de36d48e91248d4bb048ab961c126c8cc2c978346e80715bacd545027a",
+    "docs/diagrams/er-v1.svg": "ddb645248baef0b0319633b00381b82b854a3ca62a05524b4db9ffaed537ad01",
+    "docs/diagrams/full-er.mmd": "016b4d970e00c19c3e0cbd4986f2c127ef512ffe763f43fb401514e390881769",
+    "docs/diagrams/inventory.mmd": "3e81b36d8c5abe6f9f4d5ca28e87322c095997eb71c11905ee8c99f3df9aabbb",
+    "docs/diagrams/inventory.svg": "6c7cdecc1c746a5273b3bd6921f543078961fd8e15f46d4b548c34abc2d926e8",
+    "docs/diagrams/logical.mmd": "a07cae1a4e4f9994b87b53ae2d103e3c5b958111864008d9dc7f10343fe35425",
+    "docs/diagrams/logical.svg": "fd77f4a1269cf81ff8f57c3314d2612887802c3dc6930eea04250edf8503f4ac",
+    "docs/diagrams/membership.mmd": "5d5233a477c3efe3f96a68228096d4ef4ae201d6ad0a97e10f3395eff9b295fe",
+    "docs/diagrams/membership.svg": "3893d8a63b5b6c5814c5fdb18d9ddb77f700b460efd737761446464b39db5c60",
+    "docs/diagrams/physical-full.mmd": "f6f1aba5e10ce3f4e7a6399a7e1b405b0b688d8a7246eac34f8544ce8f862834",
+    "docs/diagrams/physical-overview.mmd": "51618f2df6e588f6d9b23eb5cdad9b1a7885bcf94439ff3be59feab651d2e25c",
+    "docs/diagrams/physical-overview.svg": "960b31b5e5e1f9c60c504755e0a2b7fc65783c31a167e8fa122beca2f2aeb0be",
+    "docs/diagrams/sales.mmd": "ee44dbfd880b41facd28715dbf96805de695b4ffa81ea2330cd14825881507b2",
+    "docs/diagrams/sales.svg": "a7887192c6d67c42114036aec51d126d6a4e0bf5c8cb5ce85ca7f2c3fd3d6397",
+    "docs/diagrams/schema.json": "a538714552e6722b59fd7c2d259565735e391ac89482ad5ba89f9b08eba40d8a",
+    "sql/00-create.sql": "b3d12ac4924bba8726b5bb9feec38c116f10685009095b77579adb73365e42bf",
+    "sql/01-schema.sql": "a568283aee396386822516271e94cd0b98f01c0c51567baec6d54dfa851d87a1",
+    "sql/02-seed.sql": "ad4e1291307a1dc632c5fac3cffad09e57a55e03bae3bcdaa41117983548a633",
+    "sql/cancellation.sql": "ba7c333afebd9242aba947ed33d76246116bf2de73b3e64ba573c288fbf3d60e",
+    "sql/constraint.sql": "49ffd4dcd2d6dd6aa6d169a290f8323a8bd54e21fdfde738a57c227b3c07ebeb",
+    "sql/crud.sql": "812dc49fc65cbcedd5a156111f60b8584c48a7250363ced94e2d94d578e5cbea",
+    "sql/inspect.sql": "77941e71e0c062b75ec200fd291f3e4da2c7b2693d8532ad5253b05d3d10e407",
+    "sql/migration.sql": "13a2a274e0f4120f00a21ccec8fd27fe92e7bb9607b3690c33e694954dcfd728",
+    "sql/query.sql": "17c1f2d96bd84b749e9951896d703aa2aa271d0b3475d21eef2935f7be6a0d0e",
+    "sql/regression.sql": "581dff3d4a5c8c411e6d30e200baf9071da8546fa3ab3715a30f3b7a4aedbc41",
+    "sql/role.sql": "db06609cc7b0c3ca8b4dba9b16d0513c33375e5de199af1b96a55ed654cff690",
+    "sql/services.sql": "da9ea83449d7421888e1c6b0694185543c7284ef85698152cc1aad3fa969c1fe",
+    "sql/snapshot.sql": "eba953bf1ab2457857896ae2607f17034c7d628f72ba40b34b50dad2eb46f547",
+    "sql/test.sql": "c01969516d6a449ec8f51e05bb314b8e4aaad91f8b76ba817f8b311936edaafe",
+    "sql/view.sql": "10df5cb10be45ed154d4e98a83d3e20ee2ec9d79cba2721fb3a50d6663773519",
+    "sql/week5-audit.sql": "9a114239a4ef9eb80f20ea645e3636c5cdc10d13b438b638bab1858932e12506",
+    "sql/week6-baseline.sql": "28761f9f79580821db2a2ef3ce40fa516c3c9d1fe258ab846abdf25d1c64b945",
+    "sql/app/01-schema.sql": "eab71afd80d9e5b843f979d60aa4284f7aee90b1d1afe38d3560bead71bb67dc",
+    "sql/app/02-procedures.sql": "4fe41267d928fab84b99cd8f23db284d460767f8e5cb55a2eca39ef4fa2bebd1",
+    "sql/app/03-security.sql": "c1806dbe0cdd377b130b3edc398b237b2226dc58d076aeb7775cdd91528ccf0c",
+    "sql/app/regression-app.sql": "ce04cbb3414ae0636091d1f5f606ca45d228be4710b22e8de33f72634615a060",
+    "sql/app/upgrade-v2.sql": "f2d4c1db3bc4bf14f23ea03e95dd78a5df6f40033510b211e16b26d2baf42c33",
+    "sql/tools/build-er.py": "2585a163356a403f2479ce833f6197219ffc9ff9c18b27d3a6e51ca17896e541",
+    "sql/tools/build-week5-er.py": "761055372c62ae96a67c1708d396e67d991a55498fdf7710c89c247b68402435",
+    "sql/tools/check-er.py": "71694cd6111504b7022c486a43218f2e5009d9f2741b879371fb324fcd43a5dc",
+    "sql/tools/export-results.ps1": "631581d7a3082535230071133fda9e2009445d25bb1ef89be079d74cc58a672f",
+    "sql/tools/export-week6-report.py": "dfcef389d9731d7f4b81fb4b8409bafa8945da047f88a1ef17034321abae69d6",
+    "sql/tools/verify-week6.ps1": "163a67c3dc4aad1fd8190266d37cd9434cd7890e6c96c08e6c594a053f3a5da5",
+    "sql/tools/verify.ps1": "0a171403b2d2745ab41a8743dfaa1850a14cb9a23e19265437278052217e76f5",
+    "result/stage2/cleanup.md": "02bf5b857eaaa62c8130bb65c403283c92301c2f4a1ac5180b6608bfc0b026f1",
+    "result/stage2/layout-check.json": "28cb85cf025b0fe7aff326534c992a569294ed9fd35c28dc97bb570543a2958d",
+    "result/stage2/README.md": "c6f9ad8634de97d3497933e5baf350637f9e909bccb07151d7c12aef83a20795",
+    "result/stage2/reviews.md": "07c843c2045453415f265eccb62da2c4d758ac9fa32b17073aa7a9ad779d289e",
+    "result/stage2/application/README.md": "642fa4a5226946fdbdf275348ea2078d3b230e25416870bd9143e5c460d2f85c",
+    "result/stage2/design/normalization.md": "803d567b91d350013c33d0a205dc7c331974a714ef95bb747db1b691ae737599",
+    "result/stage2/design/README.md": "644f5578d50e466d72f23ef0fed8099cb47350b1e1de32a0c452e4952e9c5acf",
+    "result/stage2/migration/README.md": "ae33966ce214b4fd0344bd6043942d86dedd456a265b65d84fecf16ea99f307a",
+    "webapp/export_connections.py": "a5811b960e6e214a5ff95224351cb1c0442746f5cd71bb124881ce6950a48d47",
+    "webapp/export_evidence.py": "a7b1124ca88100ef8b1cf7e69c3667e8639a5ec8f2cc8221195c2912376e898d",
+    "webapp/export_model.py": "eb8a58dacc2722e69886ea0394488a0cca495c0ed321706c7ffea758d9efb7a3",
+    "webapp/export_reproduction.py": "af809973b90ea493383a8f0c8bb05a42c5d4def124bdcc6b682a4c47c561f7ba",
+    "webapp/export_samples.py": "3b22522c16c22853fa2fe710940c1563a3062713697f03d4e33550bfe9d5ded1",
+    "webapp/manage.py": "c6fc3097fadc4dec13fc7f41ebfb3fcdb7f9f91af663941a4f20592617a4444d",
+    "webapp/serve.py": "0e15d070ac5b0dd8e7e5b2cd82d899fdc6f95eab45ba4c9ef5c98c49342e265b",
+    "webapp/tea_shop/admin.py": "ed3b92efded6d82d9aaf262f54cea0e0f3b753ea46cc469058390eaa7f383990",
+    "webapp/tea_shop/database_errors.py": "b9c52108f9ad8e48c5e81486c3ac0da955eed9249573e1de10b509cc6f6a07b7",
+    "webapp/tea_shop/db.py": "b99eb3a4bf6083a4727dc7863309e365895cbd119a9c7ee112913692a09a814c",
+    "webapp/tea_shop/db_security.py": "611b3b031551c5216a55d584e73fb4c635511afde6e338abd58eb040ec17bb8b",
+    "webapp/tea_shop/errors.py": "1b3bb2ac7ca824e89e2eab0c3caf88436aa216b0ee72ff205c56f1acfe3dc1ae",
+    "webapp/tea_shop/gateway.py": "84f07b71257eec846c8b672487f745aaeae9231f60ed2a356136d7c20a17f0e0",
+    "webapp/tea_shop/queries.py": "f30d9b62c88c7563e4df05b52a036194c7ad1ed7429ab6d367fa09eb814a608d",
+    "webapp/tea_shop/repositories.py": "a1a289a2781956d3da1fd00900652e709f07c0e814d89fd0951fc7b817801f2b",
+    "webapp/tea_shop/routes.py": "a76a1aea2f6e1173afeb4becf871e6dd163501e91cea241494f1d91c83143731",
+    "webapp/tea_shop/security.py": "17a163e9caa911dc14c109e778c40c75e30e8ff20bb660237a70d66cddadb523",
+    "webapp/tea_shop/services.py": "be2136736db0f8ddb6e9f66164a7300ba6e4990bf37d9b918d4a47e48e87839c",
+    "webapp/tea_shop/stock_sql.py": "9a64ed3e8f9d4f73f179c682717abf279c545fa06460850f22bd881da0c728d0",
+    "webapp/tea_shop/__init__.py": "69e2093f8b7f2bc4b81a1f4bd80fcfbbe978bf5bb2874bf4e9de46a47865cbea",
+    "webapp/tests/browser_flow.py": "52c5fb69650033632fc908c5e7ea13a1e5b7d8ce28e7f4521b97895a96c0bf56",
+    "webapp/tests/conftest.py": "3924297982c94a8383c7c87ba7c08e314683185f1932468c9e0ec135df8b0a3e",
+    "webapp/tests/test_flows.py": "fbbd6dd1c6dd9a138fa44fd01acd747870bd0ba168b18a4512b6660d7c893468",
+    "webapp/tests/test_inventory_actions.py": "90db76cbe6fdd3d715ce5ef60c35bf065590aedd40d3c2eeb99b1e5436ae4994",
+    "webapp/tests/test_v2.py": "7fb68fb6a78c8fd29c933bd93681eebd8470695be75a82be89324e33b39ed73a"
+  },
+  "validation": "layout-check.json"
+}

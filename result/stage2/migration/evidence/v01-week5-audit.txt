@@ -1,0 +1,255 @@
+﻿TeaShopWeek6_20261014_Aligned_v01 2026-10-14 11:25:58.4425350
+Coupon 1 CouponID int 4 10 0 0 NULL NULL
+Coupon 2 CouponName nvarchar 120 0 0 0 NULL NULL
+Coupon 3 MinimumAmount decimal 9 10 2 0 NULL NULL
+Coupon 4 DiscountAmount decimal 9 10 2 0 NULL NULL
+Coupon 5 StartsAt datetime2 6 19 0 0 NULL NULL
+Coupon 6 ExpiresAt datetime2 6 19 0 0 NULL NULL
+Delivery 1 OrderID int 4 10 0 0 NULL NULL
+Delivery 2 Recipient nvarchar 80 0 0 0 NULL NULL
+Delivery 3 Phone varchar 20 0 0 0 NULL NULL
+Delivery 4 Address nvarchar 400 0 0 0 NULL NULL
+Delivery 5 RiderID int 4 10 0 1 NULL NULL
+Delivery 6 Status varchar 12 0 0 0 NULL NULL
+Delivery 7 PickedAt datetime2 6 19 0 1 NULL NULL
+Delivery 8 DeliveredAt datetime2 6 19 0 1 NULL NULL
+Delivery 9 ExceptionNote nvarchar 400 0 0 1 NULL NULL
+Employee 1 EmployeeID int 4 10 0 0 NULL NULL
+Employee 2 EmployeeCode varchar 20 0 0 0 NULL NULL
+Employee 3 EmployeeName nvarchar 80 0 0 0 NULL NULL
+Employee 4 Job varchar 20 0 0 0 NULL NULL
+Employee 5 IsActive bit 1 1 0 0 NULL ((1))
+Ingredient 1 IngredientID int 4 10 0 0 NULL NULL
+Ingredient 2 IngredientName nvarchar 120 0 0 0 NULL NULL
+Ingredient 3 Unit nvarchar 20 0 0 0 NULL NULL
+Member 1 MemberID int 4 10 0 0 NULL NULL
+Member 2 MemberCode varchar 20 0 0 0 NULL NULL
+Member 3 DisplayName nvarchar 80 0 0 0 NULL NULL
+Member 4 Phone varchar 20 0 0 0 NULL NULL
+Member 5 Balance decimal 9 10 2 0 NULL ((0))
+Member 6 Points int 4 10 0 0 NULL ((0))
+MemberCoupon 1 MemberCouponID int 4 10 0 0 NULL NULL
+MemberCoupon 2 MemberID int 4 10 0 0 NULL NULL
+MemberCoupon 3 CouponID int 4 10 0 0 NULL NULL
+MemberCoupon 4 Status varchar 12 0 0 0 NULL ('AVAILABLE')
+OrderItem 1 OrderID int 4 10 0 0 NULL NULL
+OrderItem 2 LineNumber int 4 10 0 0 NULL NULL
+OrderItem 3 ProductID int 4 10 0 0 NULL NULL
+OrderItem 4 ProductName nvarchar 120 0 0 0 NULL NULL
+OrderItem 5 CupSize nvarchar 20 0 0 0 NULL NULL
+OrderItem 6 Quantity int 4 10 0 0 NULL NULL
+OrderItem 7 UnitPrice decimal 9 10 2 0 NULL NULL
+OrderItem 8 IsGift bit 1 1 0 0 NULL ((0))
+OrderItem 9 Sugar nvarchar 20 0 0 0 NULL NULL
+OrderItem 10 Temperature nvarchar 20 0 0 0 NULL NULL
+OrderItem 11 LineAmount decimal 13 21 2 1 ([Quantity]*[UnitPrice]) NULL
+OrderPromotionUsage 1 OrderID int 4 10 0 0 NULL NULL
+OrderPromotionUsage 2 PromotionID int 4 10 0 1 NULL NULL
+OrderPromotionUsage 3 MemberCouponID int 4 10 0 1 NULL NULL
+OrderPromotionUsage 4 SourceType varchar 12 0 0 0 NULL NULL
+OrderPromotionUsage 5 PromotionNameSnapshot nvarchar 120 0 0 0 NULL NULL
+OrderPromotionUsage 6 DiscountAmount decimal 9 10 2 0 NULL NULL
+OrderPromotionUsage 7 AppliedAt datetime2 6 19 0 0 NULL (sysdatetime())
+Payment 1 PaymentID int 4 10 0 0 NULL NULL
+Payment 2 OrderID int 4 10 0 0 NULL NULL
+Payment 3 Kind varchar 10 0 0 0 NULL NULL
+Payment 4 Channel varchar 10 0 0 0 NULL NULL
+Payment 5 Amount decimal 9 10 2 0 NULL NULL
+Payment 6 Status varchar 10 0 0 0 NULL NULL
+Payment 7 ReferenceNo varchar 60 0 0 0 NULL NULL
+Payment 8 OriginalPaymentID int 4 10 0 1 NULL NULL
+Payment 9 CreatedAt datetime2 6 19 0 0 NULL (sysdatetime())
+PointExchange 1 ExchangeID int 4 10 0 0 NULL NULL
+PointExchange 2 ExchangeNo varchar 30 0 0 0 NULL NULL
+PointExchange 3 MemberID int 4 10 0 0 NULL NULL
+PointExchange 4 CouponID int 4 10 0 0 NULL NULL
+PointExchange 5 MemberCouponID int 4 10 0 0 NULL NULL
+PointExchange 6 PointsCost int 4 10 0 0 NULL NULL
+PointExchange 7 Status varchar 12 0 0 0 NULL ('SUCCESS')
+PointExchange 8 ExchangedAt datetime2 6 19 0 0 NULL (sysdatetime())
+PointLedger 1 PointID int 4 10 0 0 NULL NULL
+PointLedger 2 MemberID int 4 10 0 0 NULL NULL
+PointLedger 3 OrderID int 4 10 0 1 NULL NULL
+PointLedger 4 ExchangeID int 4 10 0 1 NULL NULL
+PointLedger 5 Kind varchar 12 0 0 0 NULL NULL
+PointLedger 6 Delta int 4 10 0 0 NULL NULL
+Product 1 ProductID int 4 10 0 0 NULL NULL
+Product 2 ProductCode varchar 20 0 0 0 NULL NULL
+Product 3 ProductName nvarchar 120 0 0 0 NULL NULL
+Product 4 CupSize nvarchar 20 0 0 0 NULL NULL
+Product 5 Price decimal 9 10 2 0 NULL NULL
+Product 6 IsActive bit 1 1 0 0 NULL ((1))
+Promotion 1 PromotionID int 4 10 0 0 NULL NULL
+Promotion 2 PromotionCode varchar 20 0 0 0 NULL NULL
+Promotion 3 PromotionName nvarchar 120 0 0 0 NULL NULL
+Promotion 4 PromotionType varchar 20 0 0 0 NULL NULL
+Promotion 5 ProductID int 4 10 0 1 NULL NULL
+Promotion 6 DiscountRate decimal 5 5 4 1 NULL NULL
+Promotion 7 StartsAt datetime2 6 19 0 0 NULL NULL
+Promotion 8 ExpiresAt datetime2 6 19 0 0 NULL NULL
+Promotion 9 IsActive bit 1 1 0 0 NULL ((1))
+RechargeRecord 1 RechargeID int 4 10 0 0 NULL NULL
+RechargeRecord 2 RechargeNo varchar 30 0 0 0 NULL NULL
+RechargeRecord 3 MemberID int 4 10 0 0 NULL NULL
+RechargeRecord 4 PromotionID int 4 10 0 1 NULL NULL
+RechargeRecord 5 PrincipalAmount decimal 9 10 2 0 NULL NULL
+RechargeRecord 6 BonusAmount decimal 9 10 2 0 NULL ((0))
+RechargeRecord 7 Status varchar 12 0 0 0 NULL ('PENDING')
+RechargeRecord 8 ExternalReferenceNo varchar 60 0 0 1 NULL NULL
+RechargeRecord 9 RequestedAt datetime2 6 19 0 0 NULL (sysdatetime())
+RechargeRecord 10 ConfirmedAt datetime2 6 19 0 1 NULL NULL
+Recipe 1 ProductID int 4 10 0 0 NULL NULL
+Recipe 2 IngredientID int 4 10 0 0 NULL NULL
+Recipe 3 Quantity decimal 9 12 3 0 NULL NULL
+SalesOrder 1 OrderID int 4 10 0 0 NULL NULL
+SalesOrder 2 OrderNo varchar 30 0 0 0 NULL NULL
+SalesOrder 3 MemberID int 4 10 0 1 NULL NULL
+SalesOrder 4 EmployeeID int 4 10 0 1 NULL NULL
+SalesOrder 5 Channel varchar 10 0 0 0 NULL NULL
+SalesOrder 6 Fulfillment varchar 10 0 0 0 NULL NULL
+SalesOrder 7 Status varchar 16 0 0 0 NULL NULL
+SalesOrder 8 CreatedAt datetime2 6 19 0 0 NULL (sysdatetime())
+SalesOrder 9 CompletedAt datetime2 6 19 0 1 NULL NULL
+SalesOrder 10 GoodsAmount decimal 9 10 2 0 NULL NULL
+SalesOrder 11 DiscountAmount decimal 9 10 2 0 NULL ((0))
+SalesOrder 12 DeliveryFee decimal 9 10 2 0 NULL ((0))
+SalesOrder 13 Payable decimal 9 12 2 1 (([GoodsAmount]-[DiscountAmount])+[DeliveryFee]) NULL
+SalesOrder 14 MemberCouponID int 4 10 0 1 NULL NULL
+Stock 1 IngredientID int 4 10 0 0 NULL NULL
+Stock 2 OnHand decimal 9 12 3 0 NULL NULL
+Stock 3 Reserved decimal 9 12 3 0 NULL ((0))
+StockMovement 1 MovementID int 4 10 0 0 NULL NULL
+StockMovement 2 IngredientID int 4 10 0 0 NULL NULL
+StockMovement 3 Kind varchar 12 0 0 0 NULL NULL
+StockMovement 4 Delta decimal 9 12 3 0 NULL NULL
+StockMovement 5 OrderID int 4 10 0 1 NULL NULL
+StockMovement 6 EmployeeID int 4 10 0 0 NULL NULL
+StockMovement 7 Note nvarchar 400 0 0 0 NULL NULL
+StockMovement 8 CreatedAt datetime2 6 19 0 0 NULL (sysdatetime())
+StockReservation 1 ReservationID int 4 10 0 0 NULL NULL
+StockReservation 2 OrderID int 4 10 0 0 NULL NULL
+StockReservation 3 IngredientID int 4 10 0 0 NULL NULL
+StockReservation 4 ReservedQuantity decimal 9 12 3 0 NULL NULL
+StockReservation 5 Status varchar 12 0 0 0 NULL ('RESERVED')
+StockReservation 6 ReservedAt datetime2 6 19 0 0 NULL (sysdatetime())
+StockReservation 7 ReleasedAt datetime2 6 19 0 1 NULL NULL
+WalletLedger 1 WalletID int 4 10 0 0 NULL NULL
+WalletLedger 2 MemberID int 4 10 0 0 NULL NULL
+WalletLedger 3 Kind varchar 10 0 0 0 NULL NULL
+WalletLedger 4 Delta decimal 9 10 2 0 NULL NULL
+WalletLedger 5 OrderID int 4 10 0 1 NULL NULL
+WalletLedger 6 RechargeID int 4 10 0 1 NULL NULL
+WalletLedger 7 FundingType varchar 12 0 0 0 NULL ('PRINCIPAL')
+WalletLedger 8 ReferenceNo varchar 60 0 0 0 NULL NULL
+WalletLedger 9 CreatedAt datetime2 6 19 0 0 NULL (sysdatetime())
+FK__Delivery__OrderI__245D67DE Delivery OrderID SalesOrder OrderID 1 NO_ACTION NO_ACTION 0 0
+FK__Delivery__RiderI__25518C17 Delivery RiderID Employee EmployeeID 1 NO_ACTION NO_ACTION 0 0
+FK__MemberCou__Coupo__6C190EBB MemberCoupon CouponID Coupon CouponID 1 NO_ACTION NO_ACTION 0 0
+FK__MemberCou__Membe__6B24EA82 MemberCoupon MemberID Member MemberID 1 NO_ACTION NO_ACTION 0 0
+FK__OrderItem__Order__00200768 OrderItem OrderID SalesOrder OrderID 1 NO_ACTION NO_ACTION 0 0
+FK__OrderItem__Produ__01142BA1 OrderItem ProductID Product ProductID 1 NO_ACTION NO_ACTION 0 0
+FK__OrderProm__Membe__06CD04F7 OrderPromotionUsage MemberCouponID MemberCoupon MemberCouponID 1 NO_ACTION NO_ACTION 0 0
+FK__OrderProm__Order__04E4BC85 OrderPromotionUsage OrderID SalesOrder OrderID 1 NO_ACTION NO_ACTION 0 0
+FK__OrderProm__Promo__05D8E0BE OrderPromotionUsage PromotionID Promotion PromotionID 1 NO_ACTION NO_ACTION 0 0
+FK__Payment__OrderID__0B91BA14 Payment OrderID SalesOrder OrderID 1 NO_ACTION NO_ACTION 0 0
+FK__Payment__Origina__0C85DE4D Payment OriginalPaymentID Payment PaymentID 1 NO_ACTION NO_ACTION 0 0
+FK__PointExch__Coupo__19DFD96B PointExchange CouponID Coupon CouponID 1 NO_ACTION NO_ACTION 0 0
+FK__PointExch__Membe__18EBB532 PointExchange MemberID Member MemberID 1 NO_ACTION NO_ACTION 0 0
+FK__PointExch__Membe__1AD3FDA4 PointExchange MemberCouponID MemberCoupon MemberCouponID 1 NO_ACTION NO_ACTION 0 0
+FK__PointLedg__Excha__2180FB33 PointLedger ExchangeID PointExchange ExchangeID 1 NO_ACTION NO_ACTION 0 0
+FK__PointLedg__Membe__1F98B2C1 PointLedger MemberID Member MemberID 1 NO_ACTION NO_ACTION 0 0
+FK__PointLedg__Order__208CD6FA PointLedger OrderID SalesOrder OrderID 1 NO_ACTION NO_ACTION 0 0
+FK__Promotion__Produ__656C112C Promotion ProductID Product ProductID 1 NO_ACTION NO_ACTION 0 0
+FK__RechargeR__Membe__70DDC3D8 RechargeRecord MemberID Member MemberID 1 NO_ACTION NO_ACTION 0 0
+FK__RechargeR__Promo__71D1E811 RechargeRecord PromotionID Promotion PromotionID 1 NO_ACTION NO_ACTION 0 0
+FK__Recipe__Ingredie__52593CB8 Recipe IngredientID Ingredient IngredientID 1 NO_ACTION NO_ACTION 0 0
+FK__Recipe__ProductI__5165187F Recipe ProductID Product ProductID 1 NO_ACTION NO_ACTION 0 0
+FK__SalesOrde__Emplo__797309D9 SalesOrder EmployeeID Employee EmployeeID 1 NO_ACTION NO_ACTION 0 0
+FK__SalesOrde__Membe__787EE5A0 SalesOrder MemberID Member MemberID 1 NO_ACTION NO_ACTION 0 0
+FK__SalesOrder__7D439ABD SalesOrder MemberCouponID MemberCoupon MemberCouponID 1 NO_ACTION NO_ACTION 0 0
+FK__SalesOrder__7D439ABD SalesOrder MemberID MemberCoupon MemberID 2 NO_ACTION NO_ACTION 0 0
+FK__Stock__Ingredien__5535A963 Stock IngredientID Ingredient IngredientID 1 NO_ACTION NO_ACTION 0 0
+FK__StockMove__Emplo__2A164134 StockMovement EmployeeID Employee EmployeeID 1 NO_ACTION NO_ACTION 0 0
+FK__StockMove__Ingre__282DF8C2 StockMovement IngredientID Ingredient IngredientID 1 NO_ACTION NO_ACTION 0 0
+FK__StockMove__Order__29221CFB StockMovement OrderID SalesOrder OrderID 1 NO_ACTION NO_ACTION 0 0
+FK__StockRese__Ingre__2FCF1A8A StockReservation IngredientID Ingredient IngredientID 1 NO_ACTION NO_ACTION 0 0
+FK__StockRese__Order__2EDAF651 StockReservation OrderID SalesOrder OrderID 1 NO_ACTION NO_ACTION 0 0
+FK__WalletLed__Membe__114A936A WalletLedger MemberID Member MemberID 1 NO_ACTION NO_ACTION 0 0
+FK__WalletLed__Order__123EB7A3 WalletLedger OrderID SalesOrder OrderID 1 NO_ACTION NO_ACTION 0 0
+FK__WalletLed__Recha__1332DBDC WalletLedger RechargeID RechargeRecord RechargeID 1 NO_ACTION NO_ACTION 0 0
+Coupon PK__Coupon__384AF1DA86F27239 1 0 NULL 0 CouponID 1
+Delivery PK__Delivery__C3905BAF8E32E00D 1 0 NULL 0 OrderID 1
+Employee PK__Employee__7AD04FF13B690F6E 1 0 NULL 0 EmployeeID 1
+Employee UQ__Employee__1F642548E5A8ED35 0 1 NULL 0 EmployeeCode 1
+Ingredient PK__Ingredie__BEAEB27AB7C89C43 1 0 NULL 0 IngredientID 1
+Ingredient UQ__Ingredie__A1B2F1CC723A3791 0 1 NULL 0 IngredientName 1
+Member PK__Member__0CF04B389D5BCE51 1 0 NULL 0 MemberID 1
+Member UQ__Member__5C7E359EEA21366F 0 1 NULL 0 Phone 1
+Member UQ__Member__84CA637707618A90 0 1 NULL 0 MemberCode 1
+MemberCoupon PK__MemberCo__227AC2A7DDA95ED6 1 0 NULL 0 MemberCouponID 1
+MemberCoupon UQ__MemberCo__B2B5C615969863E2 0 1 NULL 0 MemberCouponID 1
+MemberCoupon UQ__MemberCo__B2B5C615969863E2 0 1 NULL 0 MemberID 2
+MemberCoupon UQ__MemberCo__BF74E424D40A1819 0 1 NULL 0 MemberID 1
+MemberCoupon UQ__MemberCo__BF74E424D40A1819 0 1 NULL 0 CouponID 2
+OrderItem PK__OrderIte__8A0F39DF91A81B8F 1 0 NULL 0 OrderID 1
+OrderItem PK__OrderIte__8A0F39DF91A81B8F 1 0 NULL 0 LineNumber 2
+OrderPromotionUsage PK__OrderPro__C3905BAFCD50EE3C 1 0 NULL 0 OrderID 1
+Payment PK__Payment__9B556A58F8CD13E6 1 0 NULL 0 PaymentID 1
+Payment UQ__Payment__E1A9C144E3B5913F 0 1 NULL 0 ReferenceNo 1
+Payment UX_Payment_OneSuccess 0 0 ([Status]='SUCCESS') 0 OrderID 1
+Payment UX_Payment_OneSuccess 0 0 ([Status]='SUCCESS') 0 Kind 2
+PointExchange PK__PointExc__72E600AB728EC20A 1 0 NULL 0 ExchangeID 1
+PointExchange UQ__PointExc__72E608F18683E693 0 1 NULL 0 ExchangeNo 1
+PointLedger PK__PointLed__40A97781787BF885 1 0 NULL 0 PointID 1
+PointLedger UX_PointLedger_ExchangeKind 0 0 ([ExchangeID] IS NOT NULL) 0 ExchangeID 1
+PointLedger UX_PointLedger_ExchangeKind 0 0 ([ExchangeID] IS NOT NULL) 0 Kind 2
+PointLedger UX_PointLedger_OrderKind 0 0 ([OrderID] IS NOT NULL) 0 OrderID 1
+PointLedger UX_PointLedger_OrderKind 0 0 ([OrderID] IS NOT NULL) 0 Kind 2
+Product PK__Product__B40CC6ED4F69A265 1 0 NULL 0 ProductID 1
+Product UQ__Product__2F4E024F48167BFF 0 1 NULL 0 ProductCode 1
+Promotion PK__Promotio__52C42F2F9D0305CF 1 0 NULL 0 PromotionID 1
+Promotion UQ__Promotio__A617E4B6C3F7A044 0 1 NULL 0 PromotionCode 1
+RechargeRecord PK__Recharge__C5894516B62C3E03 1 0 NULL 0 RechargeID 1
+RechargeRecord UQ__Recharge__C59612E0216E3BB7 0 1 NULL 0 RechargeNo 1
+RechargeRecord UX_Recharge_ExternalReference 0 0 ([ExternalReferenceNo] IS NOT NULL) 0 ExternalReferenceNo 1
+Recipe PK__Recipe__0FE62DCAD8B21B8A 1 0 NULL 0 ProductID 1
+Recipe PK__Recipe__0FE62DCAD8B21B8A 1 0 NULL 0 IngredientID 2
+SalesOrder PK__SalesOrd__C3905BAFDC8EAB25 1 0 NULL 0 OrderID 1
+SalesOrder UQ__SalesOrd__C3907C7531DEBF56 0 1 NULL 0 OrderNo 1
+SalesOrder UX_Order_ActiveCoupon 0 0 ([MemberCouponID] IS NOT NULL AND [Status]<>'CANCELLED' AND [Status]<>'REFUNDED') 0 MemberCouponID 1
+Stock PK__Stock__BEAEB27AE9152048 1 0 NULL 0 IngredientID 1
+StockMovement PK__StockMov__D1822466329FD93B 1 0 NULL 0 MovementID 1
+StockReservation PK__StockRes__B7EE5F04EB133A30 1 0 NULL 0 ReservationID 1
+StockReservation UQ__StockRes__787AB08931F5BD8C 0 1 NULL 0 OrderID 1
+StockReservation UQ__StockRes__787AB08931F5BD8C 0 1 NULL 0 IngredientID 2
+WalletLedger PK__WalletLe__84D4F92EF18DB7FE 1 0 NULL 0 WalletID 1
+WalletLedger UQ__WalletLe__E1A9C144923BEDAD 0 1 NULL 0 ReferenceNo 1
+Coupon CK_Coupon_Rule ([MinimumAmount]>=[DiscountAmount] AND [DiscountAmount]>(0) AND [StartsAt]<[ExpiresAt]) 0 0
+Delivery CK_Delivery_Rider (NOT ([Status]='DELIVERED' OR [Status]='IN_TRANSIT' OR [Status]='ASSIGNED') OR [RiderID] IS NOT NULL) 0 0
+Delivery CK_Delivery_Status ([Status]='FAILED' OR [Status]='DELIVERED' OR [Status]='IN_TRANSIT' OR [Status]='ASSIGNED' OR [Status]='WAITING') 0 0
+Delivery CK_Delivery_Time (([Status]<>'DELIVERED' OR [PickedAt] IS NOT NULL AND [DeliveredAt] IS NOT NULL) AND ([DeliveredAt] IS NULL OR [PickedAt] IS NOT NULL AND [DeliveredAt]>=[PickedAt])) 0 0
+Employee CK_Employee_Job ([Job]='RIDER' OR [Job]='STOCK' OR [Job]='MAKER' OR [Job]='CASHIER' OR [Job]='MANAGER') 0 0
+Member CK_Member_Assets ([Balance]>=(0) AND [Points]>=(0)) 0 0
+MemberCoupon CK_MemberCoupon_Status ([Status]='EXPIRED' OR [Status]='USED' OR [Status]='RESERVED' OR [Status]='AVAILABLE') 0 0
+OrderItem CK_Item_Options (([Sugar]=N'全糖' OR [Sugar]=N'半糖' OR [Sugar]=N'三分糖' OR [Sugar]=N'无糖') AND ([Temperature]=N'正常冰' OR [Temperature]=N'少冰' OR [Temperature]=N'常温' OR [Temperature]=N'热')) 0 0
+OrderItem CK_Item_Values ([LineNumber]>(0) AND [Quantity]>(0) AND [UnitPrice]>=(0) AND ([IsGift]=(0) AND [UnitPrice]>(0) OR [IsGift]=(1) AND [UnitPrice]=(0))) 0 0
+OrderPromotionUsage CK_OrderPromotion_Values (([SourceType]='COUPON' OR [SourceType]='PROMOTION') AND [DiscountAmount]>=(0) AND ([SourceType]='PROMOTION' AND [PromotionID] IS NOT NULL AND [MemberCouponID] IS NULL OR [SourceType]='COUPON' AND [PromotionID] IS NULL AND [MemberCouponID] IS NOT NULL)) 0 0
+Payment CK_Payment_Original ([Kind]='PAY' AND [OriginalPaymentID] IS NULL OR [Kind]='REFUND' AND [OriginalPaymentID] IS NOT NULL AND [OriginalPaymentID]<>[PaymentID]) 0 0
+Payment CK_Payment_Values ([Amount]>=(0) AND ([Kind]='REFUND' OR [Kind]='PAY') AND ([Channel]='BALANCE' OR [Channel]='EXTERNAL' OR [Channel]='CASH') AND ([Status]='VERIFYING' OR [Status]='FAILED' OR [Status]='SUCCESS' OR [Status]='PENDING')) 0 0
+PointExchange CK_PointExchange_Values ([PointsCost]>(0) AND ([Status]='CANCELLED' OR [Status]='SUCCESS')) 0 0
+PointLedger CK_Point_Sign ([Kind]='EARN' AND [Delta]>(0) AND [OrderID] IS NOT NULL AND [ExchangeID] IS NULL OR [Kind]='REVERSE' AND [Delta]<(0) AND [OrderID] IS NOT NULL AND [ExchangeID] IS NULL OR [Kind]='REDEEM' AND [Delta]<(0) AND [OrderID] IS NULL AND [ExchangeID] IS NOT NULL OR [Kind]='ADJUST' AND [Delta]<>(0)) 0 0
+Product CK_Product_Price ([Price]>(0)) 0 0
+Promotion CK_Promotion_Rule (([PromotionType]='RECHARGE_BONUS' OR [PromotionType]='BUY_ONE_GET_ONE' OR [PromotionType]='DISCOUNT') AND [StartsAt]<[ExpiresAt] AND ([PromotionType]='DISCOUNT' AND [ProductID] IS NOT NULL AND [DiscountRate] IS NOT NULL AND [DiscountRate]>(0) AND [DiscountRate]<(1) OR [PromotionType]='BUY_ONE_GET_ONE' AND [ProductID] IS NOT NULL AND [DiscountRate] IS NULL OR [PromotionType]='RECHARGE_BONUS' AND [ProductID] IS NULL AND [DiscountRate] IS NULL)) 0 0
+RechargeRecord CK_Recharge_Values ([PrincipalAmount]>(0) AND [BonusAmount]>=(0) AND ([Status]='VERIFYING' OR [Status]='FAILED' OR [Status]='SUCCESS' OR [Status]='PENDING') AND ([Status]<>'SUCCESS' OR [ConfirmedAt] IS NOT NULL) AND ([ConfirmedAt] IS NULL OR [ConfirmedAt]>=[RequestedAt])) 0 0
+Recipe CK_Recipe_Quantity ([Quantity]>(0)) 0 0
+SalesOrder CK_Order_Amount ([GoodsAmount]>(0) AND [DiscountAmount]>=(0) AND [DiscountAmount]<=[GoodsAmount] AND [DeliveryFee]>=(0)) 0 0
+SalesOrder CK_Order_Channel ([Channel]='COUNTER' OR [Channel]='ONLINE') 0 0
+SalesOrder CK_Order_Completion (([Status]<>'COMPLETED' OR [CompletedAt] IS NOT NULL) AND ([CompletedAt] IS NULL OR [CompletedAt]>=[CreatedAt])) 0 0
+SalesOrder CK_Order_Fulfillment ([Fulfillment]='DELIVERY' OR [Fulfillment]='PICKUP') 0 0
+SalesOrder CK_Order_Member (([Channel]<>'ONLINE' OR [MemberID] IS NOT NULL) AND ([MemberCouponID] IS NULL OR [MemberID] IS NOT NULL)) 0 0
+SalesOrder CK_Order_PickupFee ([Fulfillment]<>'PICKUP' OR [DeliveryFee]=(0)) 0 0
+SalesOrder CK_Order_Status ([Status]='REFUNDED' OR [Status]='CANCELLED' OR [Status]='COMPLETED' OR [Status]='DELIVERING' OR [Status]='READY' OR [Status]='MAKING' OR [Status]='PAID' OR [Status]='PENDING') 0 0
+Stock CK_Stock_Balance ([OnHand]>=(0) AND [Reserved]>=(0) AND [Reserved]<=[OnHand]) 0 0
+StockMovement CK_Movement_Sign (([Kind]='RETURN' OR [Kind]='INBOUND') AND [Delta]>(0) OR ([Kind]='LOSS' OR [Kind]='SALE') AND [Delta]<(0) OR [Kind]='ADJUST' AND [Delta]<>(0)) 0 0
+StockReservation CK_Reservation_Values ([ReservedQuantity]>(0) AND ([Status]='RELEASED' OR [Status]='CONSUMED' OR [Status]='RESERVED') AND ([Status]='RESERVED' AND [ReleasedAt] IS NULL OR ([Status]='RELEASED' OR [Status]='CONSUMED') AND [ReleasedAt] IS NOT NULL AND [ReleasedAt]>=[ReservedAt])) 0 0
+WalletLedger CK_Wallet_Sign (([FundingType]='BONUS' OR [FundingType]='PRINCIPAL') AND ([Kind]='RECHARGE' AND [Delta]>(0) AND [OrderID] IS NULL AND [RechargeID] IS NOT NULL OR [Kind]='BONUS' AND [Delta]>(0) AND [OrderID] IS NULL AND [RechargeID] IS NOT NULL OR [Kind]='SPEND' AND [Delta]<(0) AND [OrderID] IS NOT NULL AND [RechargeID] IS NULL OR [Kind]='REFUND' AND [Delta]>(0) AND [OrderID] IS NOT NULL AND [RechargeID] IS NULL OR [Kind]='ADJUST' AND [Delta]<>(0))) 0 0

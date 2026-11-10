@@ -1,0 +1,9 @@
+﻿已将数据库上下文更改为 "TeaShopWeek6_20261014_Aligned_v01"。
+LEGAL + DEFAULT + FK 990 1 100.000 .000
+PRIMARY KEY 2627 2627
+UNIQUE SKU 2627 2627
+CHECK price 547 547
+NOT NULL 515 515
+FOREIGN KEY 547 547
+CHECK stock 547 547
+PASS: constraint.sql legal / defaults / six illegal cases; all test rows rolled back

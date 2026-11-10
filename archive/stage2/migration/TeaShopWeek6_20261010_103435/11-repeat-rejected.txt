@@ -1,0 +1,2 @@
+﻿消息 56011，级别 16，状态 1，服务器 YQ-202507031922\SQLEXPRESS，第 10 行
+Expected unmigrated v0.1; restore baseline to retry after success

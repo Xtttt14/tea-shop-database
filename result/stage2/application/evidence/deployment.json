@@ -1,0 +1,181 @@
+{
+  "status": "PASSED",
+  "database": "TeaShopApp_20261014_MVP2",
+  "captured_at": "2026-10-21T03:02:58.141476+00:00",
+  "backup_verified": "D:\\Program Files\\Microsoft SQL Server\\MSSQL17.SQLEXPRESS\\MSSQL\\DATA\\TeaShopApp_20261014_MVP2_inventory_20261021_110257.bak",
+  "retired_procedures_removed": [
+    "reserve",
+    "reservation_insert",
+    "reservation_delete",
+    "reservation_end",
+    "stock_consume",
+    "movement",
+    "stock_receipt",
+    "stock_adjust"
+  ],
+  "business_before": {
+    "Coupon": {
+      "rows": 3,
+      "sha256": "e4f1a480da84c6e3d02abeb66e1aacb36f15caa3332597384e9552cca7c16c04"
+    },
+    "Delivery": {
+      "rows": 3,
+      "sha256": "8fb010d64d49279af867201ccc0ae9cb2000f2275f400c9965f2845a2ce6c10c"
+    },
+    "Employee": {
+      "rows": 5,
+      "sha256": "5578533c02546f2edf8604f2b296a4c0978c8d4aeb1c77f049d930791c3a9415"
+    },
+    "Ingredient": {
+      "rows": 3,
+      "sha256": "db3a0ebd30efdb0fe640e724bbe6d00df1bb5c884604a293e53f71914d507233"
+    },
+    "Member": {
+      "rows": 2,
+      "sha256": "82f57fc8a7919706e0281a4b2bb1c2a73a0b5a481b6b4049c876f49a50ce71f4"
+    },
+    "MemberCoupon": {
+      "rows": 4,
+      "sha256": "c6f4492bab4e3cb08c771ec7013d867130bf25d1d7377a8dd48924559c1d6ecf"
+    },
+    "OrderItem": {
+      "rows": 34,
+      "sha256": "9221935ed5f0e5b6252a35c032d05263b90a74f19b56dae512f3c97afc14b476"
+    },
+    "OrderPromotionUsage": {
+      "rows": 2,
+      "sha256": "0489c2dc12f52036ffe0a1af62ee82490f63b543fc0fe5ebf9abc3781e51d98d"
+    },
+    "Payment": {
+      "rows": 41,
+      "sha256": "3cb3a8ef0c60081c5fdba3520da31397ac5195c6068bc674e93442b484310820"
+    },
+    "PointExchangeEvent": {
+      "rows": 1,
+      "sha256": "512f270ff7fc057c788c626d5bdd436a8f4a18bf154072ce8142914942c5e17b"
+    },
+    "PointLedger": {
+      "rows": 13,
+      "sha256": "f5087fe089ca5991d9f3f674abe10822a280e40363941cb4e6244cafa63f2d6d"
+    },
+    "Product": {
+      "rows": 3,
+      "sha256": "17a38beedf458bd34c9d3e7720bd68750ffa32dcc3e7089a13542b91fdcdca92"
+    },
+    "Promotion": {
+      "rows": 3,
+      "sha256": "7950d066a738e033bbc8ff6b4fdb97322531c8183be4d292af140a429c3287e5"
+    },
+    "RechargeRecord": {
+      "rows": 3,
+      "sha256": "c53833ab58407f2288c1c4afe4086cb1ac85b302d015487d8554fe05df5e3d27"
+    },
+    "Recipe": {
+      "rows": 9,
+      "sha256": "a1ef3bb8a022f99537f82cba5f06991fe3807f6992b986d8d4c5d7aa66e859ef"
+    },
+    "SalesOrder": {
+      "rows": 34,
+      "sha256": "162d65f90ffec45db7384adaf75ef7cda2109dc6f2dd73cbcdb4eaa14dbee3b8"
+    },
+    "Stock": {
+      "rows": 3,
+      "sha256": "f95cfc6daf8ea0c447b25b9307b16a920d57c5f3bd75327c819fc36e6cbb45fa"
+    },
+    "StockMovement": {
+      "rows": 92,
+      "sha256": "ab28ecfecfc22994e2824268e23a5964338dd95fa9d0b19f4c300fa1112c931f"
+    },
+    "StockReservation": {
+      "rows": 102,
+      "sha256": "3fa5b04a67088082b2d0a1cf5ce9be2930be503a612d7a5528b7a437a9621f7f"
+    },
+    "WalletLedger": {
+      "rows": 2,
+      "sha256": "a90a7d1d1ec40779fffc2a24c333595e7d9776c60f5e99a2ab26c1e0c1933ec8"
+    }
+  },
+  "business_after": {
+    "Coupon": {
+      "rows": 3,
+      "sha256": "e4f1a480da84c6e3d02abeb66e1aacb36f15caa3332597384e9552cca7c16c04"
+    },
+    "Delivery": {
+      "rows": 3,
+      "sha256": "8fb010d64d49279af867201ccc0ae9cb2000f2275f400c9965f2845a2ce6c10c"
+    },
+    "Employee": {
+      "rows": 5,
+      "sha256": "5578533c02546f2edf8604f2b296a4c0978c8d4aeb1c77f049d930791c3a9415"
+    },
+    "Ingredient": {
+      "rows": 3,
+      "sha256": "db3a0ebd30efdb0fe640e724bbe6d00df1bb5c884604a293e53f71914d507233"
+    },
+    "Member": {
+      "rows": 2,
+      "sha256": "82f57fc8a7919706e0281a4b2bb1c2a73a0b5a481b6b4049c876f49a50ce71f4"
+    },
+    "MemberCoupon": {
+      "rows": 4,
+      "sha256": "c6f4492bab4e3cb08c771ec7013d867130bf25d1d7377a8dd48924559c1d6ecf"
+    },
+    "OrderItem": {
+      "rows": 34,
+      "sha256": "9221935ed5f0e5b6252a35c032d05263b90a74f19b56dae512f3c97afc14b476"
+    },
+    "OrderPromotionUsage": {
+      "rows": 2,
+      "sha256": "0489c2dc12f52036ffe0a1af62ee82490f63b543fc0fe5ebf9abc3781e51d98d"
+    },
+    "Payment": {
+      "rows": 41,
+      "sha256": "3cb3a8ef0c60081c5fdba3520da31397ac5195c6068bc674e93442b484310820"
+    },
+    "PointExchangeEvent": {
+      "rows": 1,
+      "sha256": "512f270ff7fc057c788c626d5bdd436a8f4a18bf154072ce8142914942c5e17b"
+    },
+    "PointLedger": {
+      "rows": 13,
+      "sha256": "f5087fe089ca5991d9f3f674abe10822a280e40363941cb4e6244cafa63f2d6d"
+    },
+    "Product": {
+      "rows": 3,
+      "sha256": "17a38beedf458bd34c9d3e7720bd68750ffa32dcc3e7089a13542b91fdcdca92"
+    },
+    "Promotion": {
+      "rows": 3,
+      "sha256": "7950d066a738e033bbc8ff6b4fdb97322531c8183be4d292af140a429c3287e5"
+    },
+    "RechargeRecord": {
+      "rows": 3,
+      "sha256": "c53833ab58407f2288c1c4afe4086cb1ac85b302d015487d8554fe05df5e3d27"
+    },
+    "Recipe": {
+      "rows": 9,
+      "sha256": "a1ef3bb8a022f99537f82cba5f06991fe3807f6992b986d8d4c5d7aa66e859ef"
+    },
+    "SalesOrder": {
+      "rows": 34,
+      "sha256": "162d65f90ffec45db7384adaf75ef7cda2109dc6f2dd73cbcdb4eaa14dbee3b8"
+    },
+    "Stock": {
+      "rows": 3,
+      "sha256": "f95cfc6daf8ea0c447b25b9307b16a920d57c5f3bd75327c819fc36e6cbb45fa"
+    },
+    "StockMovement": {
+      "rows": 92,
+      "sha256": "ab28ecfecfc22994e2824268e23a5964338dd95fa9d0b19f4c300fa1112c931f"
+    },
+    "StockReservation": {
+      "rows": 102,
+      "sha256": "3fa5b04a67088082b2d0a1cf5ce9be2930be503a612d7a5528b7a437a9621f7f"
+    },
+    "WalletLedger": {
+      "rows": 2,
+      "sha256": "a90a7d1d1ec40779fffc2a24c333595e7d9776c60f5e99a2ab26c1e0c1933ec8"
+    }
+  },
+  "business_rows_unchanged": true
+}

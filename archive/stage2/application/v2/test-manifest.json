@@ -1,0 +1,36 @@
+{
+  "database": "TeaShopTest_20261014_232145_daf243",
+  "completed_at": "2026-10-14T23:22:41.233260",
+  "scope": "isolated real SQL Server; all test databases retained",
+  "connection_mode": "independent-contained-users",
+  "versions": {
+    "Flask": "3.1.2",
+    "pyodbc": "5.3.0",
+    "pytest": "8.4.2"
+  },
+  "source_sha256": {
+    "export_connections.py": "a22cca6710232758b460cde3268d9e4825a557b5bba2194d62758285f19d5093",
+    "export_evidence.py": "23e1c08e8a1c6cdf61bd6f5b025c331930c910740352c7645cf81d7eef6ba554",
+    "export_model.py": "173d4a45d368a885218373877ffe90a0dcbdb3ba05bd60b5b0a2e4e83ad07af2",
+    "export_reproduction.py": "b957c7f9f136f577a4e1879bbd6021d65b1368ccc3ebb1e0e0c40df891d594c0",
+    "export_samples.py": "2751528dae53ce1a24a0ac08c43b844b0c07502b6c443a0db6b623f1953dea70",
+    "manage.py": "29a7a629af0e2e4fb1c1a9ada7df16fefc189c7894088539fa4fdba792722c77",
+    "serve.py": "0e15d070ac5b0dd8e7e5b2cd82d899fdc6f95eab45ba4c9ef5c98c49342e265b",
+    "tea_shop\\__init__.py": "69e2093f8b7f2bc4b81a1f4bd80fcfbbe978bf5bb2874bf4e9de46a47865cbea",
+    "tea_shop\\admin.py": "de21cf50d7f4cd3de5448ab2622b14c1493614b4b789fe18268462cd4adfd2d0",
+    "tea_shop\\database_errors.py": "b9c52108f9ad8e48c5e81486c3ac0da955eed9249573e1de10b509cc6f6a07b7",
+    "tea_shop\\db.py": "b99eb3a4bf6083a4727dc7863309e365895cbd119a9c7ee112913692a09a814c",
+    "tea_shop\\db_security.py": "25aa6c3060ebf411a8c37bf520eab32034bfaed129f771c58e6a629366ef3229",
+    "tea_shop\\errors.py": "1b3bb2ac7ca824e89e2eab0c3caf88436aa216b0ee72ff205c56f1acfe3dc1ae",
+    "tea_shop\\gateway.py": "84f07b71257eec846c8b672487f745aaeae9231f60ed2a356136d7c20a17f0e0",
+    "tea_shop\\queries.py": "f30d9b62c88c7563e4df05b52a036194c7ad1ed7429ab6d367fa09eb814a608d",
+    "tea_shop\\repositories.py": "066f8d376d87860c60d2f2c988f278f147332c4b91366754b0f35bf48f094959",
+    "tea_shop\\routes.py": "a76a1aea2f6e1173afeb4becf871e6dd163501e91cea241494f1d91c83143731",
+    "tea_shop\\security.py": "17a163e9caa911dc14c109e778c40c75e30e8ff20bb660237a70d66cddadb523",
+    "tea_shop\\services.py": "56e1fe969a41d91d2e511b8c05d7becbca58fa021c0a7c8e475ec7c03cc09a32",
+    "tests\\browser_flow.py": "df052cf12cc1a8c22b4aa53e4e8f7acfda299056c66b131835f09a87fa92ba67",
+    "tests\\conftest.py": "45d5c76e07de6fc39765661a5565b91a003142a00a567c06387ae04ba6f65826",
+    "tests\\test_flows.py": "fbbd6dd1c6dd9a138fa44fd01acd747870bd0ba168b18a4512b6660d7c893468",
+    "tests\\test_v2.py": "7fb68fb6a78c8fd29c933bd93681eebd8470695be75a82be89324e33b39ed73a"
+  }
+}

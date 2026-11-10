@@ -1,0 +1,48 @@
+2026-10-14 18:50:19,006 INFO request=7dc92fabd98f5f259032084c account=None business_role=PUBLIC db_role=auth operation=/api/catalog method=GET status=200 code=OK
+2026-10-14 18:50:19,007 INFO request=37b3448b298bfeb36a6ffc68 account=None business_role=PUBLIC db_role=public operation=/api/orders method=GET status=401 code=UNAUTHENTICATED
+2026-10-14 18:50:19,008 INFO request=158603f28516d459c362f83b account=None business_role=PUBLIC db_role=public operation=/api/auth/login method=POST status=403 code=CSRF_FAILED
+2026-10-14 18:50:19,008 INFO request=bdf7897fea8d6bc75d6191e4 account=None business_role=PUBLIC db_role=public operation=/api/me method=GET status=200 code=OK
+2026-10-14 18:50:19,089 INFO request=c77e996e4e8a91fef4a451fe account=1 business_role=CUSTOMER db_role=auth operation=/api/auth/login method=POST status=200 code=OK
+2026-10-14 18:50:19,098 INFO request=3361e6be339c85064d4b6473 account=1 business_role=CUSTOMER db_role=auth operation=/api/me method=GET status=200 code=OK
+2026-10-14 18:50:19,126 INFO request=67375fd5d6add3c9e29b6d2d account=1 business_role=CUSTOMER db_role=member operation=/api/orders method=POST status=400 code=INVALID_INPUT
+2026-10-14 18:50:19,149 INFO request=109aacff2bd9cb2bb01a86fb account=1 business_role=CUSTOMER db_role=member operation=/api/orders/<int:oid> method=GET status=404 code=NOT_FOUND
+2026-10-14 18:50:19,158 INFO request=949f7de1f7ef1295a3b0c281 account=1 business_role=CUSTOMER db_role=auth operation=/api/admin/<resource> method=GET status=403 code=FORBIDDEN
+2026-10-14 18:50:19,166 INFO request=ecc82398902e0cebfbf8d5f9 account=1 business_role=CUSTOMER db_role=auth operation=/api/me method=GET status=200 code=OK
+2026-10-14 18:50:19,233 INFO request=fc487b9b45da2ce60a3b611e account=5 business_role=MANAGER db_role=auth operation=/api/auth/login method=POST status=200 code=OK
+2026-10-14 18:50:19,242 INFO request=9cc980f4d02c9e2de3168f09 account=5 business_role=MANAGER db_role=auth operation=/api/me method=GET status=200 code=OK
+2026-10-14 18:50:19,262 ERROR request=a5803ef868d547c67e31aea0 account=5 business_role=MANAGER db_role=manager sql_operation=ingredient_insert database_sqlstate=23000 native=[2627] cause=foreign key, check or unique constraint frames=['services.py:57:mutation', 'admin.py:66:work', 'repositories.py:155:one', 'repositories.py:145:run']
+2026-10-14 18:50:19,262 INFO request=a5803ef868d547c67e31aea0 account=5 business_role=MANAGER db_role=manager operation=/api/admin/ingredients method=POST status=409 code=DATA_CONFLICT
+2026-10-14 18:50:25,105 ERROR request=828c0b88bd6e960fc2ad4d90 account=5 business_role=PUBLIC db_role=auth sql_operation=connect database_sqlstate=08001 native=[53, 0, 53] cause=connection failure frames=['routes.py:51:catalog', 'queries.py:8:catalog', 'contextlib.py:141:__enter__', 'db.py:35:unit_of_work']
+2026-10-14 18:50:25,106 INFO request=828c0b88bd6e960fc2ad4d90 account=5 business_role=PUBLIC db_role=auth operation=/api/catalog method=GET status=503 code=DATABASE_UNAVAILABLE
+2026-10-14 19:06:03,171 INFO request=f66636bef26995875e8ecfe5 account=None business_role=PUBLIC db_role=auth operation=/api/catalog method=GET status=200 code=OK
+2026-10-14 19:06:03,172 INFO request=22eac56b50ea7fcce69f5337 account=None business_role=PUBLIC db_role=public operation=/api/orders method=GET status=401 code=UNAUTHENTICATED
+2026-10-14 19:06:03,173 INFO request=aba7944af489f701f92ac1b3 account=None business_role=PUBLIC db_role=public operation=/api/auth/login method=POST status=403 code=CSRF_FAILED
+2026-10-14 19:06:03,174 INFO request=ef1fd05866206805a17ecaf5 account=None business_role=PUBLIC db_role=public operation=/api/me method=GET status=200 code=OK
+2026-10-14 19:06:03,256 INFO request=ba931350d04f86264d5129ac account=1 business_role=CUSTOMER db_role=auth operation=/api/auth/login method=POST status=200 code=OK
+2026-10-14 19:06:03,265 INFO request=3d0fe350ca04a16b9fd5a613 account=1 business_role=CUSTOMER db_role=auth operation=/api/me method=GET status=200 code=OK
+2026-10-14 19:06:03,292 INFO request=b51e7cbcf6f38672d42a22fe account=1 business_role=CUSTOMER db_role=member operation=/api/orders method=POST status=400 code=INVALID_INPUT
+2026-10-14 19:06:03,317 INFO request=bb3db8ab4de9e72ddc031541 account=1 business_role=CUSTOMER db_role=member operation=/api/orders/<int:oid> method=GET status=404 code=NOT_FOUND
+2026-10-14 19:06:03,325 INFO request=f360fe632d512296cf2a5426 account=1 business_role=CUSTOMER db_role=auth operation=/api/admin/<resource> method=GET status=403 code=FORBIDDEN
+2026-10-14 19:06:03,334 INFO request=2c4bde4ae06cf2c27064d554 account=1 business_role=CUSTOMER db_role=auth operation=/api/me method=GET status=200 code=OK
+2026-10-14 19:06:03,456 INFO request=4d326c041b3c60f378acd2df account=5 business_role=MANAGER db_role=auth operation=/api/auth/login method=POST status=200 code=OK
+2026-10-14 19:06:03,465 INFO request=56ef4b54b99a4b47fcc6e0b9 account=5 business_role=MANAGER db_role=auth operation=/api/me method=GET status=200 code=OK
+2026-10-14 19:06:03,495 ERROR request=d5256c39b02c0c6d455de714 account=5 business_role=MANAGER db_role=manager sql_operation=ingredient_insert database_sqlstate=23000 native=[2627] cause=foreign key, check or unique constraint frames=['services.py:57:mutation', 'admin.py:66:work', 'repositories.py:155:one', 'repositories.py:145:run']
+2026-10-14 19:06:03,495 INFO request=d5256c39b02c0c6d455de714 account=5 business_role=MANAGER db_role=manager operation=/api/admin/ingredients method=POST status=409 code=DATA_CONFLICT
+2026-10-14 19:06:09,346 ERROR request=f61e876ee0a96e256c56b50c account=5 business_role=UNRESOLVED db_role=auth sql_operation=connect database_sqlstate=08001 native=[53, 0, 53] cause=connection failure frames=['__init__.py:56:prepare', 'security.py:38:actor', 'contextlib.py:141:__enter__', 'db.py:35:unit_of_work']
+2026-10-14 19:06:09,346 INFO request=f61e876ee0a96e256c56b50c account=5 business_role=UNRESOLVED db_role=auth operation=/api/catalog method=GET status=503 code=DATABASE_UNAVAILABLE
+2026-10-14 23:24:38,230 INFO request=f538ed96902786908002261e account=None business_role=PUBLIC db_role=auth operation=/api/catalog method=GET status=200 code=OK
+2026-10-14 23:24:38,231 INFO request=60fbe18d0d8b2407bb52e442 account=None business_role=PUBLIC db_role=public operation=/api/orders method=GET status=401 code=UNAUTHENTICATED
+2026-10-14 23:24:38,232 INFO request=962a46619c0b07a6b723f58f account=None business_role=PUBLIC db_role=public operation=/api/auth/login method=POST status=403 code=CSRF_FAILED
+2026-10-14 23:24:38,232 INFO request=1fd1b1649a4a912105db8a14 account=None business_role=PUBLIC db_role=public operation=/api/me method=GET status=200 code=OK
+2026-10-14 23:24:38,460 INFO request=251f20f41a88afc68cb84b75 account=1 business_role=CUSTOMER db_role=auth operation=/api/auth/login method=POST status=200 code=OK
+2026-10-14 23:24:38,538 INFO request=79685d58d0e1f3ca36905cd5 account=1 business_role=CUSTOMER db_role=auth operation=/api/me method=GET status=200 code=OK
+2026-10-14 23:24:38,709 INFO request=f14b10ab8a1d3b3401eb1eed account=1 business_role=CUSTOMER db_role=member operation=/api/orders method=POST status=400 code=INVALID_INPUT
+2026-10-14 23:24:38,883 INFO request=ebb75109804cc157f560b72b account=1 business_role=CUSTOMER db_role=member operation=/api/orders/<int:oid> method=GET status=404 code=NOT_FOUND
+2026-10-14 23:24:38,969 INFO request=f2c8301f0cda586054586010 account=1 business_role=CUSTOMER db_role=auth operation=/api/admin/<resource> method=GET status=403 code=FORBIDDEN
+2026-10-14 23:24:39,049 INFO request=0ea8d67fbbe39d6ca398665d account=1 business_role=CUSTOMER db_role=auth operation=/api/me method=GET status=200 code=OK
+2026-10-14 23:24:39,341 INFO request=eb9b6900a30d213efd148dd0 account=5 business_role=MANAGER db_role=auth operation=/api/auth/login method=POST status=200 code=OK
+2026-10-14 23:24:39,424 INFO request=9147666b7fed6121bb3d29cc account=5 business_role=MANAGER db_role=auth operation=/api/me method=GET status=200 code=OK
+2026-10-14 23:24:39,591 ERROR request=617a5cf351c24cdff4a560c2 account=5 business_role=MANAGER db_role=manager sql_operation=ingredient_insert database_sqlstate=23000 native=[2627] cause=foreign key, check or unique constraint frames=['services.py:57:mutation', 'admin.py:66:work', 'repositories.py:155:one', 'repositories.py:145:run']
+2026-10-14 23:24:39,591 INFO request=617a5cf351c24cdff4a560c2 account=5 business_role=MANAGER db_role=manager operation=/api/admin/ingredients method=POST status=409 code=DATA_CONFLICT
+2026-10-14 23:24:45,438 ERROR request=9247301968505ab812272cdd account=5 business_role=UNRESOLVED db_role=auth sql_operation=connect database_sqlstate=08001 native=[53, 0, 53] cause=connection failure frames=['__init__.py:56:prepare', 'security.py:38:actor', 'contextlib.py:141:__enter__', 'db.py:35:unit_of_work']
+2026-10-14 23:24:45,438 INFO request=9247301968505ab812272cdd account=5 business_role=UNRESOLVED db_role=auth operation=/api/catalog method=GET status=503 code=DATABASE_UNAVAILABLE

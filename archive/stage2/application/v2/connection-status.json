@@ -1,0 +1,10 @@
+{
+  "status": "PASSED",
+  "contained_database_authentication": 1,
+  "windows_authentication_only": false,
+  "application_containment": "PARTIAL",
+  "password_login_probe": "PASSED_ALL_FIVE",
+  "runtime_mode": "independent-contained-users",
+  "pending": [],
+  "sa_disabled": true
+}

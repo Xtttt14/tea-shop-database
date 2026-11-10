@@ -1,0 +1,14 @@
+{
+  "checked_on": "2026-10-29",
+  "status": "PASSED",
+  "markdown_files": 42,
+  "local_links_checked": 545,
+  "broken_links": [],
+  "moved_raw_files_checked": 451,
+  "raw_file_hash_mismatches": [],
+  "active_python_files_checked": 29,
+  "python_syntax_errors": [],
+  "powershell_files_checked": 3,
+  "powershell_parse_errors": 0,
+  "database_tests_rerun": false
+}

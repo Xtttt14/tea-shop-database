@@ -1,0 +1,66 @@
+{
+  "status": "PASSED",
+  "captured_at": "2026-10-14T16:10:58.137040+08:00",
+  "application_database": "TeaShopApp_20261014_MVP2",
+  "pytest_tests": 40,
+  "browser_steps": [
+    {
+      "step": "public menu",
+      "products": 3
+    },
+    {
+      "step": "member online completed",
+      "order_id": 15
+    },
+    {
+      "step": "nonmember counter completed",
+      "order_id": 16
+    },
+    {
+      "step": "member counter opt-out completed",
+      "order_id": 17
+    },
+    {
+      "step": "paid cancellation refunded",
+      "order_id": 18
+    },
+    {
+      "step": "admin product recipe and stock pages",
+      "status": "passed"
+    }
+  ],
+  "source_sha256": {
+    "docs\\week7-9\\README.md": "cd0db326190703eaca777b1d022eca5a165089f38d380ce7ddd27998d2b2e6ce",
+    "sql\\app\\01-schema.sql": "77e059715541b4f2fd74a57836d269a7f8441cf61aca78845e647a4c3a37bbb5",
+    "sql\\app\\02-procedures.sql": "70da18c7d711eb0569472ba4e17cf8f5af19ebed2c8857d673c5a9e036d69de5",
+    "sql\\app\\regression-app.sql": "ce04cbb3414ae0636091d1f5f606ca45d228be4710b22e8de33f72634615a060",
+    "webapp\\export_evidence.py": "2049d39aa941a5aa02c75ed59bb6ba581dcc6ef7367e742fb7538c26cbd386e1",
+    "webapp\\manage.py": "9be6b485e65046dfeadbb4115ece4d950139532be2c0e2b9cf3c32244857ee37",
+    "webapp\\requirements-dev.txt": "8636f9ab1a075be9f3039e2a6471837259c4f36b625bcaf7a3d9a1edd2419c6d",
+    "webapp\\requirements-lock.txt": "8bd9877530e283f790c04b6268f264460a70ee5368a56f875381554a6fdb85b1",
+    "webapp\\requirements.txt": "c931950826b03cd767c99564572540b76f83eb12fe202612f60015392bd5b4f0",
+    "webapp\\serve.py": "0e15d070ac5b0dd8e7e5b2cd82d899fdc6f95eab45ba4c9ef5c98c49342e265b",
+    "webapp\\tea_shop\\__init__.py": "cdad76d80ebacde1fa20fb9fb280d971383bc7bf8704b1cb5419cf81c5bd4837",
+    "webapp\\tea_shop\\admin.py": "068eeef2be702de968bab20f1e19d1f016cb31363ba245484e63e2486a9e7874",
+    "webapp\\tea_shop\\db.py": "334fda8b090a5cbb1a27e533db857548f5d762de7c6b9add78e214e10fdc17c3",
+    "webapp\\tea_shop\\errors.py": "1b3bb2ac7ca824e89e2eab0c3caf88436aa216b0ee72ff205c56f1acfe3dc1ae",
+    "webapp\\tea_shop\\gateway.py": "84f07b71257eec846c8b672487f745aaeae9231f60ed2a356136d7c20a17f0e0",
+    "webapp\\tea_shop\\repositories.py": "4972f8b619876e780128fd28c4b07762a65d1fd8572c7ddacd4d1168db445bae",
+    "webapp\\tea_shop\\routes.py": "ffb929a6efcd45304ded9a45393ef1336b8902dc8336702b86e4b70baa1c4c83",
+    "webapp\\tea_shop\\security.py": "d86a2d72c338b9971655ed0e35df74af11cc548dbaa45b8e2c320cddbddf624c",
+    "webapp\\tea_shop\\services.py": "cbec181210d81b7829b2dc85ab36335f5d83fa3ff409b8ca1bd8a663490d379a",
+    "webapp\\tea_shop\\static\\css\\app.css": "fb9cd1fd069f4c165108a27901bb3557fbb8551390d99a037c5d30ffde75d56d",
+    "webapp\\tea_shop\\static\\js\\app.js": "b084f524d862c119cdeb4b049879f8857a63301301c0c17dcc1bbaa1f502892d",
+    "webapp\\tea_shop\\templates\\index.html": "7f1fe9affb4ee918a898738f88aa834091ae8b1a67baad38f52b167b8b24e4dd",
+    "webapp\\tests\\browser_flow.py": "4360145f12e10c41c3399885b83f95d62c42f8ea856cefe14441d61d579aadd3",
+    "webapp\\tests\\conftest.py": "f894a7c0f656271852549806dcc246a12e87c40b434d93a34585f53bd65a25d2",
+    "webapp\\tests\\test_flows.py": "dc9daa61f49fc5184a5c66947ab97b8c6837fce9eb689809172b076e7e07513f"
+  },
+  "evidence_sha256": {
+    "pytest-final.xml": "c16e899b103db9cb567533f9382570b991abbf78b092670f757ce1da05fa3c4e",
+    "test-manifest.json": "d531f3efb44825252655ed6b18a47a087e55f9af03cdbad86a0d32c16fd0a4c6",
+    "browser\\results.json": "b88737632859491a5768591572942c8d0f97763ac30fa3ecdcf58c8fd6b9d72b",
+    "app-reconciliation.txt": "9066b58d9ae7db39155ba40f68d39fb365a95f684aecf6d5a1a7daa336fe5745",
+    "evidence-database-check.txt": "f940e27c5fa4633f76f89a85e85e58efcf8a053cc06518233e9c7f9841e16e1a"
+  }
+}

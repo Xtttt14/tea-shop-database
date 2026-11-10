@@ -1,0 +1,2 @@
+﻿消息 56020，级别 16，状态 1，服务器 YQ-202507031922\SQLEXPRESS，第 24 行
+Week-five physical baseline differs or constraints are disabled/untrusted; inspect week5-audit output

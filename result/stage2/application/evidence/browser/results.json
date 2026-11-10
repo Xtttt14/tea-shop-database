@@ -1,0 +1,38 @@
+{
+  "status": "PASSED",
+  "steps": [
+    {
+      "step": "public menu",
+      "products": 3
+    },
+    {
+      "step": "member online completed",
+      "order_id": 35
+    },
+    {
+      "step": "nonmember counter completed",
+      "order_id": 36
+    },
+    {
+      "step": "member counter opt-out completed",
+      "order_id": 37
+    },
+    {
+      "step": "paid cancellation refunded",
+      "order_id": 38
+    },
+    {
+      "step": "admin product recipe and stock pages",
+      "status": "passed"
+    },
+    {
+      "step": "LOSS and ADJUST through management UI",
+      "status": "passed"
+    },
+    {
+      "step": "safe unused product and ingredient deletion through UI",
+      "status": "passed"
+    }
+  ],
+  "javascript_errors": []
+}

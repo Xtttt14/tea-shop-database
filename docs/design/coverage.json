@@ -1,0 +1,298 @@
+{
+  "baseline": "v0.1 = sql/01-schema.sql + sql/constraint.sql",
+  "status": "PASSED_STATIC_AND_HISTORICAL_METADATA_CHECKS",
+  "liveDatabaseStatus": "NOT_VERIFIED: .\\SQLEXPRESS connection failed in this session",
+  "tables": 20,
+  "columns": 143,
+  "foreignKeys": 34,
+  "primaryKeys": {
+    "Product": [
+      "ProductID"
+    ],
+    "Ingredient": [
+      "IngredientID"
+    ],
+    "Recipe": [
+      "ProductID",
+      "IngredientID"
+    ],
+    "Stock": [
+      "IngredientID"
+    ],
+    "Employee": [
+      "EmployeeID"
+    ],
+    "Member": [
+      "MemberID"
+    ],
+    "Coupon": [
+      "CouponID"
+    ],
+    "Promotion": [
+      "PromotionID"
+    ],
+    "MemberCoupon": [
+      "MemberCouponID"
+    ],
+    "RechargeRecord": [
+      "RechargeID"
+    ],
+    "SalesOrder": [
+      "OrderID"
+    ],
+    "OrderItem": [
+      "OrderID",
+      "LineNumber"
+    ],
+    "OrderPromotionUsage": [
+      "OrderID"
+    ],
+    "Payment": [
+      "PaymentID"
+    ],
+    "WalletLedger": [
+      "WalletID"
+    ],
+    "PointExchange": [
+      "ExchangeID"
+    ],
+    "PointLedger": [
+      "PointID"
+    ],
+    "Delivery": [
+      "OrderID"
+    ],
+    "StockMovement": [
+      "MovementID"
+    ],
+    "StockReservation": [
+      "ReservationID"
+    ]
+  },
+  "uniqueConstraints": {
+    "Product": [
+      "ProductCode"
+    ],
+    "Ingredient": [
+      "IngredientName"
+    ],
+    "Recipe": [],
+    "Stock": [],
+    "Employee": [
+      "EmployeeCode"
+    ],
+    "Member": [
+      "MemberCode",
+      "Phone"
+    ],
+    "Coupon": [],
+    "Promotion": [
+      "PromotionCode"
+    ],
+    "MemberCoupon": [
+      "MemberID,CouponID",
+      "MemberCouponID,MemberID"
+    ],
+    "RechargeRecord": [
+      "RechargeNo"
+    ],
+    "SalesOrder": [
+      "OrderNo"
+    ],
+    "OrderItem": [],
+    "OrderPromotionUsage": [],
+    "Payment": [
+      "ReferenceNo"
+    ],
+    "WalletLedger": [
+      "ReferenceNo"
+    ],
+    "PointExchange": [
+      "ExchangeNo"
+    ],
+    "PointLedger": [],
+    "Delivery": [],
+    "StockMovement": [],
+    "StockReservation": [
+      "OrderID,IngredientID"
+    ]
+  },
+  "checkConstraints": [
+    "CK_Product_Price",
+    "CK_Recipe_Quantity",
+    "CK_Stock_Balance",
+    "CK_Member_Assets",
+    "CK_Employee_Job",
+    "CK_Coupon_Rule",
+    "CK_Promotion_Rule",
+    "CK_MemberCoupon_Status",
+    "CK_Recharge_Values",
+    "CK_Order_Channel",
+    "CK_Order_Fulfillment",
+    "CK_Order_Status",
+    "CK_Order_Amount",
+    "CK_Order_Member",
+    "CK_Order_PickupFee",
+    "CK_Order_Completion",
+    "CK_Item_Values",
+    "CK_Item_Options",
+    "CK_OrderPromotion_Values",
+    "CK_Payment_Values",
+    "CK_Payment_Original",
+    "CK_Wallet_Sign",
+    "CK_PointExchange_Values",
+    "CK_Point_Sign",
+    "CK_Delivery_Status",
+    "CK_Delivery_Time",
+    "CK_Delivery_Rider",
+    "CK_Movement_Sign",
+    "CK_Reservation_Values"
+  ],
+  "filteredUniqueIndexes": [
+    "UX_Recharge_ExternalReference",
+    "UX_Order_ActiveCoupon",
+    "UX_Payment_OneSuccess",
+    "UX_PointLedger_OrderKind",
+    "UX_PointLedger_ExchangeKind"
+  ],
+  "modules": {
+    "inventory": [
+      1,
+      2,
+      3,
+      30,
+      31,
+      32,
+      33,
+      34
+    ],
+    "sales": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      28,
+      29
+    ],
+    "membership": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ]
+  },
+  "rules": [
+    "BR01",
+    "BR02",
+    "BR03",
+    "BR04",
+    "BR05",
+    "BR06",
+    "BR07",
+    "BR08",
+    "BR09",
+    "BR10",
+    "BR11",
+    "BR12",
+    "BR13",
+    "BR14",
+    "BR15",
+    "BR16",
+    "BR17",
+    "BR18",
+    "BR19",
+    "BR20",
+    "BR21",
+    "BR22",
+    "BR23",
+    "BR24",
+    "BR25",
+    "BR26",
+    "BR27",
+    "BR28",
+    "BR29",
+    "BR30",
+    "BR31",
+    "BR32",
+    "BR33",
+    "BR34",
+    "BR35",
+    "BR36",
+    "BR37",
+    "BR38",
+    "BR39",
+    "BR40",
+    "BR41",
+    "BR42",
+    "BR43",
+    "BR44",
+    "BR45",
+    "BR46",
+    "BR47",
+    "BR48",
+    "BR49",
+    "BR50",
+    "BR51",
+    "BR52",
+    "BR53",
+    "BR54",
+    "BR55",
+    "BR56"
+  ],
+  "issues": [
+    "I01",
+    "I02",
+    "I03",
+    "I04",
+    "I05",
+    "I06",
+    "I07",
+    "I08",
+    "I09",
+    "I10",
+    "I11",
+    "I12"
+  ],
+  "historicalMetadataSource": "result/week6/TeaShopWeek6_20261010_Final/er-schema-check.json",
+  "sourceSHA256": {
+    "sql/01-schema.sql": "a568283aee396386822516271e94cd0b98f01c0c51567baec6d54dfa851d87a1",
+    "sql/constraint.sql": "49ffd4dcd2d6dd6aa6d169a290f8323a8bd54e21fdfde738a57c227b3c07ebeb",
+    "docs/business.md": "3ded558fdaeff1e51746bfe44ef7234595d873a915688c9016a788b22b43603d",
+    "sql/services.sql": "da9ea83449d7421888e1c6b0694185543c7284ef85698152cc1aad3fa969c1fe",
+    "sql/cancellation.sql": "ba7c333afebd9242aba947ed33d76246116bf2de73b3e64ba573c288fbf3d60e",
+    "sql/crud.sql": "812dc49fc65cbcedd5a156111f60b8584c48a7250363ced94e2d94d578e5cbea",
+    "sql/test.sql": "c01969516d6a449ec8f51e05bb314b8e4aaad91f8b76ba817f8b311936edaafe",
+    "sql/query.sql": "17c1f2d96bd84b749e9951896d703aa2aa271d0b3475d21eef2935f7be6a0d0e",
+    "sql/view.sql": "10df5cb10be45ed154d4e98a83d3e20ee2ec9d79cba2721fb3a50d6663773519",
+    "sql/role.sql": "db06609cc7b0c3ca8b4dba9b16d0513c33375e5de199af1b96a55ed654cff690",
+    "sql/02-seed.sql": "ad4e1291307a1dc632c5fac3cffad09e57a55e03bae3bcdaa41117983548a633",
+    "sql/migration.sql": "13a2a274e0f4120f00a21ccec8fd27fe92e7bb9607b3690c33e694954dcfd728",
+    "sql/tools/build-week5-er.py": "8b2a15daff3b5ef64f73f1ea24db95d65fd3cd6d9708d2cf86c2562ccb3cb24c",
+    "sql/week5-audit.sql": "9a114239a4ef9eb80f20ea645e3636c5cdc10d13b438b638bab1858932e12506"
+  },
+  "assertions": [
+    "20 tables, all columns and 34 FKs match saved v01 SQL Server metadata",
+    "all diagram modules partition the 34 relationship IDs exactly once",
+    "full and overview diagrams have all 20 entities and 34 edges",
+    "all full-diagram attribute names match parsed DDL",
+    "56 unique rules and 12 unique issues have contiguous IDs",
+    "all 29 CHECK constraints and all 5 filtered unique indexes are documented",
+    "logical diagram has the same 20 entities and exactly 32 documented conceptual relationships"
+  ]
+}

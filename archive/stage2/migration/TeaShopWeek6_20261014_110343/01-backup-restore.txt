@@ -1,0 +1,8 @@
+﻿已为数据库 'TeaShopWeek6_20261014_110343_v01'，文件 'TeaShopWeek6_20261014_110343_v01' (位于文件 1 上)处理了 824 页。
+已为数据库 'TeaShopWeek6_20261014_110343_v01'，文件 'TeaShopWeek6_20261014_110343_v01_log' (位于文件 1 上)处理了 2 页。
+BACKUP DATABASE 成功处理了 826 页，花费 0.016 秒(403.076 MB/秒)。
+文件 1 上的备份集有效。
+已为数据库 'TeaShopWeek6_20261014_110343_v10'，文件 'TeaShopWeek6_20261014_110343_v01' (位于文件 1 上)处理了 824 页。
+已为数据库 'TeaShopWeek6_20261014_110343_v10'，文件 'TeaShopWeek6_20261014_110343_v01_log' (位于文件 1 上)处理了 2 页。
+RESTORE DATABASE 成功处理了 826 页，花费 0.005 秒(1289.843 MB/秒)。
+D:\Program Files\Microsoft SQL Server\MSSQL17.SQLEXPRESS\MSSQL\DATA\TeaShopWeek6_20261014_110343.bak

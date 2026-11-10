@@ -1,0 +1,1402 @@
+{
+  "tables": {
+    "app.AccessTicket": [
+      {
+        "name": "TokenHash",
+        "type": "binary(32)",
+        "nullable": false,
+        "pk": true
+      },
+      {
+        "name": "AccountID",
+        "type": "int",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "ExpiresAt",
+        "type": "datetime2(0)",
+        "nullable": false,
+        "pk": false
+      }
+    ],
+    "app.AccountPermission": [
+      {
+        "name": "AccountID",
+        "type": "int",
+        "nullable": false,
+        "pk": true
+      },
+      {
+        "name": "PermissionCode",
+        "type": "varchar(20)",
+        "nullable": false,
+        "pk": true
+      }
+    ],
+    "app.AppAccount": [
+      {
+        "name": "AccountID",
+        "type": "int",
+        "nullable": false,
+        "pk": true
+      },
+      {
+        "name": "LoginName",
+        "type": "nvarchar(80)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "PasswordHash",
+        "type": "nvarchar(255)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "AccountType",
+        "type": "varchar(12)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "MemberID",
+        "type": "int",
+        "nullable": true,
+        "pk": false
+      },
+      {
+        "name": "EmployeeID",
+        "type": "int",
+        "nullable": true,
+        "pk": false
+      },
+      {
+        "name": "IsActive",
+        "type": "bit",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "CreatedAt",
+        "type": "datetime2(0)",
+        "nullable": false,
+        "pk": false
+      }
+    ],
+    "app.OperationEvent": [
+      {
+        "name": "EventID",
+        "type": "bigint",
+        "nullable": false,
+        "pk": true
+      },
+      {
+        "name": "ActorAccountID",
+        "type": "int",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "OrderID",
+        "type": "int",
+        "nullable": true,
+        "pk": false
+      },
+      {
+        "name": "Operation",
+        "type": "varchar(40)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "BeforeStatus",
+        "type": "varchar(16)",
+        "nullable": true,
+        "pk": false
+      },
+      {
+        "name": "AfterStatus",
+        "type": "varchar(16)",
+        "nullable": true,
+        "pk": false
+      },
+      {
+        "name": "Reason",
+        "type": "nvarchar(200)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "RequestID",
+        "type": "varchar(40)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "CreatedAt",
+        "type": "datetime2(0)",
+        "nullable": false,
+        "pk": false
+      }
+    ],
+    "app.OrderContext": [
+      {
+        "name": "OrderID",
+        "type": "int",
+        "nullable": false,
+        "pk": true
+      },
+      {
+        "name": "CreatedByAccountID",
+        "type": "int",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "PointsOptIn",
+        "type": "bit",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "PointsPolicyCode",
+        "type": "varchar(12)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "PointsAwardSnapshot",
+        "type": "int",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "Revision",
+        "type": "int",
+        "nullable": false,
+        "pk": false
+      }
+    ],
+    "app.RequestDedup": [
+      {
+        "name": "ActorAccountID",
+        "type": "int",
+        "nullable": false,
+        "pk": true
+      },
+      {
+        "name": "Operation",
+        "type": "varchar(40)",
+        "nullable": false,
+        "pk": true
+      },
+      {
+        "name": "RequestKey",
+        "type": "varchar(80)",
+        "nullable": false,
+        "pk": true
+      },
+      {
+        "name": "RequestHash",
+        "type": "varchar(64)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "ResultJson",
+        "type": "nvarchar(max)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "CreatedAt",
+        "type": "datetime2(0)",
+        "nullable": false,
+        "pk": false
+      }
+    ],
+    "dbo.Coupon": [
+      {
+        "name": "CouponID",
+        "type": "int",
+        "nullable": false,
+        "pk": true
+      },
+      {
+        "name": "CouponName",
+        "type": "nvarchar(60)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "MinimumAmount",
+        "type": "decimal(10,2)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "DiscountAmount",
+        "type": "decimal(10,2)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "StartsAt",
+        "type": "datetime2(0)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "ExpiresAt",
+        "type": "datetime2(0)",
+        "nullable": false,
+        "pk": false
+      }
+    ],
+    "dbo.Delivery": [
+      {
+        "name": "OrderID",
+        "type": "int",
+        "nullable": false,
+        "pk": true
+      },
+      {
+        "name": "Recipient",
+        "type": "nvarchar(40)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "Phone",
+        "type": "varchar(20)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "Address",
+        "type": "nvarchar(200)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "RiderID",
+        "type": "int",
+        "nullable": true,
+        "pk": false
+      },
+      {
+        "name": "Status",
+        "type": "varchar(12)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "PickedAt",
+        "type": "datetime2(0)",
+        "nullable": true,
+        "pk": false
+      },
+      {
+        "name": "DeliveredAt",
+        "type": "datetime2(0)",
+        "nullable": true,
+        "pk": false
+      },
+      {
+        "name": "ExceptionNote",
+        "type": "nvarchar(200)",
+        "nullable": true,
+        "pk": false
+      }
+    ],
+    "dbo.Employee": [
+      {
+        "name": "EmployeeID",
+        "type": "int",
+        "nullable": false,
+        "pk": true
+      },
+      {
+        "name": "EmployeeCode",
+        "type": "varchar(20)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "EmployeeName",
+        "type": "nvarchar(40)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "Job",
+        "type": "varchar(20)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "IsActive",
+        "type": "bit",
+        "nullable": false,
+        "pk": false
+      }
+    ],
+    "dbo.Ingredient": [
+      {
+        "name": "IngredientID",
+        "type": "int",
+        "nullable": false,
+        "pk": true
+      },
+      {
+        "name": "IngredientName",
+        "type": "nvarchar(60)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "Unit",
+        "type": "nvarchar(10)",
+        "nullable": false,
+        "pk": false
+      }
+    ],
+    "dbo.Member": [
+      {
+        "name": "MemberID",
+        "type": "int",
+        "nullable": false,
+        "pk": true
+      },
+      {
+        "name": "MemberCode",
+        "type": "varchar(20)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "DisplayName",
+        "type": "nvarchar(40)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "Phone",
+        "type": "varchar(20)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "Balance",
+        "type": "decimal(10,2)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "Points",
+        "type": "int",
+        "nullable": false,
+        "pk": false
+      }
+    ],
+    "dbo.MemberCoupon": [
+      {
+        "name": "MemberCouponID",
+        "type": "int",
+        "nullable": false,
+        "pk": true
+      },
+      {
+        "name": "MemberID",
+        "type": "int",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "CouponID",
+        "type": "int",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "Status",
+        "type": "varchar(12)",
+        "nullable": false,
+        "pk": false
+      }
+    ],
+    "dbo.OrderItem": [
+      {
+        "name": "OrderID",
+        "type": "int",
+        "nullable": false,
+        "pk": true
+      },
+      {
+        "name": "LineNumber",
+        "type": "int",
+        "nullable": false,
+        "pk": true
+      },
+      {
+        "name": "ProductID",
+        "type": "int",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "ProductName",
+        "type": "nvarchar(60)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "CupSize",
+        "type": "nvarchar(10)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "Quantity",
+        "type": "int",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "UnitPrice",
+        "type": "decimal(10,2)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "IsGift",
+        "type": "bit",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "Sugar",
+        "type": "nvarchar(10)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "Temperature",
+        "type": "nvarchar(10)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "LineAmount",
+        "type": "decimal(21,2)",
+        "nullable": true,
+        "pk": false
+      }
+    ],
+    "dbo.OrderPromotionUsage": [
+      {
+        "name": "OrderID",
+        "type": "int",
+        "nullable": false,
+        "pk": true
+      },
+      {
+        "name": "PromotionID",
+        "type": "int",
+        "nullable": true,
+        "pk": false
+      },
+      {
+        "name": "MemberCouponID",
+        "type": "int",
+        "nullable": true,
+        "pk": false
+      },
+      {
+        "name": "SourceType",
+        "type": "varchar(12)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "PromotionNameSnapshot",
+        "type": "nvarchar(60)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "DiscountAmount",
+        "type": "decimal(10,2)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "AppliedAt",
+        "type": "datetime2(0)",
+        "nullable": false,
+        "pk": false
+      }
+    ],
+    "dbo.Payment": [
+      {
+        "name": "PaymentID",
+        "type": "int",
+        "nullable": false,
+        "pk": true
+      },
+      {
+        "name": "OrderID",
+        "type": "int",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "Kind",
+        "type": "varchar(10)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "Channel",
+        "type": "varchar(10)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "Amount",
+        "type": "decimal(10,2)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "Status",
+        "type": "varchar(10)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "ReferenceNo",
+        "type": "varchar(60)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "OriginalPaymentID",
+        "type": "int",
+        "nullable": true,
+        "pk": false
+      },
+      {
+        "name": "CreatedAt",
+        "type": "datetime2(0)",
+        "nullable": false,
+        "pk": false
+      }
+    ],
+    "dbo.PointExchangeEvent": [
+      {
+        "name": "ExchangeID",
+        "type": "int",
+        "nullable": false,
+        "pk": true
+      },
+      {
+        "name": "ExchangeNo",
+        "type": "varchar(30)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "MemberCouponID",
+        "type": "int",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "PointsCost",
+        "type": "int",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "Status",
+        "type": "varchar(12)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "ExchangedAt",
+        "type": "datetime2(0)",
+        "nullable": false,
+        "pk": false
+      }
+    ],
+    "dbo.PointLedger": [
+      {
+        "name": "PointID",
+        "type": "int",
+        "nullable": false,
+        "pk": true
+      },
+      {
+        "name": "MemberID",
+        "type": "int",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "OrderID",
+        "type": "int",
+        "nullable": true,
+        "pk": false
+      },
+      {
+        "name": "ExchangeID",
+        "type": "int",
+        "nullable": true,
+        "pk": false
+      },
+      {
+        "name": "Kind",
+        "type": "varchar(12)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "Delta",
+        "type": "int",
+        "nullable": false,
+        "pk": false
+      }
+    ],
+    "dbo.Product": [
+      {
+        "name": "ProductID",
+        "type": "int",
+        "nullable": false,
+        "pk": true
+      },
+      {
+        "name": "ProductCode",
+        "type": "varchar(20)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "ProductName",
+        "type": "nvarchar(60)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "CupSize",
+        "type": "nvarchar(10)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "Price",
+        "type": "decimal(10,2)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "IsActive",
+        "type": "bit",
+        "nullable": false,
+        "pk": false
+      }
+    ],
+    "dbo.Promotion": [
+      {
+        "name": "PromotionID",
+        "type": "int",
+        "nullable": false,
+        "pk": true
+      },
+      {
+        "name": "PromotionCode",
+        "type": "varchar(20)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "PromotionName",
+        "type": "nvarchar(60)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "PromotionType",
+        "type": "varchar(20)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "ProductID",
+        "type": "int",
+        "nullable": true,
+        "pk": false
+      },
+      {
+        "name": "DiscountRate",
+        "type": "decimal(5,4)",
+        "nullable": true,
+        "pk": false
+      },
+      {
+        "name": "StartsAt",
+        "type": "datetime2(0)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "ExpiresAt",
+        "type": "datetime2(0)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "IsActive",
+        "type": "bit",
+        "nullable": false,
+        "pk": false
+      }
+    ],
+    "dbo.RechargeRecord": [
+      {
+        "name": "RechargeID",
+        "type": "int",
+        "nullable": false,
+        "pk": true
+      },
+      {
+        "name": "RechargeNo",
+        "type": "varchar(30)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "MemberID",
+        "type": "int",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "PromotionID",
+        "type": "int",
+        "nullable": true,
+        "pk": false
+      },
+      {
+        "name": "PrincipalAmount",
+        "type": "decimal(10,2)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "BonusAmount",
+        "type": "decimal(10,2)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "Status",
+        "type": "varchar(12)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "ExternalReferenceNo",
+        "type": "varchar(60)",
+        "nullable": true,
+        "pk": false
+      },
+      {
+        "name": "RequestedAt",
+        "type": "datetime2(0)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "ConfirmedAt",
+        "type": "datetime2(0)",
+        "nullable": true,
+        "pk": false
+      }
+    ],
+    "dbo.Recipe": [
+      {
+        "name": "ProductID",
+        "type": "int",
+        "nullable": false,
+        "pk": true
+      },
+      {
+        "name": "IngredientID",
+        "type": "int",
+        "nullable": false,
+        "pk": true
+      },
+      {
+        "name": "Quantity",
+        "type": "decimal(12,3)",
+        "nullable": false,
+        "pk": false
+      }
+    ],
+    "dbo.SalesOrder": [
+      {
+        "name": "OrderID",
+        "type": "int",
+        "nullable": false,
+        "pk": true
+      },
+      {
+        "name": "OrderNo",
+        "type": "varchar(30)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "MemberID",
+        "type": "int",
+        "nullable": true,
+        "pk": false
+      },
+      {
+        "name": "EmployeeID",
+        "type": "int",
+        "nullable": true,
+        "pk": false
+      },
+      {
+        "name": "Channel",
+        "type": "varchar(10)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "Fulfillment",
+        "type": "varchar(10)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "Status",
+        "type": "varchar(16)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "CreatedAt",
+        "type": "datetime2(0)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "CompletedAt",
+        "type": "datetime2(0)",
+        "nullable": true,
+        "pk": false
+      },
+      {
+        "name": "GoodsAmount",
+        "type": "decimal(10,2)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "DiscountAmount",
+        "type": "decimal(10,2)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "DeliveryFee",
+        "type": "decimal(10,2)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "Payable",
+        "type": "decimal(12,2)",
+        "nullable": true,
+        "pk": false
+      },
+      {
+        "name": "MemberCouponID",
+        "type": "int",
+        "nullable": true,
+        "pk": false
+      }
+    ],
+    "dbo.Stock": [
+      {
+        "name": "IngredientID",
+        "type": "int",
+        "nullable": false,
+        "pk": true
+      },
+      {
+        "name": "OnHand",
+        "type": "decimal(12,3)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "Reserved",
+        "type": "decimal(12,3)",
+        "nullable": false,
+        "pk": false
+      }
+    ],
+    "dbo.StockMovement": [
+      {
+        "name": "MovementID",
+        "type": "int",
+        "nullable": false,
+        "pk": true
+      },
+      {
+        "name": "IngredientID",
+        "type": "int",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "Kind",
+        "type": "varchar(12)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "Delta",
+        "type": "decimal(12,3)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "OrderID",
+        "type": "int",
+        "nullable": true,
+        "pk": false
+      },
+      {
+        "name": "EmployeeID",
+        "type": "int",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "Note",
+        "type": "nvarchar(200)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "CreatedAt",
+        "type": "datetime2(0)",
+        "nullable": false,
+        "pk": false
+      }
+    ],
+    "dbo.StockReservation": [
+      {
+        "name": "ReservationID",
+        "type": "int",
+        "nullable": false,
+        "pk": true
+      },
+      {
+        "name": "OrderID",
+        "type": "int",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "IngredientID",
+        "type": "int",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "ReservedQuantity",
+        "type": "decimal(12,3)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "Status",
+        "type": "varchar(12)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "ReservedAt",
+        "type": "datetime2(0)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "ReleasedAt",
+        "type": "datetime2(0)",
+        "nullable": true,
+        "pk": false
+      }
+    ],
+    "dbo.WalletLedger": [
+      {
+        "name": "WalletID",
+        "type": "int",
+        "nullable": false,
+        "pk": true
+      },
+      {
+        "name": "MemberID",
+        "type": "int",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "Kind",
+        "type": "varchar(10)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "Delta",
+        "type": "decimal(10,2)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "OrderID",
+        "type": "int",
+        "nullable": true,
+        "pk": false
+      },
+      {
+        "name": "RechargeID",
+        "type": "int",
+        "nullable": true,
+        "pk": false
+      },
+      {
+        "name": "FundingType",
+        "type": "varchar(12)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "ReferenceNo",
+        "type": "varchar(60)",
+        "nullable": false,
+        "pk": false
+      },
+      {
+        "name": "CreatedAt",
+        "type": "datetime2(0)",
+        "nullable": false,
+        "pk": false
+      }
+    ]
+  },
+  "foreign_keys": [
+    {
+      "child": "app.AccessTicket",
+      "column": "AccountID",
+      "parent": "app.AppAccount",
+      "parent_column": "AccountID",
+      "constraint": "FK__AccessTic__Accou__68D28DBC"
+    },
+    {
+      "child": "app.AccountPermission",
+      "column": "AccountID",
+      "parent": "app.AppAccount",
+      "parent_column": "AccountID",
+      "constraint": "FK__AccountPe__Accou__70A8B9AE"
+    },
+    {
+      "child": "app.AppAccount",
+      "column": "EmployeeID",
+      "parent": "dbo.Employee",
+      "parent_column": "EmployeeID",
+      "constraint": "FK__AppAccoun__Emplo__6AEFE058"
+    },
+    {
+      "child": "app.AppAccount",
+      "column": "MemberID",
+      "parent": "dbo.Member",
+      "parent_column": "MemberID",
+      "constraint": "FK__AppAccoun__Membe__69FBBC1F"
+    },
+    {
+      "child": "dbo.Delivery",
+      "column": "OrderID",
+      "parent": "dbo.SalesOrder",
+      "parent_column": "OrderID",
+      "constraint": "FK__Delivery__OrderI__245D67DE"
+    },
+    {
+      "child": "dbo.Delivery",
+      "column": "RiderID",
+      "parent": "dbo.Employee",
+      "parent_column": "EmployeeID",
+      "constraint": "FK__Delivery__RiderI__25518C17"
+    },
+    {
+      "child": "dbo.MemberCoupon",
+      "column": "CouponID",
+      "parent": "dbo.Coupon",
+      "parent_column": "CouponID",
+      "constraint": "FK__MemberCou__Coupo__6C190EBB"
+    },
+    {
+      "child": "dbo.MemberCoupon",
+      "column": "MemberID",
+      "parent": "dbo.Member",
+      "parent_column": "MemberID",
+      "constraint": "FK__MemberCou__Membe__6B24EA82"
+    },
+    {
+      "child": "app.OperationEvent",
+      "column": "ActorAccountID",
+      "parent": "app.AppAccount",
+      "parent_column": "AccountID",
+      "constraint": "FK__Operation__Actor__03BB8E22"
+    },
+    {
+      "child": "app.OperationEvent",
+      "column": "OrderID",
+      "parent": "dbo.SalesOrder",
+      "parent_column": "OrderID",
+      "constraint": "FK__Operation__Order__05A3D694"
+    },
+    {
+      "child": "app.OrderContext",
+      "column": "CreatedByAccountID",
+      "parent": "app.AppAccount",
+      "parent_column": "AccountID",
+      "constraint": "FK__OrderCont__Creat__756D6ECB"
+    },
+    {
+      "child": "app.OrderContext",
+      "column": "OrderID",
+      "parent": "dbo.SalesOrder",
+      "parent_column": "OrderID",
+      "constraint": "FK__OrderCont__Order__74794A92"
+    },
+    {
+      "child": "dbo.OrderItem",
+      "column": "OrderID",
+      "parent": "dbo.SalesOrder",
+      "parent_column": "OrderID",
+      "constraint": "FK__OrderItem__Order__00200768"
+    },
+    {
+      "child": "dbo.OrderItem",
+      "column": "ProductID",
+      "parent": "dbo.Product",
+      "parent_column": "ProductID",
+      "constraint": "FK__OrderItem__Produ__01142BA1"
+    },
+    {
+      "child": "dbo.OrderPromotionUsage",
+      "column": "MemberCouponID",
+      "parent": "dbo.MemberCoupon",
+      "parent_column": "MemberCouponID",
+      "constraint": "FK__OrderProm__Membe__06CD04F7"
+    },
+    {
+      "child": "dbo.OrderPromotionUsage",
+      "column": "OrderID",
+      "parent": "dbo.SalesOrder",
+      "parent_column": "OrderID",
+      "constraint": "FK__OrderProm__Order__04E4BC85"
+    },
+    {
+      "child": "dbo.OrderPromotionUsage",
+      "column": "PromotionID",
+      "parent": "dbo.Promotion",
+      "parent_column": "PromotionID",
+      "constraint": "FK__OrderProm__Promo__05D8E0BE"
+    },
+    {
+      "child": "dbo.Payment",
+      "column": "OrderID",
+      "parent": "dbo.SalesOrder",
+      "parent_column": "OrderID",
+      "constraint": "FK__Payment__OrderID__0B91BA14"
+    },
+    {
+      "child": "dbo.Payment",
+      "column": "OriginalPaymentID",
+      "parent": "dbo.Payment",
+      "parent_column": "PaymentID",
+      "constraint": "FK__Payment__Origina__0C85DE4D"
+    },
+    {
+      "child": "dbo.PointLedger",
+      "column": "MemberID",
+      "parent": "dbo.Member",
+      "parent_column": "MemberID",
+      "constraint": "FK__PointLedg__Membe__1F98B2C1"
+    },
+    {
+      "child": "dbo.PointLedger",
+      "column": "OrderID",
+      "parent": "dbo.SalesOrder",
+      "parent_column": "OrderID",
+      "constraint": "FK__PointLedg__Order__208CD6FA"
+    },
+    {
+      "child": "dbo.Promotion",
+      "column": "ProductID",
+      "parent": "dbo.Product",
+      "parent_column": "ProductID",
+      "constraint": "FK__Promotion__Produ__656C112C"
+    },
+    {
+      "child": "dbo.RechargeRecord",
+      "column": "MemberID",
+      "parent": "dbo.Member",
+      "parent_column": "MemberID",
+      "constraint": "FK__RechargeR__Membe__70DDC3D8"
+    },
+    {
+      "child": "dbo.RechargeRecord",
+      "column": "PromotionID",
+      "parent": "dbo.Promotion",
+      "parent_column": "PromotionID",
+      "constraint": "FK__RechargeR__Promo__71D1E811"
+    },
+    {
+      "child": "dbo.Recipe",
+      "column": "IngredientID",
+      "parent": "dbo.Ingredient",
+      "parent_column": "IngredientID",
+      "constraint": "FK__Recipe__Ingredie__52593CB8"
+    },
+    {
+      "child": "dbo.Recipe",
+      "column": "ProductID",
+      "parent": "dbo.Product",
+      "parent_column": "ProductID",
+      "constraint": "FK__Recipe__ProductI__5165187F"
+    },
+    {
+      "child": "app.RequestDedup",
+      "column": "ActorAccountID",
+      "parent": "app.AppAccount",
+      "parent_column": "AccountID",
+      "constraint": "FK__RequestDe__Actor__7EF6D905"
+    },
+    {
+      "child": "dbo.SalesOrder",
+      "column": "EmployeeID",
+      "parent": "dbo.Employee",
+      "parent_column": "EmployeeID",
+      "constraint": "FK__SalesOrde__Emplo__797309D9"
+    },
+    {
+      "child": "dbo.SalesOrder",
+      "column": "MemberID",
+      "parent": "dbo.Member",
+      "parent_column": "MemberID",
+      "constraint": "FK__SalesOrde__Membe__787EE5A0"
+    },
+    {
+      "child": "dbo.SalesOrder",
+      "column": "MemberCouponID",
+      "parent": "dbo.MemberCoupon",
+      "parent_column": "MemberCouponID",
+      "constraint": "FK__SalesOrder__7D439ABD"
+    },
+    {
+      "child": "dbo.SalesOrder",
+      "column": "MemberID",
+      "parent": "dbo.MemberCoupon",
+      "parent_column": "MemberID",
+      "constraint": "FK__SalesOrder__7D439ABD"
+    },
+    {
+      "child": "dbo.Stock",
+      "column": "IngredientID",
+      "parent": "dbo.Ingredient",
+      "parent_column": "IngredientID",
+      "constraint": "FK__Stock__Ingredien__5535A963"
+    },
+    {
+      "child": "dbo.StockMovement",
+      "column": "EmployeeID",
+      "parent": "dbo.Employee",
+      "parent_column": "EmployeeID",
+      "constraint": "FK__StockMove__Emplo__2A164134"
+    },
+    {
+      "child": "dbo.StockMovement",
+      "column": "IngredientID",
+      "parent": "dbo.Ingredient",
+      "parent_column": "IngredientID",
+      "constraint": "FK__StockMove__Ingre__282DF8C2"
+    },
+    {
+      "child": "dbo.StockMovement",
+      "column": "OrderID",
+      "parent": "dbo.SalesOrder",
+      "parent_column": "OrderID",
+      "constraint": "FK__StockMove__Order__29221CFB"
+    },
+    {
+      "child": "dbo.StockReservation",
+      "column": "IngredientID",
+      "parent": "dbo.Ingredient",
+      "parent_column": "IngredientID",
+      "constraint": "FK__StockRese__Ingre__2FCF1A8A"
+    },
+    {
+      "child": "dbo.StockReservation",
+      "column": "OrderID",
+      "parent": "dbo.SalesOrder",
+      "parent_column": "OrderID",
+      "constraint": "FK__StockRese__Order__2EDAF651"
+    },
+    {
+      "child": "dbo.WalletLedger",
+      "column": "MemberID",
+      "parent": "dbo.Member",
+      "parent_column": "MemberID",
+      "constraint": "FK__WalletLed__Membe__114A936A"
+    },
+    {
+      "child": "dbo.WalletLedger",
+      "column": "OrderID",
+      "parent": "dbo.SalesOrder",
+      "parent_column": "OrderID",
+      "constraint": "FK__WalletLed__Order__123EB7A3"
+    },
+    {
+      "child": "dbo.WalletLedger",
+      "column": "RechargeID",
+      "parent": "dbo.RechargeRecord",
+      "parent_column": "RechargeID",
+      "constraint": "FK__WalletLed__Recha__1332DBDC"
+    },
+    {
+      "child": "dbo.PointExchangeEvent",
+      "column": "MemberCouponID",
+      "parent": "dbo.MemberCoupon",
+      "parent_column": "MemberCouponID",
+      "constraint": "FK_PointExchangeEvent_MemberCoupon"
+    },
+    {
+      "child": "dbo.PointLedger",
+      "column": "ExchangeID",
+      "parent": "dbo.PointExchangeEvent",
+      "parent_column": "ExchangeID",
+      "constraint": "FK_PointLedger_ExchangeEvent"
+    }
+  ]
+}

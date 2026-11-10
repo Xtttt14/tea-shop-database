@@ -1,0 +1,1 @@
+UPDATE dbo.PointExchange SET MemberID=CASE WHEN MemberID=1 THEN 2 ELSE 1 END;

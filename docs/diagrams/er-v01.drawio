@@ -1,0 +1,173 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="24.7.17">
+  <diagram name="v01 full schema" id="v01">
+    <mxGraphModel dx="2200" dy="2600" grid="1" gridSize="10" page="1" pageWidth="2400" pageHeight="3000">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Product" value="&lt;b&gt;Product&lt;/b&gt;&lt;hr/&gt;PK ProductID : int&lt;br/&gt;UK ProductCode : varchar(20)&lt;br/&gt;ProductName : nvarchar(60)&lt;br/&gt;CupSize : nvarchar(10)&lt;br/&gt;Price : decimal(10,2)&lt;br/&gt;IsActive : bit" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#f1f7f4;strokeColor=#426856;fontFamily=Consolas;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="80" y="180" width="410" height="204" as="geometry" />
+        </mxCell>
+        <mxCell id="Recipe" value="&lt;b&gt;Recipe&lt;/b&gt;&lt;hr/&gt;PK FK ProductID : int&lt;br/&gt;PK FK IngredientID : int&lt;br/&gt;Quantity : decimal(12,3)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#f1f7f4;strokeColor=#426856;fontFamily=Consolas;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="80" y="700" width="410" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="Ingredient" value="&lt;b&gt;Ingredient&lt;/b&gt;&lt;hr/&gt;PK IngredientID : int&lt;br/&gt;UK IngredientName : nvarchar(60)&lt;br/&gt;Unit : nvarchar(10)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#f1f7f4;strokeColor=#426856;fontFamily=Consolas;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="80" y="1220" width="410" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="Stock" value="&lt;b&gt;Stock&lt;/b&gt;&lt;hr/&gt;PK FK IngredientID : int&lt;br/&gt;OnHand : decimal(12,3)&lt;br/&gt;Reserved : decimal(12,3)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#f1f7f4;strokeColor=#426856;fontFamily=Consolas;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="80" y="1740" width="410" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="StockMovement" value="&lt;b&gt;StockMovement&lt;/b&gt;&lt;hr/&gt;PK MovementID : int&lt;br/&gt;FK IngredientID : int&lt;br/&gt;Kind : varchar(12)&lt;br/&gt;Delta : decimal(12,3)&lt;br/&gt;FK OrderID : int&lt;br/&gt;FK EmployeeID : int&lt;br/&gt;Note : nvarchar(200)&lt;br/&gt;CreatedAt : datetime2(0)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#f1f7f4;strokeColor=#426856;fontFamily=Consolas;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="80" y="2260" width="410" height="252" as="geometry" />
+        </mxCell>
+        <mxCell id="Promotion" value="&lt;b&gt;Promotion&lt;/b&gt;&lt;hr/&gt;PK PromotionID : int&lt;br/&gt;UK PromotionCode : varchar(20)&lt;br/&gt;PromotionName : nvarchar(60)&lt;br/&gt;PromotionType : varchar(20)&lt;br/&gt;FK ProductID : int&lt;br/&gt;DiscountRate : decimal(5,4)&lt;br/&gt;StartsAt : datetime2(0)&lt;br/&gt;ExpiresAt : datetime2(0)&lt;br/&gt;IsActive : bit" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#f1f7f4;strokeColor=#426856;fontFamily=Consolas;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="620" y="180" width="410" height="276" as="geometry" />
+        </mxCell>
+        <mxCell id="SalesOrder" value="&lt;b&gt;SalesOrder&lt;/b&gt;&lt;hr/&gt;PK OrderID : int&lt;br/&gt;UK OrderNo : varchar(30)&lt;br/&gt;FK MemberID : int&lt;br/&gt;FK EmployeeID : int&lt;br/&gt;Channel : varchar(10)&lt;br/&gt;Fulfillment : varchar(10)&lt;br/&gt;Status : varchar(16)&lt;br/&gt;CreatedAt : datetime2(0)&lt;br/&gt;CompletedAt : datetime2(0)&lt;br/&gt;GoodsAmount : decimal(10,2)&lt;br/&gt;DiscountAmount : decimal(10,2)&lt;br/&gt;DeliveryFee : decimal(10,2)&lt;br/&gt;Payable : decimal(12,2)&lt;br/&gt;FK MemberCouponID : int" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#f1f7f4;strokeColor=#426856;fontFamily=Consolas;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="620" y="700" width="410" height="396" as="geometry" />
+        </mxCell>
+        <mxCell id="OrderItem" value="&lt;b&gt;OrderItem&lt;/b&gt;&lt;hr/&gt;PK FK OrderID : int&lt;br/&gt;PK LineNumber : int&lt;br/&gt;FK ProductID : int&lt;br/&gt;ProductName : nvarchar(60)&lt;br/&gt;CupSize : nvarchar(10)&lt;br/&gt;Quantity : int&lt;br/&gt;UnitPrice : decimal(10,2)&lt;br/&gt;IsGift : bit&lt;br/&gt;Sugar : nvarchar(10)&lt;br/&gt;Temperature : nvarchar(10)&lt;br/&gt;LineAmount : decimal(21,2)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#f1f7f4;strokeColor=#426856;fontFamily=Consolas;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="620" y="1220" width="410" height="324" as="geometry" />
+        </mxCell>
+        <mxCell id="Payment" value="&lt;b&gt;Payment&lt;/b&gt;&lt;hr/&gt;PK PaymentID : int&lt;br/&gt;FK OrderID : int&lt;br/&gt;Kind : varchar(10)&lt;br/&gt;Channel : varchar(10)&lt;br/&gt;Amount : decimal(10,2)&lt;br/&gt;Status : varchar(10)&lt;br/&gt;UK ReferenceNo : varchar(60)&lt;br/&gt;FK OriginalPaymentID : int&lt;br/&gt;CreatedAt : datetime2(0)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#f1f7f4;strokeColor=#426856;fontFamily=Consolas;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="620" y="1740" width="410" height="276" as="geometry" />
+        </mxCell>
+        <mxCell id="StockReservation" value="&lt;b&gt;StockReservation&lt;/b&gt;&lt;hr/&gt;PK ReservationID : int&lt;br/&gt;FK OrderID : int&lt;br/&gt;FK IngredientID : int&lt;br/&gt;ReservedQuantity : decimal(12,3)&lt;br/&gt;Status : varchar(12)&lt;br/&gt;ReservedAt : datetime2(0)&lt;br/&gt;ReleasedAt : datetime2(0)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#f1f7f4;strokeColor=#426856;fontFamily=Consolas;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="620" y="2260" width="410" height="228" as="geometry" />
+        </mxCell>
+        <mxCell id="Employee" value="&lt;b&gt;Employee&lt;/b&gt;&lt;hr/&gt;PK EmployeeID : int&lt;br/&gt;UK EmployeeCode : varchar(20)&lt;br/&gt;EmployeeName : nvarchar(40)&lt;br/&gt;Job : varchar(20)&lt;br/&gt;IsActive : bit" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#f1f7f4;strokeColor=#426856;fontFamily=Consolas;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="180" width="410" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="Delivery" value="&lt;b&gt;Delivery&lt;/b&gt;&lt;hr/&gt;PK FK OrderID : int&lt;br/&gt;Recipient : nvarchar(40)&lt;br/&gt;Phone : varchar(20)&lt;br/&gt;Address : nvarchar(200)&lt;br/&gt;FK RiderID : int&lt;br/&gt;Status : varchar(12)&lt;br/&gt;PickedAt : datetime2(0)&lt;br/&gt;DeliveredAt : datetime2(0)&lt;br/&gt;ExceptionNote : nvarchar(200)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#f1f7f4;strokeColor=#426856;fontFamily=Consolas;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="700" width="410" height="276" as="geometry" />
+        </mxCell>
+        <mxCell id="OrderPromotionUsage" value="&lt;b&gt;OrderPromotionUsage&lt;/b&gt;&lt;hr/&gt;PK FK OrderID : int&lt;br/&gt;FK PromotionID : int&lt;br/&gt;FK MemberCouponID : int&lt;br/&gt;SourceType : varchar(12)&lt;br/&gt;PromotionNameSnapshot : nvarchar(60)&lt;br/&gt;DiscountAmount : decimal(10,2)&lt;br/&gt;AppliedAt : datetime2(0)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#f1f7f4;strokeColor=#426856;fontFamily=Consolas;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="1220" width="410" height="228" as="geometry" />
+        </mxCell>
+        <mxCell id="RechargeRecord" value="&lt;b&gt;RechargeRecord&lt;/b&gt;&lt;hr/&gt;PK RechargeID : int&lt;br/&gt;UK RechargeNo : varchar(30)&lt;br/&gt;FK MemberID : int&lt;br/&gt;FK PromotionID : int&lt;br/&gt;PrincipalAmount : decimal(10,2)&lt;br/&gt;BonusAmount : decimal(10,2)&lt;br/&gt;Status : varchar(12)&lt;br/&gt;ExternalReferenceNo : varchar(60)&lt;br/&gt;RequestedAt : datetime2(0)&lt;br/&gt;ConfirmedAt : datetime2(0)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#f1f7f4;strokeColor=#426856;fontFamily=Consolas;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="1740" width="410" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="WalletLedger" value="&lt;b&gt;WalletLedger&lt;/b&gt;&lt;hr/&gt;PK WalletID : int&lt;br/&gt;FK MemberID : int&lt;br/&gt;Kind : varchar(10)&lt;br/&gt;Delta : decimal(10,2)&lt;br/&gt;FK OrderID : int&lt;br/&gt;FK RechargeID : int&lt;br/&gt;FundingType : varchar(12)&lt;br/&gt;UK ReferenceNo : varchar(60)&lt;br/&gt;CreatedAt : datetime2(0)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#f1f7f4;strokeColor=#426856;fontFamily=Consolas;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="2260" width="410" height="276" as="geometry" />
+        </mxCell>
+        <mxCell id="Member" value="&lt;b&gt;Member&lt;/b&gt;&lt;hr/&gt;PK MemberID : int&lt;br/&gt;UK MemberCode : varchar(20)&lt;br/&gt;DisplayName : nvarchar(40)&lt;br/&gt;UK Phone : varchar(20)&lt;br/&gt;Balance : decimal(10,2)&lt;br/&gt;Points : int" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#f1f7f4;strokeColor=#426856;fontFamily=Consolas;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1700" y="180" width="410" height="204" as="geometry" />
+        </mxCell>
+        <mxCell id="Coupon" value="&lt;b&gt;Coupon&lt;/b&gt;&lt;hr/&gt;PK CouponID : int&lt;br/&gt;CouponName : nvarchar(60)&lt;br/&gt;MinimumAmount : decimal(10,2)&lt;br/&gt;DiscountAmount : decimal(10,2)&lt;br/&gt;StartsAt : datetime2(0)&lt;br/&gt;ExpiresAt : datetime2(0)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#f1f7f4;strokeColor=#426856;fontFamily=Consolas;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1700" y="700" width="410" height="204" as="geometry" />
+        </mxCell>
+        <mxCell id="MemberCoupon" value="&lt;b&gt;MemberCoupon&lt;/b&gt;&lt;hr/&gt;PK MemberCouponID : int&lt;br/&gt;FK MemberID : int&lt;br/&gt;FK CouponID : int&lt;br/&gt;Status : varchar(12)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#f1f7f4;strokeColor=#426856;fontFamily=Consolas;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1700" y="1220" width="410" height="156" as="geometry" />
+        </mxCell>
+        <mxCell id="PointExchange" value="&lt;b&gt;PointExchange&lt;/b&gt;&lt;hr/&gt;PK ExchangeID : int&lt;br/&gt;UK ExchangeNo : varchar(30)&lt;br/&gt;FK MemberID : int&lt;br/&gt;FK CouponID : int&lt;br/&gt;FK MemberCouponID : int&lt;br/&gt;PointsCost : int&lt;br/&gt;Status : varchar(12)&lt;br/&gt;ExchangedAt : datetime2(0)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#f1f7f4;strokeColor=#426856;fontFamily=Consolas;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1700" y="1740" width="410" height="252" as="geometry" />
+        </mxCell>
+        <mxCell id="PointLedger" value="&lt;b&gt;PointLedger&lt;/b&gt;&lt;hr/&gt;PK PointID : int&lt;br/&gt;FK MemberID : int&lt;br/&gt;FK OrderID : int&lt;br/&gt;FK ExchangeID : int&lt;br/&gt;Kind : varchar(12)&lt;br/&gt;Delta : int" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#f1f7f4;strokeColor=#426856;fontFamily=Consolas;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1700" y="2260" width="410" height="204" as="geometry" />
+        </mxCell>
+        <mxCell id="edge1" value="1. ProductID [1 : 0..N]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#71867b;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="Product" target="Recipe">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge2" value="2. IngredientID [1 : 0..N]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#71867b;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="Ingredient" target="Recipe">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge3" value="3. IngredientID [1 : 0..1]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#71867b;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="Ingredient" target="Stock">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge4" value="4. ProductID [0..1 : 0..N]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#71867b;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="Product" target="Promotion">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge5" value="5. MemberID [1 : 0..N]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#71867b;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="Member" target="MemberCoupon">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge6" value="6. CouponID [1 : 0..N]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#71867b;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="Coupon" target="MemberCoupon">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge7" value="7. MemberID [1 : 0..N]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#71867b;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="Member" target="RechargeRecord">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge8" value="8. PromotionID [0..1 : 0..N]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#71867b;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="Promotion" target="RechargeRecord">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge9" value="9. MemberID [0..1 : 0..N]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#71867b;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="Member" target="SalesOrder">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge10" value="10. EmployeeID [0..1 : 0..N]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#71867b;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="Employee" target="SalesOrder">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge11" value="11. MemberCouponID,MemberID [0..1 : 0..N]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#71867b;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="MemberCoupon" target="SalesOrder">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge12" value="12. OrderID [1 : 0..N]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#71867b;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="SalesOrder" target="OrderItem">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge13" value="13. ProductID [1 : 0..N]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#71867b;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="Product" target="OrderItem">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge14" value="14. OrderID [1 : 0..1]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#71867b;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="SalesOrder" target="OrderPromotionUsage">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge15" value="15. PromotionID [0..1 : 0..N]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#71867b;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="Promotion" target="OrderPromotionUsage">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge16" value="16. MemberCouponID [0..1 : 0..N]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#71867b;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="MemberCoupon" target="OrderPromotionUsage">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge17" value="17. OrderID [1 : 0..N]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#71867b;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="SalesOrder" target="Payment">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge18" value="18. OriginalPaymentID [0..1 : 0..N]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#71867b;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="Payment" target="Payment">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge19" value="19. MemberID [1 : 0..N]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#71867b;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="Member" target="WalletLedger">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge20" value="20. OrderID [0..1 : 0..N]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#71867b;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="SalesOrder" target="WalletLedger">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge21" value="21. RechargeID [0..1 : 0..N]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#71867b;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="RechargeRecord" target="WalletLedger">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge22" value="22. MemberID [1 : 0..N]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#71867b;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="Member" target="PointExchange">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge23" value="23. CouponID [1 : 0..N]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#71867b;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="Coupon" target="PointExchange">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge24" value="24. MemberCouponID [1 : 0..N]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#71867b;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="MemberCoupon" target="PointExchange">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge25" value="25. MemberID [1 : 0..N]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#71867b;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="Member" target="PointLedger">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge26" value="26. OrderID [0..1 : 0..3]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#71867b;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="SalesOrder" target="PointLedger">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge27" value="27. ExchangeID [0..1 : 0..2]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#71867b;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="PointExchange" target="PointLedger">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge28" value="28. OrderID [1 : 0..1]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#71867b;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="SalesOrder" target="Delivery">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge29" value="29. RiderID [0..1 : 0..N]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#71867b;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="Employee" target="Delivery">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge30" value="30. IngredientID [1 : 0..N]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#71867b;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="Ingredient" target="StockMovement">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge31" value="31. OrderID [0..1 : 0..N]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#71867b;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="SalesOrder" target="StockMovement">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge32" value="32. EmployeeID [1 : 0..N]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#71867b;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="Employee" target="StockMovement">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge33" value="33. OrderID [1 : 0..N]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#71867b;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="SalesOrder" target="StockReservation">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge34" value="34. IngredientID [1 : 0..N]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#71867b;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="Ingredient" target="StockReservation">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

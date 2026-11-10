@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1462" viewBox="0 0 1700 1462">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#54766b"/></marker></defs>
+<rect width="1700" height="1462" fill="#f6f8f5"/>
+<style>text{font-family:Microsoft YaHei,Arial,sans-serif;fill:#213f35}.entity{font-family:Consolas,monospace;font-size:20px;font-weight:bold}.small{font-size:16px}.card{font-family:Consolas,monospace;font-size:18px;font-weight:bold}</style>
+<text x="40" y="50" font-size="30" font-weight="bold">茶序 / 订单、支付与履约</text>
+<text x="40" y="85" class="small">v0.1 / dbo · DDL实际参与约束 · 每行一条联系；重复端点表示同一实体</text>
+<text x="40" y="117" class="small">左侧数字＝每条子记录对应的父记录数；右侧数字＝每条父记录对应的子记录数。0可选，1必须，N多。</text>
+<text x="40" y="149" class="small">实线＝父外键参与子主键的识别联系；虚线＝非识别联系。状态条件、复合键及过滤唯一见联系清单。</text>
+<rect x="25" y="170" width="1650" height="94" rx="8" fill="#ffffff"/>
+<text x="40" y="204" class="card">R09</text>
+<rect x="110" y="184" width="375" height="48" rx="4" fill="#e0ebe3" stroke="#54766b"/>
+<text x="124" y="214" class="entity">Member</text>
+<rect x="1275" y="184" width="375" height="48" rx="4" fill="#e0ebe3" stroke="#54766b"/>
+<text x="1289" y="214" class="entity">SalesOrder</text>
+<path d="M 490 208 L 1270 208" stroke="#54766b" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<text x="505" y="198" class="card">0..1</text><text x="1198" y="198" class="card">0..N</text>
+<text x="875" y="198" text-anchor="middle" class="small">会员关联销售订单</text>
+<text x="500" y="245" class="small">SalesOrder.(MemberID) → Member</text>
+<rect x="25" y="271" width="1650" height="94" rx="8" fill="#edf3ee"/>
+<text x="40" y="305" class="card">R10</text>
+<rect x="110" y="285" width="375" height="48" rx="4" fill="#e0ebe3" stroke="#54766b"/>
+<text x="124" y="315" class="entity">Employee</text>
+<rect x="1275" y="285" width="375" height="48" rx="4" fill="#e0ebe3" stroke="#54766b"/>
+<text x="1289" y="315" class="entity">SalesOrder</text>
+<path d="M 490 309 L 1270 309" stroke="#54766b" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<text x="505" y="299" class="card">0..1</text><text x="1198" y="299" class="card">0..N</text>
+<text x="875" y="299" text-anchor="middle" class="small">员工经办销售订单</text>
+<text x="500" y="346" class="small">SalesOrder.(EmployeeID) → Employee</text>
+<rect x="25" y="372" width="1650" height="94" rx="8" fill="#ffffff"/>
+<text x="40" y="406" class="card">R11</text>
+<rect x="110" y="386" width="375" height="48" rx="4" fill="#e0ebe3" stroke="#54766b"/>
+<text x="124" y="416" class="entity">MemberCoupon</text>
+<rect x="1275" y="386" width="375" height="48" rx="4" fill="#e0ebe3" stroke="#54766b"/>
+<text x="1289" y="416" class="entity">SalesOrder</text>
+<path d="M 490 410 L 1270 410" stroke="#54766b" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<text x="505" y="400" class="card">0..1</text><text x="1198" y="400" class="card">0..N</text>
+<text x="875" y="400" text-anchor="middle" class="small">订单选用归属会员的券</text>
+<text x="500" y="447" class="small">SalesOrder.(MemberCouponID,MemberID) → MemberCoupon</text>
+<rect x="25" y="473" width="1650" height="94" rx="8" fill="#edf3ee"/>
+<text x="40" y="507" class="card">R12</text>
+<rect x="110" y="487" width="375" height="48" rx="4" fill="#e0ebe3" stroke="#54766b"/>
+<text x="124" y="517" class="entity">SalesOrder</text>
+<rect x="1275" y="487" width="375" height="48" rx="4" fill="#e0ebe3" stroke="#54766b"/>
+<text x="1289" y="517" class="entity">OrderItem</text>
+<path d="M 490 511 L 1270 511" stroke="#54766b" stroke-width="2"  marker-end="url(#arrow)"/>
+<text x="505" y="501" class="card">1..1</text><text x="1198" y="501" class="card">0..N</text>
+<text x="875" y="501" text-anchor="middle" class="small">订单包含成交行</text>
+<text x="500" y="548" class="small">OrderItem.(OrderID) → SalesOrder</text>
+<rect x="25" y="574" width="1650" height="94" rx="8" fill="#ffffff"/>
+<text x="40" y="608" class="card">R13</text>
+<rect x="110" y="588" width="375" height="48" rx="4" fill="#e0ebe3" stroke="#54766b"/>
+<text x="124" y="618" class="entity">Product</text>
+<rect x="1275" y="588" width="375" height="48" rx="4" fill="#e0ebe3" stroke="#54766b"/>
+<text x="1289" y="618" class="entity">OrderItem</text>
+<path d="M 490 612 L 1270 612" stroke="#54766b" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<text x="505" y="602" class="card">1..1</text><text x="1198" y="602" class="card">0..N</text>
+<text x="875" y="602" text-anchor="middle" class="small">商品被成交行引用</text>
+<text x="500" y="649" class="small">OrderItem.(ProductID) → Product</text>
+<rect x="25" y="675" width="1650" height="94" rx="8" fill="#edf3ee"/>
+<text x="40" y="709" class="card">R14</text>
+<rect x="110" y="689" width="375" height="48" rx="4" fill="#e0ebe3" stroke="#54766b"/>
+<text x="124" y="719" class="entity">SalesOrder</text>
+<rect x="1275" y="689" width="375" height="48" rx="4" fill="#e0ebe3" stroke="#54766b"/>
+<text x="1289" y="719" class="entity">OrderPromotionUsage</text>
+<path d="M 490 713 L 1270 713" stroke="#54766b" stroke-width="2"  marker-end="url(#arrow)"/>
+<text x="505" y="703" class="card">1..1</text><text x="1198" y="703" class="card">0..1</text>
+<text x="875" y="703" text-anchor="middle" class="small">订单记录本单优惠</text>
+<text x="500" y="750" class="small">OrderPromotionUsage.(OrderID) → SalesOrder</text>
+<rect x="25" y="776" width="1650" height="94" rx="8" fill="#ffffff"/>
+<text x="40" y="810" class="card">R15</text>
+<rect x="110" y="790" width="375" height="48" rx="4" fill="#e0ebe3" stroke="#54766b"/>
+<text x="124" y="820" class="entity">Promotion</text>
+<rect x="1275" y="790" width="375" height="48" rx="4" fill="#e0ebe3" stroke="#54766b"/>
+<text x="1289" y="820" class="entity">OrderPromotionUsage</text>
+<path d="M 490 814 L 1270 814" stroke="#54766b" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<text x="505" y="804" class="card">0..1</text><text x="1198" y="804" class="card">0..N</text>
+<text x="875" y="804" text-anchor="middle" class="small">活动作为销售优惠来源</text>
+<text x="500" y="851" class="small">OrderPromotionUsage.(PromotionID) → Promotion</text>
+<rect x="25" y="877" width="1650" height="94" rx="8" fill="#edf3ee"/>
+<text x="40" y="911" class="card">R16</text>
+<rect x="110" y="891" width="375" height="48" rx="4" fill="#e0ebe3" stroke="#54766b"/>
+<text x="124" y="921" class="entity">MemberCoupon</text>
+<rect x="1275" y="891" width="375" height="48" rx="4" fill="#e0ebe3" stroke="#54766b"/>
+<text x="1289" y="921" class="entity">OrderPromotionUsage</text>
+<path d="M 490 915 L 1270 915" stroke="#54766b" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<text x="505" y="905" class="card">0..1</text><text x="1198" y="905" class="card">0..N</text>
+<text x="875" y="905" text-anchor="middle" class="small">券实例作为销售优惠来源</text>
+<text x="500" y="952" class="small">OrderPromotionUsage.(MemberCouponID) → MemberCoupon</text>
+<rect x="25" y="978" width="1650" height="94" rx="8" fill="#ffffff"/>
+<text x="40" y="1012" class="card">R17</text>
+<rect x="110" y="992" width="375" height="48" rx="4" fill="#e0ebe3" stroke="#54766b"/>
+<text x="124" y="1022" class="entity">SalesOrder</text>
+<rect x="1275" y="992" width="375" height="48" rx="4" fill="#e0ebe3" stroke="#54766b"/>
+<text x="1289" y="1022" class="entity">Payment</text>
+<path d="M 490 1016 L 1270 1016" stroke="#54766b" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<text x="505" y="1006" class="card">1..1</text><text x="1198" y="1006" class="card">0..N</text>
+<text x="875" y="1006" text-anchor="middle" class="small">订单发生支付/退款尝试</text>
+<text x="500" y="1053" class="small">Payment.(OrderID) → SalesOrder</text>
+<rect x="25" y="1079" width="1650" height="94" rx="8" fill="#edf3ee"/>
+<text x="40" y="1113" class="card">R18</text>
+<rect x="110" y="1093" width="375" height="48" rx="4" fill="#e0ebe3" stroke="#54766b"/>
+<text x="124" y="1123" class="entity">Payment</text>
+<rect x="1275" y="1093" width="375" height="48" rx="4" fill="#e0ebe3" stroke="#54766b"/>
+<text x="1289" y="1123" class="entity">Payment</text>
+<path d="M 490 1117 L 1270 1117" stroke="#54766b" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<text x="505" y="1107" class="card">0..1</text><text x="1198" y="1107" class="card">0..N</text>
+<text x="875" y="1107" text-anchor="middle" class="small">退款追溯原支付记录</text>
+<text x="500" y="1154" class="small">Payment.(OriginalPaymentID) → Payment</text>
+<rect x="25" y="1180" width="1650" height="94" rx="8" fill="#ffffff"/>
+<text x="40" y="1214" class="card">R28</text>
+<rect x="110" y="1194" width="375" height="48" rx="4" fill="#e0ebe3" stroke="#54766b"/>
+<text x="124" y="1224" class="entity">SalesOrder</text>
+<rect x="1275" y="1194" width="375" height="48" rx="4" fill="#e0ebe3" stroke="#54766b"/>
+<text x="1289" y="1224" class="entity">Delivery</text>
+<path d="M 490 1218 L 1270 1218" stroke="#54766b" stroke-width="2"  marker-end="url(#arrow)"/>
+<text x="505" y="1208" class="card">1..1</text><text x="1198" y="1208" class="card">0..1</text>
+<text x="875" y="1208" text-anchor="middle" class="small">订单具有配送任务</text>
+<text x="500" y="1255" class="small">Delivery.(OrderID) → SalesOrder</text>
+<rect x="25" y="1281" width="1650" height="94" rx="8" fill="#edf3ee"/>
+<text x="40" y="1315" class="card">R29</text>
+<rect x="110" y="1295" width="375" height="48" rx="4" fill="#e0ebe3" stroke="#54766b"/>
+<text x="124" y="1325" class="entity">Employee</text>
+<rect x="1275" y="1295" width="375" height="48" rx="4" fill="#e0ebe3" stroke="#54766b"/>
+<text x="1289" y="1325" class="entity">Delivery</text>
+<path d="M 490 1319 L 1270 1319" stroke="#54766b" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<text x="505" y="1309" class="card">0..1</text><text x="1198" y="1309" class="card">0..N</text>
+<text x="875" y="1309" text-anchor="middle" class="small">员工承接配送任务</text>
+<text x="500" y="1356" class="small">Delivery.(RiderID) → Employee</text>
+</svg>

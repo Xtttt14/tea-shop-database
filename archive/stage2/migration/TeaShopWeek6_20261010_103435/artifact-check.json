@@ -1,0 +1,13 @@
+{
+  "status": "PASSED",
+  "regressionChecks": 78,
+  "sqlSourcesMatchManifest": true,
+  "backupHashMatches": true,
+  "threeSnapshotPairsMatch": true,
+  "toolSHA256": {
+    "sql/tools/verify-week6.ps1": "88AEC382FA6760E026473261C1978AB77C186C39F1AE49E0158F772DBF39CF7F",
+    "sql/tools/build-er.py": "47788A4C153D42214E6696E90DF2061C0CDE066A7A0F6FA065D4EC7F4ACBC0A5",
+    "sql/tools/check-er.py": "71694CD6111504B7022C486A43218F2E5009D9F2741B879371FB324FCD43A5DC",
+    "sql/tools/export-week6-report.py": "E8C72F2D7AB1162F3EEEC720C03B036AAC397F1C547C8928FC7E839D3C9DDAC5"
+  }
+}

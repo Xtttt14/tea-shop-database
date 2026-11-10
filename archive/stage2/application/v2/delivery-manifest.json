@@ -1,0 +1,104 @@
+{
+  "status": "AUTOMATED_CHECKS_PASSED",
+  "captured_at": "2026-10-14T23:25:03.560999+08:00",
+  "application_database": "TeaShopApp_20261014_MVP2",
+  "pytest_tests": 55,
+  "db_connection_mode": "independent-contained-users",
+  "team_division": "suggested-responsibilities-delivered",
+  "pending": [],
+  "browser_steps": [
+    {
+      "step": "public menu",
+      "products": 3
+    },
+    {
+      "step": "member online completed",
+      "order_id": 27
+    },
+    {
+      "step": "nonmember counter completed",
+      "order_id": 28
+    },
+    {
+      "step": "member counter opt-out completed",
+      "order_id": 29
+    },
+    {
+      "step": "paid cancellation refunded",
+      "order_id": 30
+    },
+    {
+      "step": "admin product recipe and stock pages",
+      "status": "passed"
+    },
+    {
+      "step": "LOSS and ADJUST through management UI",
+      "status": "passed"
+    },
+    {
+      "step": "safe unused product and ingredient deletion through UI",
+      "status": "passed"
+    }
+  ],
+  "source_sha256": {
+    "docs\\week7-9\\ai-log.md": "7eba46f2ee7c36ad1222249d8a38160d375e6a618b6bd7869cf53ba94bed94e4",
+    "docs\\week7-9\\api-contract.md": "94ea4fd05240760ccea6186457c9c8ed8808a93f1d2e3e9015b9bf5253a1e075",
+    "docs\\week7-9\\audit-20261014.md": "6ff77908209593f06dd5d411e81bcf2a2ccd39d12508ec161898b510e662b747",
+    "docs\\week7-9\\completion-v2.md": "b7ed777ec74596e4a0b6dc2cf6576002fe6d9b0c6c40ac693ac8b5a69245955e",
+    "docs\\week7-9\\data-design-v2.md": "8326ad920566662ba27c06d319463380291e4b565aa696371f47ebe3cafd8881",
+    "docs\\week7-9\\diagrams\\application-er.svg": "2acfca3aac2bdab673176dbc691eebe02c9fc91245f5ed319f3ce4a54995fa91",
+    "docs\\week7-9\\diagrams\\full-er.mmd": "016b4d970e00c19c3e0cbd4986f2c127ef512ffe763f43fb401514e390881769",
+    "docs\\week7-9\\diagrams\\schema.json": "a538714552e6722b59fd7c2d259565735e391ac89482ad5ba89f9b08eba40d8a",
+    "docs\\week7-9\\README.md": "89ab2c9f1a9c134b9d36e5dbd12846b5b37c6262472b2f740dc8b35293622111",
+    "docs\\week7-9\\report.md": "c063564e0127900c5d7d88632f54d42280eb873771eb1d703e2dad1e4b437fe2",
+    "docs\\week7-9\\structure.md": "cb15068d1aa6abc96745de799abc78e3f676e0a6fcd36cd0773c969ca9767abf",
+    "docs\\week7-9\\team.md": "0723bad05fadd507c24dc2cb131ab80f6a193de770e3bb825a8969782ba4c077",
+    "sql\\app\\01-schema.sql": "eab71afd80d9e5b843f979d60aa4284f7aee90b1d1afe38d3560bead71bb67dc",
+    "sql\\app\\02-procedures.sql": "c7350a9266e1b4bf477beebff585444004f2fdeefa0c3b985b2cb5ef22eb1152",
+    "sql\\app\\03-security.sql": "c1806dbe0cdd377b130b3edc398b237b2226dc58d076aeb7775cdd91528ccf0c",
+    "sql\\app\\regression-app.sql": "ce04cbb3414ae0636091d1f5f606ca45d228be4710b22e8de33f72634615a060",
+    "sql\\app\\upgrade-v2.sql": "f2d4c1db3bc4bf14f23ea03e95dd78a5df6f40033510b211e16b26d2baf42c33",
+    "webapp\\export_connections.py": "a22cca6710232758b460cde3268d9e4825a557b5bba2194d62758285f19d5093",
+    "webapp\\export_evidence.py": "23e1c08e8a1c6cdf61bd6f5b025c331930c910740352c7645cf81d7eef6ba554",
+    "webapp\\export_model.py": "173d4a45d368a885218373877ffe90a0dcbdb3ba05bd60b5b0a2e4e83ad07af2",
+    "webapp\\export_reproduction.py": "b957c7f9f136f577a4e1879bbd6021d65b1368ccc3ebb1e0e0c40df891d594c0",
+    "webapp\\export_samples.py": "2751528dae53ce1a24a0ac08c43b844b0c07502b6c443a0db6b623f1953dea70",
+    "webapp\\manage.py": "29a7a629af0e2e4fb1c1a9ada7df16fefc189c7894088539fa4fdba792722c77",
+    "webapp\\requirements-dev.txt": "8636f9ab1a075be9f3039e2a6471837259c4f36b625bcaf7a3d9a1edd2419c6d",
+    "webapp\\requirements-lock.txt": "4c71874a70ff291d9a656e4457c71941555d505e3cf5b77f854f3d4eac4c7d5b",
+    "webapp\\requirements.txt": "c931950826b03cd767c99564572540b76f83eb12fe202612f60015392bd5b4f0",
+    "webapp\\serve.py": "0e15d070ac5b0dd8e7e5b2cd82d899fdc6f95eab45ba4c9ef5c98c49342e265b",
+    "webapp\\tea_shop\\__init__.py": "69e2093f8b7f2bc4b81a1f4bd80fcfbbe978bf5bb2874bf4e9de46a47865cbea",
+    "webapp\\tea_shop\\admin.py": "de21cf50d7f4cd3de5448ab2622b14c1493614b4b789fe18268462cd4adfd2d0",
+    "webapp\\tea_shop\\database_errors.py": "b9c52108f9ad8e48c5e81486c3ac0da955eed9249573e1de10b509cc6f6a07b7",
+    "webapp\\tea_shop\\db.py": "b99eb3a4bf6083a4727dc7863309e365895cbd119a9c7ee112913692a09a814c",
+    "webapp\\tea_shop\\db_security.py": "25aa6c3060ebf411a8c37bf520eab32034bfaed129f771c58e6a629366ef3229",
+    "webapp\\tea_shop\\errors.py": "1b3bb2ac7ca824e89e2eab0c3caf88436aa216b0ee72ff205c56f1acfe3dc1ae",
+    "webapp\\tea_shop\\gateway.py": "84f07b71257eec846c8b672487f745aaeae9231f60ed2a356136d7c20a17f0e0",
+    "webapp\\tea_shop\\queries.py": "f30d9b62c88c7563e4df05b52a036194c7ad1ed7429ab6d367fa09eb814a608d",
+    "webapp\\tea_shop\\repositories.py": "066f8d376d87860c60d2f2c988f278f147332c4b91366754b0f35bf48f094959",
+    "webapp\\tea_shop\\routes.py": "a76a1aea2f6e1173afeb4becf871e6dd163501e91cea241494f1d91c83143731",
+    "webapp\\tea_shop\\security.py": "17a163e9caa911dc14c109e778c40c75e30e8ff20bb660237a70d66cddadb523",
+    "webapp\\tea_shop\\services.py": "56e1fe969a41d91d2e511b8c05d7becbca58fa021c0a7c8e475ec7c03cc09a32",
+    "webapp\\tea_shop\\static\\css\\app.css": "fb9cd1fd069f4c165108a27901bb3557fbb8551390d99a037c5d30ffde75d56d",
+    "webapp\\tea_shop\\static\\js\\app.js": "48db3b6859eb1bb42f62b2c5fbb1b7771915f0e8c90141e00fc746cf55bfa7f5",
+    "webapp\\tea_shop\\static\\js\\maintenance.js": "418509d47e8536b0ff6c3341a74a48c87a3a9df9115f9b54f255df523ef0ae2b",
+    "webapp\\tea_shop\\templates\\index.html": "be6a088a6d6b360694dda89c7c4acd0ca5fdca8f097fc33fb5ac4223bade9483",
+    "webapp\\tests\\browser_flow.py": "df052cf12cc1a8c22b4aa53e4e8f7acfda299056c66b131835f09a87fa92ba67",
+    "webapp\\tests\\conftest.py": "45d5c76e07de6fc39765661a5565b91a003142a00a567c06387ae04ba6f65826",
+    "webapp\\tests\\test_flows.py": "fbbd6dd1c6dd9a138fa44fd01acd747870bd0ba168b18a4512b6660d7c893468",
+    "webapp\\tests\\test_v2.py": "7fb68fb6a78c8fd29c933bd93681eebd8470695be75a82be89324e33b39ed73a"
+  },
+  "evidence_sha256": {
+    "pytest.xml": "630ad53cfdd6bc2fadb2d358404010b881a94df081d8c987fdd998e06058577c",
+    "test-manifest.json": "7a51be7caf10a6bd77b65f44e624caab2b36c51b9bc09784c1e5211710cb9919",
+    "browser\\results.json": "8d589990f7c743a3ebdfe842327d4656f172a0a4a2bc0dba136632bf25c264dd",
+    "app-reconciliation.txt": "197bd39b1c66d973b8e94f3a103a88fedce0019b7811f614887302fe248fe8e0",
+    "upgrade.json": "061d3f9048f93528f82c04c9fc11d361d73c7508541422533cc4dabe5549d026",
+    "reproduction.json": "18dd0977983b52f7b490972e6f92179701e5d1af72990987f08965b6c0e4622c",
+    "responses.json": "3bef161497ab4c702e59faf212f59eb2e60ea68a2c45c1e0b169c5d6a613eaf5",
+    "response-logs.txt": "ed557e3f7f1797520ba55ce93088d89bd01d83b67e598b48303ae3b3d9125e7d",
+    "connection-status.json": "d68ae4f13cdd2ec7bcdcaff8a12d7328bf38e12ef39a361831b86b0f9524a321",
+    "independent-connections.json": "61dd18b6b0ef3b0ab082cf0c793b629de61dd04fed0086c1590ef482bbb45b0a"
+  }
+}

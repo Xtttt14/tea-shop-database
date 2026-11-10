@@ -1,0 +1,131 @@
+{
+  "status": "PASSED",
+  "samples": [
+    {
+      "case": "公开菜单成功",
+      "method": "GET",
+      "path": "/api/catalog",
+      "http_status": 200,
+      "response": {
+        "code": "OK",
+        "message": "操作成功",
+        "data": {
+          "items": [
+            {
+              "CanOrder": 1,
+              "CupSize": "中杯",
+              "IsActive": true,
+              "Price": "12.00",
+              "ProductCode": "TEA-M",
+              "ProductID": 1,
+              "ProductName": "原味奶茶"
+            },
+            {
+              "CanOrder": 1,
+              "CupSize": "大杯",
+              "IsActive": true,
+              "Price": "16.00",
+              "ProductCode": "TEA-L",
+              "ProductID": 2,
+              "ProductName": "原味奶茶"
+            },
+            {
+              "CanOrder": 1,
+              "CupSize": "中杯",
+              "IsActive": true,
+              "Price": "18.00",
+              "ProductCode": "MILK-M",
+              "ProductID": 3,
+              "ProductName": "鲜奶茶"
+            }
+          ]
+        },
+        "request_id": "f538ed96902786908002261e"
+      }
+    },
+    {
+      "case": "未登录读取订单",
+      "method": "GET",
+      "path": "/api/orders",
+      "http_status": 401,
+      "response": {
+        "code": "UNAUTHENTICATED",
+        "data": null,
+        "message": "请先登录",
+        "request_id": "60fbe18d0d8b2407bb52e442"
+      }
+    },
+    {
+      "case": "缺少CSRF",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "http_status": 403,
+      "response": {
+        "code": "CSRF_FAILED",
+        "data": null,
+        "message": "页面已过期，请刷新后重试",
+        "request_id": "962a46619c0b07a6b723f58f"
+      }
+    },
+    {
+      "case": "非法商品数量",
+      "method": "POST",
+      "path": "/api/orders",
+      "http_status": 400,
+      "response": {
+        "code": "INVALID_INPUT",
+        "data": null,
+        "message": "杯数必须为1至99的整数",
+        "request_id": "f14b10ab8a1d3b3401eb1eed"
+      }
+    },
+    {
+      "case": "非本人订单",
+      "method": "GET",
+      "path": "/api/orders/8",
+      "http_status": 404,
+      "response": {
+        "code": "NOT_FOUND",
+        "data": null,
+        "message": "未找到订单",
+        "request_id": "ebb75109804cc157f560b72b"
+      }
+    },
+    {
+      "case": "会员读取库存管理",
+      "method": "GET",
+      "path": "/api/admin/stock",
+      "http_status": 403,
+      "response": {
+        "code": "FORBIDDEN",
+        "data": null,
+        "message": "没有执行此操作的权限",
+        "request_id": "f2c8301f0cda586054586010"
+      }
+    },
+    {
+      "case": "唯一约束冲突",
+      "method": "POST",
+      "path": "/api/admin/ingredients",
+      "http_status": 409,
+      "response": {
+        "code": "DATA_CONFLICT",
+        "data": null,
+        "message": "数据已存在或关联状态不允许此操作",
+        "request_id": "617a5cf351c24cdff4a560c2"
+      }
+    },
+    {
+      "case": "数据库连接失败",
+      "method": "GET",
+      "path": "/api/catalog",
+      "http_status": 503,
+      "response": {
+        "code": "DATABASE_UNAVAILABLE",
+        "data": null,
+        "message": "系统暂时无法连接数据库，请稍后重试",
+        "request_id": "9247301968505ab812272cdd"
+      }
+    }
+  ]
+}

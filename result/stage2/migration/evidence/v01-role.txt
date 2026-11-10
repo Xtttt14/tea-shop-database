@@ -1,0 +1,24 @@
+﻿已将数据库上下文更改为 "TeaShopWeek6_20261014_Aligned_v01"。
+demo_cashier 3
+demo_maker 0
+demo_stock 3
+demo_manager 2026-09-09 6 100.00 4.80 9.00 104.20
+demo_customer_1 1 DEMO-001 1 ONLINE DELIVERY COMPLETED 24.00
+demo_customer_1 4 DEMO-004 1 COUNTER PICKUP COMPLETED 12.00
+demo_customer_1 5 DEMO-005 1 ONLINE DELIVERY COMPLETED 15.00
+demo_customer_1 1 测试会员甲 88.00 45
+demo_customer_2 3 DEMO-003 2 ONLINE PICKUP COMPLETED 16.20
+demo_customer_2 6 DEMO-006 2 ONLINE DELIVERY COMPLETED 21.00
+demo_rider_5 1 5 DELIVERED
+demo_rider_5 5 5 DELIVERED
+demo_rider_5 6 5 DELIVERED
+demo_rider_999 0
+demo_dba 1
+demo_manager 1 13.00
+demo_cashier 229 229
+demo_maker 229 229
+demo_maker 229 229
+demo_stock 229 229
+demo_customer_1 229 229
+demo_rider_5 229 229
+PASS: seven roles / authorized reads and write / customer and rider isolation / six denials

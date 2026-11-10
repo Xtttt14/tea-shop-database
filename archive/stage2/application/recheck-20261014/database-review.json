@@ -1,0 +1,1010 @@
+{
+  "captured_at": "2026-10-14T15:34:43.789252+00:00",
+  "database": "TeaShopApp_20261014_MVP2",
+  "tables": [
+    {
+      "schema": "app",
+      "name": "AccessTicket",
+      "columns": 3
+    },
+    {
+      "schema": "app",
+      "name": "AccountPermission",
+      "columns": 2
+    },
+    {
+      "schema": "app",
+      "name": "AppAccount",
+      "columns": 8
+    },
+    {
+      "schema": "app",
+      "name": "OperationEvent",
+      "columns": 9
+    },
+    {
+      "schema": "app",
+      "name": "OrderContext",
+      "columns": 6
+    },
+    {
+      "schema": "app",
+      "name": "RequestDedup",
+      "columns": 6
+    },
+    {
+      "schema": "dbo",
+      "name": "Coupon",
+      "columns": 6
+    },
+    {
+      "schema": "dbo",
+      "name": "Delivery",
+      "columns": 9
+    },
+    {
+      "schema": "dbo",
+      "name": "Employee",
+      "columns": 5
+    },
+    {
+      "schema": "dbo",
+      "name": "Ingredient",
+      "columns": 3
+    },
+    {
+      "schema": "dbo",
+      "name": "Member",
+      "columns": 6
+    },
+    {
+      "schema": "dbo",
+      "name": "MemberCoupon",
+      "columns": 4
+    },
+    {
+      "schema": "dbo",
+      "name": "OrderItem",
+      "columns": 11
+    },
+    {
+      "schema": "dbo",
+      "name": "OrderPromotionUsage",
+      "columns": 7
+    },
+    {
+      "schema": "dbo",
+      "name": "Payment",
+      "columns": 9
+    },
+    {
+      "schema": "dbo",
+      "name": "PointExchangeEvent",
+      "columns": 6
+    },
+    {
+      "schema": "dbo",
+      "name": "PointLedger",
+      "columns": 6
+    },
+    {
+      "schema": "dbo",
+      "name": "Product",
+      "columns": 6
+    },
+    {
+      "schema": "dbo",
+      "name": "Promotion",
+      "columns": 9
+    },
+    {
+      "schema": "dbo",
+      "name": "RechargeRecord",
+      "columns": 10
+    },
+    {
+      "schema": "dbo",
+      "name": "Recipe",
+      "columns": 3
+    },
+    {
+      "schema": "dbo",
+      "name": "SalesOrder",
+      "columns": 14
+    },
+    {
+      "schema": "dbo",
+      "name": "Stock",
+      "columns": 3
+    },
+    {
+      "schema": "dbo",
+      "name": "StockMovement",
+      "columns": 8
+    },
+    {
+      "schema": "dbo",
+      "name": "StockReservation",
+      "columns": 7
+    },
+    {
+      "schema": "dbo",
+      "name": "WalletLedger",
+      "columns": 9
+    }
+  ],
+  "foreign_keys": [
+    {
+      "schema": "dbo",
+      "total": 32
+    },
+    {
+      "schema": "app",
+      "total": 9
+    }
+  ],
+  "disabled_or_untrusted_constraints": [],
+  "removed_fields_still_present": [],
+  "procedures": {
+    "registry_count": 58,
+    "actual_count": 59,
+    "definition_mismatches": []
+  },
+  "indexes": [
+    {
+      "schema": "app",
+      "table": "OperationEvent",
+      "name": "PK__Operatio__7944C870ECAE82B3",
+      "is_unique": true,
+      "is_primary_key": true,
+      "type_desc": "CLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "EventID"
+    },
+    {
+      "schema": "dbo",
+      "table": "OrderPromotionUsage",
+      "name": "PK__OrderPro__C3905BAF50F5ABCA",
+      "is_unique": true,
+      "is_primary_key": true,
+      "type_desc": "CLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "OrderID"
+    },
+    {
+      "schema": "dbo",
+      "table": "Payment",
+      "name": "PK__Payment__9B556A5833B97C1E",
+      "is_unique": true,
+      "is_primary_key": true,
+      "type_desc": "CLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "PaymentID"
+    },
+    {
+      "schema": "dbo",
+      "table": "Payment",
+      "name": "UQ__Payment__E1A9C1442DBAB452",
+      "is_unique": true,
+      "is_primary_key": false,
+      "type_desc": "NONCLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "ReferenceNo"
+    },
+    {
+      "schema": "dbo",
+      "table": "Payment",
+      "name": "UX_Payment_OneSuccess",
+      "is_unique": true,
+      "is_primary_key": false,
+      "type_desc": "NONCLUSTERED",
+      "filter_definition": "([Status]='SUCCESS')",
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "OrderID"
+    },
+    {
+      "schema": "dbo",
+      "table": "Payment",
+      "name": "UX_Payment_OneSuccess",
+      "is_unique": true,
+      "is_primary_key": false,
+      "type_desc": "NONCLUSTERED",
+      "filter_definition": "([Status]='SUCCESS')",
+      "key_ordinal": 2,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "Kind"
+    },
+    {
+      "schema": "dbo",
+      "table": "WalletLedger",
+      "name": "PK__WalletLe__84D4F92E12663BEA",
+      "is_unique": true,
+      "is_primary_key": true,
+      "type_desc": "CLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "WalletID"
+    },
+    {
+      "schema": "dbo",
+      "table": "WalletLedger",
+      "name": "UQ__WalletLe__E1A9C1446F42F465",
+      "is_unique": true,
+      "is_primary_key": false,
+      "type_desc": "NONCLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "ReferenceNo"
+    },
+    {
+      "schema": "dbo",
+      "table": "PointLedger",
+      "name": "PK__PointLed__40A9778177EBD7A3",
+      "is_unique": true,
+      "is_primary_key": true,
+      "type_desc": "CLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "PointID"
+    },
+    {
+      "schema": "dbo",
+      "table": "PointLedger",
+      "name": "UX_PointLedger_OrderKind",
+      "is_unique": true,
+      "is_primary_key": false,
+      "type_desc": "NONCLUSTERED",
+      "filter_definition": "([OrderID] IS NOT NULL)",
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "OrderID"
+    },
+    {
+      "schema": "dbo",
+      "table": "PointLedger",
+      "name": "UX_PointLedger_OrderKind",
+      "is_unique": true,
+      "is_primary_key": false,
+      "type_desc": "NONCLUSTERED",
+      "filter_definition": "([OrderID] IS NOT NULL)",
+      "key_ordinal": 2,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "Kind"
+    },
+    {
+      "schema": "dbo",
+      "table": "PointLedger",
+      "name": "UX_PointLedger_ExchangeKind",
+      "is_unique": true,
+      "is_primary_key": false,
+      "type_desc": "NONCLUSTERED",
+      "filter_definition": "([ExchangeID] IS NOT NULL)",
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "ExchangeID"
+    },
+    {
+      "schema": "dbo",
+      "table": "PointLedger",
+      "name": "UX_PointLedger_ExchangeKind",
+      "is_unique": true,
+      "is_primary_key": false,
+      "type_desc": "NONCLUSTERED",
+      "filter_definition": "([ExchangeID] IS NOT NULL)",
+      "key_ordinal": 2,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "Kind"
+    },
+    {
+      "schema": "dbo",
+      "table": "Delivery",
+      "name": "PK__Delivery__C3905BAFE5E0A5B3",
+      "is_unique": true,
+      "is_primary_key": true,
+      "type_desc": "CLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "OrderID"
+    },
+    {
+      "schema": "dbo",
+      "table": "StockMovement",
+      "name": "PK__StockMov__D1822466118B9DFB",
+      "is_unique": true,
+      "is_primary_key": true,
+      "type_desc": "CLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "MovementID"
+    },
+    {
+      "schema": "dbo",
+      "table": "StockReservation",
+      "name": "PK__StockRes__B7EE5F043F181A8C",
+      "is_unique": true,
+      "is_primary_key": true,
+      "type_desc": "CLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "ReservationID"
+    },
+    {
+      "schema": "dbo",
+      "table": "StockReservation",
+      "name": "UQ__StockRes__787AB0895B487809",
+      "is_unique": true,
+      "is_primary_key": false,
+      "type_desc": "NONCLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "OrderID"
+    },
+    {
+      "schema": "dbo",
+      "table": "StockReservation",
+      "name": "UQ__StockRes__787AB0895B487809",
+      "is_unique": true,
+      "is_primary_key": false,
+      "type_desc": "NONCLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 2,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "IngredientID"
+    },
+    {
+      "schema": "dbo",
+      "table": "Product",
+      "name": "PK__Product__B40CC6ED0EAE7AAA",
+      "is_unique": true,
+      "is_primary_key": true,
+      "type_desc": "CLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "ProductID"
+    },
+    {
+      "schema": "dbo",
+      "table": "Product",
+      "name": "UQ__Product__2F4E024FED03BBD7",
+      "is_unique": true,
+      "is_primary_key": false,
+      "type_desc": "NONCLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "ProductCode"
+    },
+    {
+      "schema": "dbo",
+      "table": "Ingredient",
+      "name": "PK__Ingredie__BEAEB27A3E1C2B8D",
+      "is_unique": true,
+      "is_primary_key": true,
+      "type_desc": "CLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "IngredientID"
+    },
+    {
+      "schema": "dbo",
+      "table": "Ingredient",
+      "name": "UQ__Ingredie__A1B2F1CCB6571310",
+      "is_unique": true,
+      "is_primary_key": false,
+      "type_desc": "NONCLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "IngredientName"
+    },
+    {
+      "schema": "dbo",
+      "table": "Recipe",
+      "name": "PK__Recipe__0FE62DCAD9E7D99A",
+      "is_unique": true,
+      "is_primary_key": true,
+      "type_desc": "CLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "ProductID"
+    },
+    {
+      "schema": "dbo",
+      "table": "Recipe",
+      "name": "PK__Recipe__0FE62DCAD9E7D99A",
+      "is_unique": true,
+      "is_primary_key": true,
+      "type_desc": "CLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 2,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "IngredientID"
+    },
+    {
+      "schema": "dbo",
+      "table": "Stock",
+      "name": "PK__Stock__BEAEB27ADDB67D77",
+      "is_unique": true,
+      "is_primary_key": true,
+      "type_desc": "CLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "IngredientID"
+    },
+    {
+      "schema": "dbo",
+      "table": "Employee",
+      "name": "PK__Employee__7AD04FF143A3C1E3",
+      "is_unique": true,
+      "is_primary_key": true,
+      "type_desc": "CLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "EmployeeID"
+    },
+    {
+      "schema": "dbo",
+      "table": "Employee",
+      "name": "UQ__Employee__1F642548E6D7252D",
+      "is_unique": true,
+      "is_primary_key": false,
+      "type_desc": "NONCLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "EmployeeCode"
+    },
+    {
+      "schema": "dbo",
+      "table": "PointExchangeEvent",
+      "name": "PK_PointExchangeEvent",
+      "is_unique": true,
+      "is_primary_key": true,
+      "type_desc": "CLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "ExchangeID"
+    },
+    {
+      "schema": "dbo",
+      "table": "PointExchangeEvent",
+      "name": "UQ_PointExchangeEvent_No",
+      "is_unique": true,
+      "is_primary_key": false,
+      "type_desc": "NONCLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "ExchangeNo"
+    },
+    {
+      "schema": "dbo",
+      "table": "Member",
+      "name": "PK__Member__0CF04B38ABDF711D",
+      "is_unique": true,
+      "is_primary_key": true,
+      "type_desc": "CLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "MemberID"
+    },
+    {
+      "schema": "dbo",
+      "table": "Member",
+      "name": "UQ__Member__5C7E359EBF67593B",
+      "is_unique": true,
+      "is_primary_key": false,
+      "type_desc": "NONCLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "Phone"
+    },
+    {
+      "schema": "dbo",
+      "table": "Member",
+      "name": "UQ__Member__84CA63773A354519",
+      "is_unique": true,
+      "is_primary_key": false,
+      "type_desc": "NONCLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "MemberCode"
+    },
+    {
+      "schema": "dbo",
+      "table": "Coupon",
+      "name": "PK__Coupon__384AF1DA10231CE7",
+      "is_unique": true,
+      "is_primary_key": true,
+      "type_desc": "CLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "CouponID"
+    },
+    {
+      "schema": "dbo",
+      "table": "Promotion",
+      "name": "PK__Promotio__52C42F2F3A506D49",
+      "is_unique": true,
+      "is_primary_key": true,
+      "type_desc": "CLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "PromotionID"
+    },
+    {
+      "schema": "dbo",
+      "table": "Promotion",
+      "name": "UQ__Promotio__A617E4B6A90D8200",
+      "is_unique": true,
+      "is_primary_key": false,
+      "type_desc": "NONCLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "PromotionCode"
+    },
+    {
+      "schema": "app",
+      "table": "AccessTicket",
+      "name": "PK__AccessTi__BCB33F93E13CA665",
+      "is_unique": true,
+      "is_primary_key": true,
+      "type_desc": "CLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "TokenHash"
+    },
+    {
+      "schema": "app",
+      "table": "AppAccount",
+      "name": "PK__AppAccou__349DA586391BE598",
+      "is_unique": true,
+      "is_primary_key": true,
+      "type_desc": "CLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "AccountID"
+    },
+    {
+      "schema": "app",
+      "table": "AppAccount",
+      "name": "UQ__AppAccou__DB8464FFE091CF74",
+      "is_unique": true,
+      "is_primary_key": false,
+      "type_desc": "NONCLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "LoginName"
+    },
+    {
+      "schema": "app",
+      "table": "AppAccount",
+      "name": "UX_AppAccount_Member",
+      "is_unique": true,
+      "is_primary_key": false,
+      "type_desc": "NONCLUSTERED",
+      "filter_definition": "([MemberID] IS NOT NULL)",
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "MemberID"
+    },
+    {
+      "schema": "app",
+      "table": "AppAccount",
+      "name": "UX_AppAccount_Employee",
+      "is_unique": true,
+      "is_primary_key": false,
+      "type_desc": "NONCLUSTERED",
+      "filter_definition": "([EmployeeID] IS NOT NULL)",
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "EmployeeID"
+    },
+    {
+      "schema": "dbo",
+      "table": "MemberCoupon",
+      "name": "PK__MemberCo__227AC2A7D33B29D9",
+      "is_unique": true,
+      "is_primary_key": true,
+      "type_desc": "CLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "MemberCouponID"
+    },
+    {
+      "schema": "dbo",
+      "table": "MemberCoupon",
+      "name": "UQ__MemberCo__B2B5C615FC1D47B8",
+      "is_unique": true,
+      "is_primary_key": false,
+      "type_desc": "NONCLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "MemberCouponID"
+    },
+    {
+      "schema": "dbo",
+      "table": "MemberCoupon",
+      "name": "UQ__MemberCo__B2B5C615FC1D47B8",
+      "is_unique": true,
+      "is_primary_key": false,
+      "type_desc": "NONCLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 2,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "MemberID"
+    },
+    {
+      "schema": "dbo",
+      "table": "MemberCoupon",
+      "name": "UQ__MemberCo__BF74E4248845836B",
+      "is_unique": true,
+      "is_primary_key": false,
+      "type_desc": "NONCLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "MemberID"
+    },
+    {
+      "schema": "dbo",
+      "table": "MemberCoupon",
+      "name": "UQ__MemberCo__BF74E4248845836B",
+      "is_unique": true,
+      "is_primary_key": false,
+      "type_desc": "NONCLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 2,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "CouponID"
+    },
+    {
+      "schema": "dbo",
+      "table": "RechargeRecord",
+      "name": "PK__Recharge__C5894516D00758CF",
+      "is_unique": true,
+      "is_primary_key": true,
+      "type_desc": "CLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "RechargeID"
+    },
+    {
+      "schema": "dbo",
+      "table": "RechargeRecord",
+      "name": "UQ__Recharge__C59612E0876E7D96",
+      "is_unique": true,
+      "is_primary_key": false,
+      "type_desc": "NONCLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "RechargeNo"
+    },
+    {
+      "schema": "dbo",
+      "table": "RechargeRecord",
+      "name": "UX_Recharge_ExternalReference",
+      "is_unique": true,
+      "is_primary_key": false,
+      "type_desc": "NONCLUSTERED",
+      "filter_definition": "([ExternalReferenceNo] IS NOT NULL)",
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "ExternalReferenceNo"
+    },
+    {
+      "schema": "app",
+      "table": "AccountPermission",
+      "name": "PK__AccountP__3D8240F376D77CB6",
+      "is_unique": true,
+      "is_primary_key": true,
+      "type_desc": "CLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "AccountID"
+    },
+    {
+      "schema": "app",
+      "table": "AccountPermission",
+      "name": "PK__AccountP__3D8240F376D77CB6",
+      "is_unique": true,
+      "is_primary_key": true,
+      "type_desc": "CLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 2,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "PermissionCode"
+    },
+    {
+      "schema": "app",
+      "table": "OrderContext",
+      "name": "PK__OrderCon__C3905BAF766F087C",
+      "is_unique": true,
+      "is_primary_key": true,
+      "type_desc": "CLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "OrderID"
+    },
+    {
+      "schema": "dbo",
+      "table": "SalesOrder",
+      "name": "PK__SalesOrd__C3905BAFDA10A24C",
+      "is_unique": true,
+      "is_primary_key": true,
+      "type_desc": "CLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "OrderID"
+    },
+    {
+      "schema": "dbo",
+      "table": "SalesOrder",
+      "name": "UQ__SalesOrd__C3907C750E522C3B",
+      "is_unique": true,
+      "is_primary_key": false,
+      "type_desc": "NONCLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "OrderNo"
+    },
+    {
+      "schema": "dbo",
+      "table": "SalesOrder",
+      "name": "UX_Order_ActiveCoupon",
+      "is_unique": true,
+      "is_primary_key": false,
+      "type_desc": "NONCLUSTERED",
+      "filter_definition": "([MemberCouponID] IS NOT NULL AND [Status]<>'CANCELLED' AND [Status]<>'REFUNDED')",
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "MemberCouponID"
+    },
+    {
+      "schema": "app",
+      "table": "RequestDedup",
+      "name": "PK__RequestD__6D5E15048656084A",
+      "is_unique": true,
+      "is_primary_key": true,
+      "type_desc": "CLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "ActorAccountID"
+    },
+    {
+      "schema": "app",
+      "table": "RequestDedup",
+      "name": "PK__RequestD__6D5E15048656084A",
+      "is_unique": true,
+      "is_primary_key": true,
+      "type_desc": "CLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 2,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "Operation"
+    },
+    {
+      "schema": "app",
+      "table": "RequestDedup",
+      "name": "PK__RequestD__6D5E15048656084A",
+      "is_unique": true,
+      "is_primary_key": true,
+      "type_desc": "CLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 3,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "RequestKey"
+    },
+    {
+      "schema": "dbo",
+      "table": "OrderItem",
+      "name": "PK__OrderIte__8A0F39DF5F57B831",
+      "is_unique": true,
+      "is_primary_key": true,
+      "type_desc": "CLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 1,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "OrderID"
+    },
+    {
+      "schema": "dbo",
+      "table": "OrderItem",
+      "name": "PK__OrderIte__8A0F39DF5F57B831",
+      "is_unique": true,
+      "is_primary_key": true,
+      "type_desc": "CLUSTERED",
+      "filter_definition": null,
+      "key_ordinal": 2,
+      "is_descending_key": false,
+      "is_included_column": false,
+      "column": "LineNumber"
+    }
+  ],
+  "exact_duplicate_indexes": [],
+  "aggregate_mismatches": [
+    {
+      "check_name": "stock_on_hand",
+      "mismatches": 0
+    },
+    {
+      "check_name": "stock_reserved",
+      "mismatches": 0
+    },
+    {
+      "check_name": "member_points",
+      "mismatches": 0
+    },
+    {
+      "check_name": "order_goods",
+      "mismatches": 0
+    },
+    {
+      "check_name": "coupon_usage_source",
+      "mismatches": 0
+    }
+  ],
+  "schema_vs_reference": {
+    "columns": {
+      "matches": true,
+      "count": 141
+    },
+    "foreign_keys": {
+      "matches": true,
+      "count": 33
+    }
+  },
+  "delivery_manifest": {
+    "connection_mode": "independent-contained-users",
+    "pending": [],
+    "mismatched_files": []
+  },
+  "independent_connections": [
+    {
+      "role": "auth",
+      "user": "tea_app_auth",
+      "db_owner": false,
+      "direct_member_select_denied": true
+    },
+    {
+      "role": "member",
+      "user": "tea_app_member",
+      "db_owner": false,
+      "direct_member_select_denied": true
+    },
+    {
+      "role": "cashier",
+      "user": "tea_app_cashier",
+      "db_owner": false,
+      "direct_member_select_denied": true
+    },
+    {
+      "role": "maker",
+      "user": "tea_app_maker",
+      "db_owner": false,
+      "direct_member_select_denied": true
+    },
+    {
+      "role": "manager",
+      "user": "tea_app_manager",
+      "db_owner": false,
+      "direct_member_select_denied": true
+    }
+  ],
+  "rollback_probes": [
+    {
+      "name": "member_can_reserve_on_completed_order",
+      "accepted": true,
+      "affected": 1,
+      "expected": "DENIED",
+      "rolled_back": true
+    },
+    {
+      "name": "maker_can_insert_non_sale_stock_movement",
+      "accepted": true,
+      "affected": null,
+      "expected": "DENIED",
+      "rolled_back": true
+    }
+  ],
+  "business_rows_unchanged_after_probes": true,
+  "sequence_caveat": "Rollback restores business rows, not sequence allocation. The movement probe consumes a StockMovement sequence value and may leave a normal ID gap; this is not a claim of zero database-state changes."
+}

@@ -1,0 +1,1 @@
+IF OBJECT_ID('dbo.PointExchangeEvent') IS NOT NULL THROW 56202,'Conflict failure left new table',1; UPDATE e SET MemberID=c.MemberID FROM dbo.PointExchange e JOIN dbo.MemberCoupon c ON c.MemberCouponID=e.MemberCouponID;

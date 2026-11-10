@@ -1,0 +1,31 @@
+{
+  "database": "TeaShopTest_20261014_184427_ed1be3",
+  "completed_at": "2026-10-14T18:44:44.562376",
+  "scope": "isolated real SQL Server; all test databases retained",
+  "versions": {
+    "Flask": "3.1.2",
+    "pyodbc": "5.3.0",
+    "pytest": "8.4.2"
+  },
+  "source_sha256": {
+    "export_evidence.py": "2049d39aa941a5aa02c75ed59bb6ba581dcc6ef7367e742fb7538c26cbd386e1",
+    "manage.py": "41012685c6c7d1e90a0430ac9d732039ca350296b8a5fea1df60ad93757d9a56",
+    "serve.py": "0e15d070ac5b0dd8e7e5b2cd82d899fdc6f95eab45ba4c9ef5c98c49342e265b",
+    "tea_shop\\__init__.py": "c7bfc07f09b6c839685e1eac34469165719c846f2ad2321826274c2d5b5a6fcd",
+    "tea_shop\\admin.py": "de21cf50d7f4cd3de5448ab2622b14c1493614b4b789fe18268462cd4adfd2d0",
+    "tea_shop\\database_errors.py": "b9c52108f9ad8e48c5e81486c3ac0da955eed9249573e1de10b509cc6f6a07b7",
+    "tea_shop\\db.py": "b99eb3a4bf6083a4727dc7863309e365895cbd119a9c7ee112913692a09a814c",
+    "tea_shop\\db_security.py": "e6e304e4ef071c21fcc5caba2a62a47e8041836528590b37eb11debaf7d19f5e",
+    "tea_shop\\errors.py": "1b3bb2ac7ca824e89e2eab0c3caf88436aa216b0ee72ff205c56f1acfe3dc1ae",
+    "tea_shop\\gateway.py": "84f07b71257eec846c8b672487f745aaeae9231f60ed2a356136d7c20a17f0e0",
+    "tea_shop\\queries.py": "f30d9b62c88c7563e4df05b52a036194c7ad1ed7429ab6d367fa09eb814a608d",
+    "tea_shop\\repositories.py": "066f8d376d87860c60d2f2c988f278f147332c4b91366754b0f35bf48f094959",
+    "tea_shop\\routes.py": "a76a1aea2f6e1173afeb4becf871e6dd163501e91cea241494f1d91c83143731",
+    "tea_shop\\security.py": "704885c1d983ff873c6d2f96c4773c7aaa1ac7b080b6c3d2ed1a4cfe6e884786",
+    "tea_shop\\services.py": "56e1fe969a41d91d2e511b8c05d7becbca58fa021c0a7c8e475ec7c03cc09a32",
+    "tests\\browser_flow.py": "4360145f12e10c41c3399885b83f95d62c42f8ea856cefe14441d61d579aadd3",
+    "tests\\conftest.py": "f894a7c0f656271852549806dcc246a12e87c40b434d93a34585f53bd65a25d2",
+    "tests\\test_flows.py": "fbbd6dd1c6dd9a138fa44fd01acd747870bd0ba168b18a4512b6660d7c893468",
+    "tests\\test_v2.py": "7fb68fb6a78c8fd29c933bd93681eebd8470695be75a82be89324e33b39ed73a"
+  }
+}

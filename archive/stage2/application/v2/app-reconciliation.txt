@@ -1,0 +1,1 @@
+PASSED: stock bounds/reservations/movements/points/order amounts/member eligibility/refund ownership; rechecked after independent-connection browser flows.

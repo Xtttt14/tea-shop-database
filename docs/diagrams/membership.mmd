@@ -1,0 +1,45 @@
+erDiagram
+    Product {
+        int ProductID PK "required"
+    }
+    Member {
+        int MemberID PK "required"
+    }
+    Coupon {
+        int CouponID PK "required"
+    }
+    Promotion {
+        int PromotionID PK "required"
+    }
+    MemberCoupon {
+        int MemberCouponID PK "required"
+    }
+    RechargeRecord {
+        int RechargeID PK "required"
+    }
+    SalesOrder {
+        int OrderID PK "required"
+    }
+    WalletLedger {
+        int WalletID PK "required"
+    }
+    PointExchange {
+        int ExchangeID PK "required"
+    }
+    PointLedger {
+        int PointID PK "required"
+    }
+    Product |o..o{ Promotion : "R04 商品适用营销活动"
+    Member ||..o{ MemberCoupon : "R05 会员持有券实例"
+    Coupon ||..o{ MemberCoupon : "R06 券规则实例化"
+    Member ||..o{ RechargeRecord : "R07 会员发起充值"
+    Promotion |o..o{ RechargeRecord : "R08 活动作为充值赠送来源"
+    Member ||..o{ WalletLedger : "R19 会员拥有钱包变动"
+    SalesOrder |o..o{ WalletLedger : "R20 订单引发钱包变动"
+    RechargeRecord |o..o{ WalletLedger : "R21 充值引发钱包变动"
+    Member ||..o{ PointExchange : "R22 会员发起兑换"
+    Coupon ||..o{ PointExchange : "R23 券规则被兑换"
+    MemberCoupon ||..o{ PointExchange : "R24 兑换关联所发会员券"
+    Member ||..o{ PointLedger : "R25 会员拥有积分变动"
+    SalesOrder |o..o{ PointLedger : "R26 订单引发积分变动 上限3条"
+    PointExchange |o..o{ PointLedger : "R27 兑换引发积分变动 上限2条"

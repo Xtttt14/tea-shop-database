@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#193c32"><title>茶序 · 门店</title>
+  <link rel="stylesheet" href="{{ url_for('static',filename='css/app.css') }}">
+  <script defer src="{{ url_for('static',filename='js/app.js') }}"></script>
+  <script defer src="{{ url_for('static',filename='js/maintenance.js') }}"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="茶序首页"><span class="seal">茶</span><span>茶序<small>CHAXU · TEA HOUSE</small></span></a>
+    <p class="sidebar-label">一杯好茶，恰好的日常。</p>
+    <nav id="navigation" aria-label="主导航"></nav>
+    <div class="sidebar-bottom"><span class="dot"></span> 单店 · 到店自提<br><small>课程演示 · 无真实资金交易</small></div>
+  </aside>
+  <main>
+    <header class="topbar"><span id="breadcrumb">今日菜单</span><div id="identity"></div></header>
+    <div id="notice" role="status" aria-live="polite" hidden></div>
+    <section id="content" aria-live="polite"><p class="empty">正在准备今日菜单…</p></section>
+    <footer>茶有次序，事有始终。<span>商品 · 订单 · 制作 · 交付</span></footer>
+  </main>
+  <dialog id="dialog"><div id="dialog-content"></div></dialog>
+</body>
+</html>

@@ -1,0 +1,1 @@
+ALTER TABLE dbo.Product NOCHECK CONSTRAINT CK_Product_Price;

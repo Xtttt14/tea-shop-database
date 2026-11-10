@@ -8,3 +8,12 @@
 .DS_Store
 Thumbs.db
 tmp/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+webapp/logs/
+webapp/.runtime/
+
+# Fresh verification outputs; submitted evidence remains in result/stage2.
+result/generated/

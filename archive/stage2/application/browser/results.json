@@ -1,0 +1,30 @@
+{
+  "status": "PASSED",
+  "steps": [
+    {
+      "step": "public menu",
+      "products": 3
+    },
+    {
+      "step": "member online completed",
+      "order_id": 15
+    },
+    {
+      "step": "nonmember counter completed",
+      "order_id": 16
+    },
+    {
+      "step": "member counter opt-out completed",
+      "order_id": 17
+    },
+    {
+      "step": "paid cancellation refunded",
+      "order_id": 18
+    },
+    {
+      "step": "admin product recipe and stock pages",
+      "status": "passed"
+    }
+  ],
+  "javascript_errors": []
+}

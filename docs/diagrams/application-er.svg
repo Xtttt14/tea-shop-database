@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1170" height="1120" viewBox="0 0 1170 1120">
+<rect width="1170" height="1120" fill="#f6f4ed"/>
+<style>text{font-family:Microsoft YaHei,Segoe UI,sans-serif;fill:#25392f}.title{font-size:24px}.head{font-size:17px;font-weight:600}.field{font-size:12px}.note{font-size:13px;fill:#667466}</style>
+<text x="35" y="39" class="title">应用增量关系 · 六张 app 表与业务锚点</text>
+<text x="35" y="65" class="note">FK 显式标注权威来源；账号不复制会员资料。完整 26 表与实际约束见 full-er.mmd / schema.json。</text>
+<rect x="35" y="90" width="345" height="145" rx="8" fill="#fffef9" stroke="#bbc8b4"/>
+<rect x="35" y="90" width="345" height="39" rx="8" fill="#596f50"/>
+<text x="48" y="116" class="head" style="fill:white">dbo.Member</text>
+<text x="48" y="151" class="field">PK MemberID : int</text>
+<text x="48" y="178" class="field">DisplayName : nvarchar(40)</text>
+<text x="48" y="205" class="field">Phone : varchar(20)</text>
+<rect x="410" y="90" width="345" height="145" rx="8" fill="#fffef9" stroke="#bbc8b4"/>
+<rect x="410" y="90" width="345" height="39" rx="8" fill="#596f50"/>
+<text x="423" y="116" class="head" style="fill:white">dbo.Employee</text>
+<text x="423" y="151" class="field">PK EmployeeID : int</text>
+<text x="423" y="178" class="field">EmployeeName : nvarchar(40)</text>
+<text x="423" y="205" class="field">Job : varchar(20)</text>
+<rect x="785" y="90" width="345" height="226" rx="8" fill="#fffef9" stroke="#bbc8b4"/>
+<rect x="785" y="90" width="345" height="39" rx="8" fill="#596f50"/>
+<text x="798" y="116" class="head" style="fill:white">dbo.SalesOrder</text>
+<text x="798" y="151" class="field">PK OrderID : int</text>
+<text x="798" y="178" class="field">MemberID : int</text>
+<text x="1118" y="178" class="field" text-anchor="end" style="fill:#a16e30">→ Member</text>
+<text x="798" y="205" class="field">EmployeeID : int</text>
+<text x="1118" y="205" class="field" text-anchor="end" style="fill:#a16e30">→ Employee</text>
+<text x="798" y="232" class="field">Channel : varchar(10)</text>
+<text x="798" y="259" class="field">Status : varchar(16)</text>
+<text x="798" y="286" class="field">CreatedAt : datetime2(0)</text>
+<rect x="35" y="340" width="345" height="280" rx="8" fill="#fffef9" stroke="#bbc8b4"/>
+<rect x="35" y="340" width="345" height="39" rx="8" fill="#193c32"/>
+<text x="48" y="366" class="head" style="fill:white">app.AppAccount</text>
+<text x="48" y="401" class="field">PK AccountID : int</text>
+<text x="48" y="428" class="field">LoginName : nvarchar(80)</text>
+<text x="48" y="455" class="field">PasswordHash : nvarchar(255)</text>
+<text x="48" y="482" class="field">AccountType : varchar(12)</text>
+<text x="48" y="509" class="field">MemberID : int</text>
+<text x="368" y="509" class="field" text-anchor="end" style="fill:#a16e30">→ Member</text>
+<text x="48" y="536" class="field">EmployeeID : int</text>
+<text x="368" y="536" class="field" text-anchor="end" style="fill:#a16e30">→ Employee</text>
+<text x="48" y="563" class="field">IsActive : bit</text>
+<text x="48" y="590" class="field">CreatedAt : datetime2(0)</text>
+<rect x="410" y="340" width="345" height="118" rx="8" fill="#fffef9" stroke="#bbc8b4"/>
+<rect x="410" y="340" width="345" height="39" rx="8" fill="#193c32"/>
+<text x="423" y="366" class="head" style="fill:white">app.AccountPermission</text>
+<text x="423" y="401" class="field">PK AccountID : int</text>
+<text x="743" y="401" class="field" text-anchor="end" style="fill:#a16e30">→ AppAccount</text>
+<text x="423" y="428" class="field">PK PermissionCode : varchar(20)</text>
+<rect x="785" y="340" width="345" height="226" rx="8" fill="#fffef9" stroke="#bbc8b4"/>
+<rect x="785" y="340" width="345" height="39" rx="8" fill="#193c32"/>
+<text x="798" y="366" class="head" style="fill:white">app.OrderContext</text>
+<text x="798" y="401" class="field">PK OrderID : int</text>
+<text x="1118" y="401" class="field" text-anchor="end" style="fill:#a16e30">→ SalesOrder</text>
+<text x="798" y="428" class="field">CreatedByAccountID : int</text>
+<text x="1118" y="428" class="field" text-anchor="end" style="fill:#a16e30">→ AppAccount</text>
+<text x="798" y="455" class="field">PointsOptIn : bit</text>
+<text x="798" y="482" class="field">PointsPolicyCode : varchar(12)</text>
+<text x="798" y="509" class="field">PointsAwardSnapshot : int</text>
+<text x="798" y="536" class="field">Revision : int</text>
+<rect x="35" y="710" width="345" height="145" rx="8" fill="#fffef9" stroke="#bbc8b4"/>
+<rect x="35" y="710" width="345" height="39" rx="8" fill="#193c32"/>
+<text x="48" y="736" class="head" style="fill:white">app.AccessTicket</text>
+<text x="48" y="771" class="field">PK TokenHash : binary(32)</text>
+<text x="48" y="798" class="field">AccountID : int</text>
+<text x="368" y="798" class="field" text-anchor="end" style="fill:#a16e30">→ AppAccount</text>
+<text x="48" y="825" class="field">ExpiresAt : datetime2(0)</text>
+<rect x="410" y="710" width="345" height="226" rx="8" fill="#fffef9" stroke="#bbc8b4"/>
+<rect x="410" y="710" width="345" height="39" rx="8" fill="#193c32"/>
+<text x="423" y="736" class="head" style="fill:white">app.RequestDedup</text>
+<text x="423" y="771" class="field">PK ActorAccountID : int</text>
+<text x="743" y="771" class="field" text-anchor="end" style="fill:#a16e30">→ AppAccount</text>
+<text x="423" y="798" class="field">PK Operation : varchar(40)</text>
+<text x="423" y="825" class="field">PK RequestKey : varchar(80)</text>
+<text x="423" y="852" class="field">RequestHash : varchar(64)</text>
+<text x="423" y="879" class="field">ResultJson : nvarchar(max)</text>
+<text x="423" y="906" class="field">CreatedAt : datetime2(0)</text>
+<rect x="785" y="710" width="345" height="307" rx="8" fill="#fffef9" stroke="#bbc8b4"/>
+<rect x="785" y="710" width="345" height="39" rx="8" fill="#193c32"/>
+<text x="798" y="736" class="head" style="fill:white">app.OperationEvent</text>
+<text x="798" y="771" class="field">PK EventID : bigint</text>
+<text x="798" y="798" class="field">ActorAccountID : int</text>
+<text x="1118" y="798" class="field" text-anchor="end" style="fill:#a16e30">→ AppAccount</text>
+<text x="798" y="825" class="field">OrderID : int</text>
+<text x="1118" y="825" class="field" text-anchor="end" style="fill:#a16e30">→ SalesOrder</text>
+<text x="798" y="852" class="field">Operation : varchar(40)</text>
+<text x="798" y="879" class="field">BeforeStatus : varchar(16)</text>
+<text x="798" y="906" class="field">AfterStatus : varchar(16)</text>
+<text x="798" y="933" class="field">Reason : nvarchar(200)</text>
+<text x="798" y="960" class="field">RequestID : varchar(40)</text>
+<text x="798" y="987" class="field">CreatedAt : datetime2(0)</text>
+<text x="35" y="1090" class="note">业务锚点为摘要；app 卡片含全部字段。身份映射不可换人，操作主体由 AccountID 关联取得。</text></svg>

@@ -1,0 +1,44 @@
+erDiagram
+    Product {
+        int ProductID PK "required"
+    }
+    Employee {
+        int EmployeeID PK "required"
+    }
+    Member {
+        int MemberID PK "required"
+    }
+    Promotion {
+        int PromotionID PK "required"
+    }
+    MemberCoupon {
+        int MemberCouponID PK "required"
+    }
+    SalesOrder {
+        int OrderID PK "required"
+    }
+    OrderItem {
+        int OrderID PK,FK "required"
+        int LineNumber PK "required"
+    }
+    OrderPromotionUsage {
+        int OrderID PK,FK "required"
+    }
+    Payment {
+        int PaymentID PK "required"
+    }
+    Delivery {
+        int OrderID PK,FK "required"
+    }
+    Member |o..o{ SalesOrder : "R09 会员关联销售订单"
+    Employee |o..o{ SalesOrder : "R10 员工经办销售订单"
+    MemberCoupon |o..o{ SalesOrder : "R11 订单选用归属会员的券"
+    SalesOrder ||--o{ OrderItem : "R12 订单包含成交行"
+    Product ||..o{ OrderItem : "R13 商品被成交行引用"
+    SalesOrder ||--o| OrderPromotionUsage : "R14 订单记录本单优惠"
+    Promotion |o..o{ OrderPromotionUsage : "R15 活动作为销售优惠来源"
+    MemberCoupon |o..o{ OrderPromotionUsage : "R16 券实例作为销售优惠来源"
+    SalesOrder ||..o{ Payment : "R17 订单发生支付/退款尝试"
+    Payment |o..o{ Payment : "R18 退款追溯原支付记录"
+    SalesOrder ||--o| Delivery : "R28 订单具有配送任务"
+    Employee |o..o{ Delivery : "R29 员工承接配送任务"

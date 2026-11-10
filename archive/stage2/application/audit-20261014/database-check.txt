@@ -1,0 +1,35 @@
+﻿DatabaseName                                                                                                                    
+--------------------------------------------------------------------------------------------------------------------------------
+TeaShopApp_20261014_MVP2                                                                                                        
+SchemaName                                                                                                                       TableCount 
+-------------------------------------------------------------------------------------------------------------------------------- -----------
+dbo                                                                                                                                       20
+app                                                                                                                                        5
+ApplicationProcedures
+---------------------
+                   52
+name                                                                                                                             authentication_type_desc                                    
+-------------------------------------------------------------------------------------------------------------------------------- ------------------------------------------------------------
+tea_app_auth                                                                                                                     NONE                                                        
+tea_app_member                                                                                                                   NONE                                                        
+tea_app_cashier                                                                                                                  NONE                                                        
+tea_app_maker                                                                                                                    NONE                                                        
+tea_app_manager                                                                                                                  NONE                                                        
+LinkedCustomerAccounts SamePhoneCopies SameNameCopies CurrentDisagreements
+---------------------- --------------- -------------- --------------------
+                     2               2              2                    0
+ApplicationOrders DerivableDecisionSources SameCreatedTimes
+----------------- ------------------------ ----------------
+               12                       12               12
+Events      EmployeeMatchesCurrentAccount
+----------- -----------------------------
+         69                            69
+StockAggregateDisagreements
+---------------------------
+                          0
+PointAggregateDisagreements
+---------------------------
+                          0
+ExecutionIdentity                                                                                                                DirectStockUpdate ExecuteLowLevelOrderStatus ExecuteOrderRead
+-------------------------------------------------------------------------------------------------------------------------------- ----------------- -------------------------- ----------------
+tea_app_member                                                                                                                                   0                          1                1

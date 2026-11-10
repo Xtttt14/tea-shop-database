@@ -1,0 +1,269 @@
+erDiagram
+    app_AccessTicket {
+        binary(32) TokenHash PK
+        int AccountID FK
+        datetime2(0) ExpiresAt
+    }
+    app_AccountPermission {
+        int AccountID PK,FK
+        varchar(20) PermissionCode PK
+    }
+    app_AppAccount {
+        int AccountID PK
+        nvarchar(80) LoginName
+        nvarchar(255) PasswordHash
+        varchar(12) AccountType
+        int MemberID FK
+        int EmployeeID FK
+        bit IsActive
+        datetime2(0) CreatedAt
+    }
+    app_OperationEvent {
+        bigint EventID PK
+        int ActorAccountID FK
+        int OrderID FK
+        varchar(40) Operation
+        varchar(16) BeforeStatus
+        varchar(16) AfterStatus
+        nvarchar(200) Reason
+        varchar(40) RequestID
+        datetime2(0) CreatedAt
+    }
+    app_OrderContext {
+        int OrderID PK,FK
+        int CreatedByAccountID FK
+        bit PointsOptIn
+        varchar(12) PointsPolicyCode
+        int PointsAwardSnapshot
+        int Revision
+    }
+    app_RequestDedup {
+        int ActorAccountID PK,FK
+        varchar(40) Operation PK
+        varchar(80) RequestKey PK
+        varchar(64) RequestHash
+        nvarchar(max) ResultJson
+        datetime2(0) CreatedAt
+    }
+    dbo_Coupon {
+        int CouponID PK
+        nvarchar(60) CouponName
+        decimal(10_2) MinimumAmount
+        decimal(10_2) DiscountAmount
+        datetime2(0) StartsAt
+        datetime2(0) ExpiresAt
+    }
+    dbo_Delivery {
+        int OrderID PK,FK
+        nvarchar(40) Recipient
+        varchar(20) Phone
+        nvarchar(200) Address
+        int RiderID FK
+        varchar(12) Status
+        datetime2(0) PickedAt
+        datetime2(0) DeliveredAt
+        nvarchar(200) ExceptionNote
+    }
+    dbo_Employee {
+        int EmployeeID PK
+        varchar(20) EmployeeCode
+        nvarchar(40) EmployeeName
+        varchar(20) Job
+        bit IsActive
+    }
+    dbo_Ingredient {
+        int IngredientID PK
+        nvarchar(60) IngredientName
+        nvarchar(10) Unit
+    }
+    dbo_Member {
+        int MemberID PK
+        varchar(20) MemberCode
+        nvarchar(40) DisplayName
+        varchar(20) Phone
+        decimal(10_2) Balance
+        int Points
+    }
+    dbo_MemberCoupon {
+        int MemberCouponID PK
+        int MemberID FK
+        int CouponID FK
+        varchar(12) Status
+    }
+    dbo_OrderItem {
+        int OrderID PK,FK
+        int LineNumber PK
+        int ProductID FK
+        nvarchar(60) ProductName
+        nvarchar(10) CupSize
+        int Quantity
+        decimal(10_2) UnitPrice
+        bit IsGift
+        nvarchar(10) Sugar
+        nvarchar(10) Temperature
+        decimal(21_2) LineAmount
+    }
+    dbo_OrderPromotionUsage {
+        int OrderID PK,FK
+        int PromotionID FK
+        int MemberCouponID FK
+        varchar(12) SourceType
+        nvarchar(60) PromotionNameSnapshot
+        decimal(10_2) DiscountAmount
+        datetime2(0) AppliedAt
+    }
+    dbo_Payment {
+        int PaymentID PK
+        int OrderID FK
+        varchar(10) Kind
+        varchar(10) Channel
+        decimal(10_2) Amount
+        varchar(10) Status
+        varchar(60) ReferenceNo
+        int OriginalPaymentID FK
+        datetime2(0) CreatedAt
+    }
+    dbo_PointExchangeEvent {
+        int ExchangeID PK
+        varchar(30) ExchangeNo
+        int MemberCouponID FK
+        int PointsCost
+        varchar(12) Status
+        datetime2(0) ExchangedAt
+    }
+    dbo_PointLedger {
+        int PointID PK
+        int MemberID FK
+        int OrderID FK
+        int ExchangeID FK
+        varchar(12) Kind
+        int Delta
+    }
+    dbo_Product {
+        int ProductID PK
+        varchar(20) ProductCode
+        nvarchar(60) ProductName
+        nvarchar(10) CupSize
+        decimal(10_2) Price
+        bit IsActive
+    }
+    dbo_Promotion {
+        int PromotionID PK
+        varchar(20) PromotionCode
+        nvarchar(60) PromotionName
+        varchar(20) PromotionType
+        int ProductID FK
+        decimal(5_4) DiscountRate
+        datetime2(0) StartsAt
+        datetime2(0) ExpiresAt
+        bit IsActive
+    }
+    dbo_RechargeRecord {
+        int RechargeID PK
+        varchar(30) RechargeNo
+        int MemberID FK
+        int PromotionID FK
+        decimal(10_2) PrincipalAmount
+        decimal(10_2) BonusAmount
+        varchar(12) Status
+        varchar(60) ExternalReferenceNo
+        datetime2(0) RequestedAt
+        datetime2(0) ConfirmedAt
+    }
+    dbo_Recipe {
+        int ProductID PK,FK
+        int IngredientID PK,FK
+        decimal(12_3) Quantity
+    }
+    dbo_SalesOrder {
+        int OrderID PK
+        varchar(30) OrderNo
+        int MemberID FK
+        int EmployeeID FK
+        varchar(10) Channel
+        varchar(10) Fulfillment
+        varchar(16) Status
+        datetime2(0) CreatedAt
+        datetime2(0) CompletedAt
+        decimal(10_2) GoodsAmount
+        decimal(10_2) DiscountAmount
+        decimal(10_2) DeliveryFee
+        decimal(12_2) Payable
+        int MemberCouponID FK
+    }
+    dbo_Stock {
+        int IngredientID PK,FK
+        decimal(12_3) OnHand
+        decimal(12_3) Reserved
+    }
+    dbo_StockMovement {
+        int MovementID PK
+        int IngredientID FK
+        varchar(12) Kind
+        decimal(12_3) Delta
+        int OrderID FK
+        int EmployeeID FK
+        nvarchar(200) Note
+        datetime2(0) CreatedAt
+    }
+    dbo_StockReservation {
+        int ReservationID PK
+        int OrderID FK
+        int IngredientID FK
+        decimal(12_3) ReservedQuantity
+        varchar(12) Status
+        datetime2(0) ReservedAt
+        datetime2(0) ReleasedAt
+    }
+    dbo_WalletLedger {
+        int WalletID PK
+        int MemberID FK
+        varchar(10) Kind
+        decimal(10_2) Delta
+        int OrderID FK
+        int RechargeID FK
+        varchar(12) FundingType
+        varchar(60) ReferenceNo
+        datetime2(0) CreatedAt
+    }
+    app_AppAccount ||--o{ app_AccessTicket : "AccountID"
+    app_AppAccount ||--o{ app_AccountPermission : "AccountID"
+    dbo_Employee o|--o| app_AppAccount : "EmployeeID"
+    dbo_Member o|--o| app_AppAccount : "MemberID"
+    dbo_SalesOrder ||--o| dbo_Delivery : "OrderID"
+    dbo_Employee o|--o| dbo_Delivery : "RiderID"
+    dbo_Coupon ||--o{ dbo_MemberCoupon : "CouponID"
+    dbo_Member ||--o{ dbo_MemberCoupon : "MemberID"
+    app_AppAccount ||--o{ app_OperationEvent : "ActorAccountID"
+    dbo_SalesOrder o|--o{ app_OperationEvent : "OrderID"
+    app_AppAccount ||--o| app_OrderContext : "CreatedByAccountID"
+    dbo_SalesOrder ||--o| app_OrderContext : "OrderID"
+    dbo_SalesOrder ||--o{ dbo_OrderItem : "OrderID"
+    dbo_Product ||--o{ dbo_OrderItem : "ProductID"
+    dbo_MemberCoupon o|--o| dbo_OrderPromotionUsage : "MemberCouponID"
+    dbo_SalesOrder ||--o| dbo_OrderPromotionUsage : "OrderID"
+    dbo_Promotion o|--o| dbo_OrderPromotionUsage : "PromotionID"
+    dbo_SalesOrder ||--o{ dbo_Payment : "OrderID"
+    dbo_Payment o|--o{ dbo_Payment : "OriginalPaymentID"
+    dbo_Member ||--o{ dbo_PointLedger : "MemberID"
+    dbo_SalesOrder o|--o{ dbo_PointLedger : "OrderID"
+    dbo_Product o|--o{ dbo_Promotion : "ProductID"
+    dbo_Member ||--o{ dbo_RechargeRecord : "MemberID"
+    dbo_Promotion o|--o{ dbo_RechargeRecord : "PromotionID"
+    dbo_Ingredient ||--o{ dbo_Recipe : "IngredientID"
+    dbo_Product ||--o{ dbo_Recipe : "ProductID"
+    app_AppAccount ||--o{ app_RequestDedup : "ActorAccountID"
+    dbo_Employee o|--o{ dbo_SalesOrder : "EmployeeID"
+    dbo_Member o|--o{ dbo_SalesOrder : "MemberID"
+    dbo_MemberCoupon o|--o{ dbo_SalesOrder : "MemberCouponID,MemberID"
+    dbo_Ingredient ||--o| dbo_Stock : "IngredientID"
+    dbo_Employee ||--o{ dbo_StockMovement : "EmployeeID"
+    dbo_Ingredient ||--o{ dbo_StockMovement : "IngredientID"
+    dbo_SalesOrder o|--o{ dbo_StockMovement : "OrderID"
+    dbo_Ingredient ||--o{ dbo_StockReservation : "IngredientID"
+    dbo_SalesOrder ||--o{ dbo_StockReservation : "OrderID"
+    dbo_Member ||--o{ dbo_WalletLedger : "MemberID"
+    dbo_SalesOrder o|--o{ dbo_WalletLedger : "OrderID"
+    dbo_RechargeRecord o|--o{ dbo_WalletLedger : "RechargeID"
+    dbo_MemberCoupon ||--o{ dbo_PointExchangeEvent : "MemberCouponID"
+    dbo_PointExchangeEvent o|--o{ dbo_PointLedger : "ExchangeID"

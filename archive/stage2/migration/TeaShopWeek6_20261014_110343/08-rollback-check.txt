@@ -1,0 +1,1 @@
+﻿PASS: original table and FK restored after mid-migration failure

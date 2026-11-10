@@ -1,0 +1,68 @@
+{
+  "status": "PASSED",
+  "captured_at": "2026-10-21T03:05:57.709961+00:00",
+  "application_reconciliation": "PASSED",
+  "retired_procedures_absent": true,
+  "procedure_source_mismatches": [],
+  "registered_procedures": 54,
+  "impersonation": false,
+  "identities": [
+    {
+      "role": "auth",
+      "user": "tea_app_auth",
+      "db_owner": false,
+      "action_execute": {
+        "reservations_sync": false,
+        "reservations_release": false,
+        "start_production": false,
+        "inventory_change": false
+      }
+    },
+    {
+      "role": "member",
+      "user": "tea_app_member",
+      "db_owner": false,
+      "action_execute": {
+        "reservations_sync": true,
+        "reservations_release": true,
+        "start_production": false,
+        "inventory_change": false
+      }
+    },
+    {
+      "role": "cashier",
+      "user": "tea_app_cashier",
+      "db_owner": false,
+      "action_execute": {
+        "reservations_sync": true,
+        "reservations_release": true,
+        "start_production": false,
+        "inventory_change": false
+      }
+    },
+    {
+      "role": "maker",
+      "user": "tea_app_maker",
+      "db_owner": false,
+      "action_execute": {
+        "reservations_sync": false,
+        "reservations_release": false,
+        "start_production": true,
+        "inventory_change": false
+      }
+    },
+    {
+      "role": "manager",
+      "user": "tea_app_manager",
+      "db_owner": false,
+      "action_execute": {
+        "reservations_sync": true,
+        "reservations_release": true,
+        "start_production": true,
+        "inventory_change": true
+      }
+    }
+  ],
+  "completed_order_reservation_rejected": true,
+  "maker_adjustment_rejected": true
+}

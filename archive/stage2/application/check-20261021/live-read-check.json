@@ -1,0 +1,65 @@
+{
+  "review_date": "2026-10-21",
+  "database": "TeaShopApp_20261014_MVP2",
+  "table_column_counts": [
+    [
+      "dbo",
+      20,
+      141
+    ],
+    [
+      "app",
+      6,
+      34
+    ]
+  ],
+  "untrusted_or_disabled_constraints": 0,
+  "procedure_source_mismatches": [],
+  "stock_reserved_mismatches": 0,
+  "stock_movement_mismatches": 0,
+  "runtime_impersonation": false,
+  "connections": [
+    {
+      "role": "auth",
+      "user": "tea_app_auth",
+      "db_owner": false
+    },
+    {
+      "role": "member",
+      "user": "tea_app_member",
+      "db_owner": false
+    },
+    {
+      "role": "cashier",
+      "user": "tea_app_cashier",
+      "db_owner": false
+    },
+    {
+      "role": "maker",
+      "user": "tea_app_maker",
+      "db_owner": false
+    },
+    {
+      "role": "manager",
+      "user": "tea_app_manager",
+      "db_owner": false
+    }
+  ],
+  "http_read_checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "code": null
+    },
+    {
+      "path": "/api/catalog",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "path": "/api/orders",
+      "status": 401,
+      "code": "UNAUTHENTICATED"
+    }
+  ]
+}

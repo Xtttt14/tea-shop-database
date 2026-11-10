@@ -1,0 +1,17 @@
+{
+  "status": "REVIEW_COMPLETED_FINDINGS_OPEN",
+  "findings": [
+    "F01_member_reservation_action_boundary",
+    "F02_maker_adjustment_privilege",
+    "F03_independent_test_mode_documentation"
+  ],
+  "existing_v2_evidence_hashes_verified": true,
+  "source_sha256": {
+    "docs\\week7-9\\recheck-20261014.md": "f8f18ead5db7918bd0765f5a83ea4c9bd53ea59e73e03ea4e44ba04ee1850793",
+    "result\\week7-9\\recheck-20261014\\database-review.json": "52b3699a0e7ca4689900bc93d1f40a2d225f3d055cda4c59fdf01e50e6b475d7",
+    "result\\week7-9\\recheck-20261014\\README.md": "8305424c8c7c5989deb60b0268df30d358106588946fcdc1e24f5d87d337f184",
+    "result\\week7-9\\recheck-20261014\\recheck.py": "3d4e45d06a570b0f8e7a2933ea60431cd081b64ffb68f7fed4c0a9556ed66d63",
+    "result\\week7-9\\recheck-20261014\\task-source.json": "208d0038090d334eac0d8b205602c50f97e70337317ba8d53b1d94ad24091ad3",
+    "result\\week7-9\\recheck-20261014\\task-source.txt": "c483faf0b928d880b2599e8cc139519d49479db38dbba6a5096b57be7383e5e6"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "execution_identity": "tea_app_member",
+  "scope": "Database role only; not a reproduced HTTP authorization bypass",
+  "nonmember_order_8_with_all_false": 0,
+  "nonmember_order_8_with_all_true": 1
+}

@@ -1,0 +1,37 @@
+﻿已将数据库上下文更改为 "TeaShopWeek6_20261014_Aligned_v01"。
+PASS: seed totals / order items / wallet / points / stock / payments
+PASS: multiple pending recharge requests without external reference
+PASS: negative price rejected (547)
+PASS: negative stock rejected (547)
+PASS: over-reservation rejected (547)
+PASS: negative balance rejected (547)
+PASS: orphan detail rejected (547)
+PASS: duplicate product code rejected (2627)
+PASS: delete referenced product rejected (547)
+PASS: invalid coupon dates rejected (547)
+PASS: wrong coupon owner rejected (547)
+PASS: zero item quantity rejected (547)
+PASS: duplicate payment reference rejected (2627)
+PASS: invalid delivery time rejected (547)
+PASS: online anonymous order rejected (547)
+PASS: reuse active coupon rejected (2601)
+PASS: invalid wallet direction rejected (547)
+PASS: missing discount rate rejected (547)
+PASS: missing gift product rejected (547)
+PASS: recharge promotion with product rejected (547)
+PASS: reservation time reversed rejected (547)
+PASS: null required product name rejected (515)
+PASS: duplicate recharge reference rejected (2601)
+3
+3
+MANAGER DAILY SALES
+2026-09-09 6 100.00 4.80 9.00 104.20
+MANAGER PRODUCT SALES
+1 原味奶茶 中杯 4 48.00
+2 原味奶茶 大杯 1 16.00
+3 鲜奶茶 中杯 2 36.00
+PASS: authorized role access
+PASS: cashier balance write denied (229)
+PASS: maker member read denied (229)
+PASS: maker daily sales view denied (229), manager access allowed
+ALL TESTS PASSED

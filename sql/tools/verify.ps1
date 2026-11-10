@@ -6,7 +6,7 @@ param(
 $ErrorActionPreference = 'Stop'
 if ($DatabasePrefix -notmatch '^TeaShopVerify_[A-Za-z0-9_]{1,75}$') { throw 'Use a TeaShopVerify_ prefix and only ASCII letters, digits and underscores.' }
 $root = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
-$out = Join-Path $root ('result/runs/' + $DatabasePrefix)
+$out = Join-Path $root ('result/generated/stage1/' + $DatabasePrefix)
 if (Test-Path -LiteralPath $out) { throw 'Evidence directory exists. Choose a new prefix; existing evidence will not be overwritten.' }
 New-Item -ItemType Directory -Path $out -Force | Out-Null
 $sqlcmd = (Get-Command sqlcmd -ErrorAction Stop).Source

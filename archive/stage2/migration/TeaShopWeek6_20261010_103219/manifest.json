@@ -1,0 +1,13 @@
+﻿{
+    "status":  "FAILED",
+    "startedAt":  "2026-10-10T10:32:19.9460472+08:00",
+    "server":  ".\\SQLEXPRESS",
+    "baseline":  "TeaShopWeek6_20261010_103219_v01",
+    "target":  "TeaShopWeek6_20261010_103219_v10",
+    "files":  {
+                  "01-schema.sql":  "A568283AEE396386822516271E94CD0B98F01C0C51567BAEC6D54DFA851D87A1",
+                  "00-create.sql":  "B3D12AC4924BBA8726B5BB9FEEC38C116F10685009095B77579ADB73365E42BF"
+              },
+    "error":  "SQL failed: v01-01-schema; see C:\\Users\\Administrator\\Documents\\GitHub\\tea-shop-database\\result\\week6\\TeaShopWeek6_20261010_103219\\v01-01-schema.txt",
+    "finishedAt":  "2026-10-10T10:32:20.1479647+08:00"
+}

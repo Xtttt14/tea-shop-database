@@ -1,0 +1,49 @@
+{
+  "status": "PASSED",
+  "captured_at": "2026-10-14T15:21:02.140942+00:00",
+  "impersonation": false,
+  "windows_authentication_only": false,
+  "contained_authentication_enabled": true,
+  "connections": [
+    {
+      "role": "auth",
+      "database": "TeaShopApp_20261014_MVP2",
+      "user": "tea_app_auth",
+      "db_owner": false,
+      "sysadmin": false,
+      "direct_member_select": "DENIED"
+    },
+    {
+      "role": "cashier",
+      "database": "TeaShopApp_20261014_MVP2",
+      "user": "tea_app_cashier",
+      "db_owner": false,
+      "sysadmin": false,
+      "direct_member_select": "DENIED"
+    },
+    {
+      "role": "maker",
+      "database": "TeaShopApp_20261014_MVP2",
+      "user": "tea_app_maker",
+      "db_owner": false,
+      "sysadmin": false,
+      "direct_member_select": "DENIED"
+    },
+    {
+      "role": "manager",
+      "database": "TeaShopApp_20261014_MVP2",
+      "user": "tea_app_manager",
+      "db_owner": false,
+      "sysadmin": false,
+      "direct_member_select": "DENIED"
+    },
+    {
+      "role": "member",
+      "database": "TeaShopApp_20261014_MVP2",
+      "user": "tea_app_member",
+      "db_owner": false,
+      "sysadmin": false,
+      "direct_member_select": "DENIED"
+    }
+  ]
+}

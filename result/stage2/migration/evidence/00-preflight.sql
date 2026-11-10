@@ -1,0 +1,1 @@
+IF DB_ID(N'TeaShopWeek6_20261014_Aligned_v01') IS NOT NULL OR DB_ID(N'TeaShopWeek6_20261014_Aligned_v10') IS NOT NULL THROW 56200,'Database already exists',1;
