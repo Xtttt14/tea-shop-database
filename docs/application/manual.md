@@ -2,7 +2,7 @@
 
 技术栈为Flask、HTML/CSS/JavaScript、pyodbc、SQL Server和pytest。源代码位于[webapp](../../webapp)，[阶段设计与实现](../stage2_report.md)保留设计依据，本页记录实际实现与边界。
 
-当前为预留与库存权限修复版v3：[字段必要性/原模型缺失原因/唯一来源](data-design.md)、[实际结构与调用图](architecture.md)、[接口输入处理输出](api.md)、[完整阶段报告](../stage2_report.md)、[AI记录](../stage2_ailog.md)、[统一分工说明](../stage2_team.md)、[审查闭合表](../../result/stage2/reviews.md)、[最终证据](../../result/stage2/application/evidence/README.md)。原审查及v2的55项结果保留历史状态；本次三项修复以v3测试、浏览器及部署记录为准，见[修复说明](inventory-security.md)。
+本文记录第 7—9 周预留与库存权限修复版 v3。参见[数据设计](data-design.md)、[调用关系](architecture.md)、[接口](api.md)、[阶段报告](../stage2_report.md)、[AI 记录](../stage2_ailog.md)、[分工](../stage2_team.md)、[历史复查](../../archive/stage2/application/recheck-20261014/README.md)及[验收证据](../../result/stage2/application/evidence/README.md)。当前项目安装与操作见[第三阶段说明](../../sql/stage3/README.md)。
 
 dbo/app范围实际模型为26表175列41外键（20张既有业务表、6张app表，archive/evidence元数据另计）；[完整模型](../diagrams/full-er.mmd)、[增量ER图](../diagrams/application-er.svg)。新增字段总计34个，已移除账号的称呼/电话、可推导积分来源、重复订单时间和事件员工副本。
 

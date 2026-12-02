@@ -1,6 +1,6 @@
 # ER 模型、参与约束与业务规则
 
-第五周基准以重做后的[图册](design/diagrams.md)、[实体清单](design/entities.md)、[联系清单](design/relationships.md)为准，本页提供第六周目标图及历史对照，详见[原问题清单](design/issues.md)。每版均为20个活跃实体，归档和evidence元数据不作为业务实体。联合候选码须整体理解。Mermaid乌鸦脚不能表达精确有限上限，积分联系另标max3/max2，与第五周R26/R27一致。
+第五周基准以重做后的[图册](design/diagrams.md)、[实体清单](design/entities.md)、[联系清单](design/relationships.md)为准，本页提供第六周目标图及历史对照，详见[清单承接表](design/issues.md)。每版均为20个活跃实体，归档和evidence元数据不作为业务实体。联合候选码须整体理解。Mermaid乌鸦脚不能表达精确有限上限，积分联系另标max3/max2，与第五周R26/R27一致。
 
 ## 可查看和编辑的图
 
@@ -32,7 +32,7 @@
 
 | 问题 | 处置 |
 | --- | --- |
-| 第五周已重做模型与清单 | 使用design目录为权威基准，本页迁移前图只作历史对照；I01—I12来源见design/issues.md，当前处置范围见stage2_report.md |
+| 第五周已重做模型与清单 | 使用week5目录为权威基准，本页迁移前图只作历史对照；完整I01—I12处置见design/issues.md |
 | PointExchange重复券归属/规则，单列FK允许矛盾 | 分解为事件+已有会员券；旧表归档，联接视图兼容读取 |
 | 计算列、历史快照、跨表汇总被笼统视为同种冗余 | 分别说明时间语义、计算FD与事务维护成本 |
 | WalletLedger/PointLedger等保留持有人冗余 | 明确为约束债务，后续统一事务入口校验；不冒称完全3NF |

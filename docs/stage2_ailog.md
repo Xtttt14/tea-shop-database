@@ -103,7 +103,7 @@ Web字段精简及权限更新另由应用批次验证；它们不属于第六�
 7. 权限复核进一步收回只改库存汇总或只写流水的旧入口，预留、释放、制作、管理调整采用受限原子过程。标准测试默认使用独立受限连接，直接调用过程的中途失败也要验证完整回滚。
 8. 返回统一code、message、data、request_id；页面只显示友好信息，日志记录脱敏定位依据。测试同时覆盖正常业务、参数错误、未登录、越权、数据库故障、约束冲突、退款核对及并发。
 
-AI辅助过程与输出：先搭建[页面与前后端代码](../webapp/tea_shop)、[数据库过程](../sql/app)和[测试](../webapp/tests)，串通三条购买路径；随后依据[历史审查](../result/stage2/reviews.md)补齐CRUD、分层、错误分类及字段精简，再完成[库存权限修复](application/inventory-security.md)。输出[操作手册](application/manual.md)、[调用关系](application/architecture.md)、[接口说明](application/api.md)、角色流程截图和各批次测试记录。初版40项、v2的55项及v3的75项分别保留，后续结果不倒写为初版能力。
+AI辅助过程与输出：先搭建[页面与前后端代码](../webapp/tea_shop)、[数据库过程](../sql/app)和[测试](../webapp/tests)，串通三条购买路径；随后依据[历史审查](../archive/stage2/application/recheck-20261014/README.md)补齐CRUD、分层、错误分类及字段精简，再完成[库存权限修复](application/inventory-security.md)。输出[操作手册](application/manual.md)、[调用关系](application/architecture.md)、[接口说明](application/api.md)、角色流程截图和各批次测试记录。初版40项、v2的55项及v3的75项分别保留，后续结果不倒写为初版能力。
 
 ### 人工输入、修改依据与待确认事项
 

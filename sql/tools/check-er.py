@@ -7,6 +7,7 @@ import pyodbc
 
 p=argparse.ArgumentParser()
 p.add_argument('--server',default=r'.\SQLEXPRESS')
+p.add_argument('--driver',default='ODBC Driver 18 for SQL Server')
 p.add_argument('--prefix',required=True)
 p.add_argument('--output',required=True)
 args=p.parse_args()
@@ -15,7 +16,7 @@ spec=importlib.util.spec_from_file_location('er_builder',root/'sql/tools/build-e
 er=importlib.util.module_from_spec(spec);spec.loader.exec_module(er)
 report={}
 for version,suffix in [('v01','v01'),('v1','v10')]:
-    conn=pyodbc.connect('DRIVER={ODBC Driver 18 for SQL Server};SERVER='+args.server+';DATABASE='+args.prefix+'_'+suffix+';Trusted_Connection=yes;TrustServerCertificate=yes;')
+    conn=pyodbc.connect('DRIVER={'+args.driver+'};SERVER='+args.server+';DATABASE='+args.prefix+'_'+suffix+';Trusted_Connection=yes;TrustServerCertificate=yes;')
     columns={}
     for row in conn.execute("SELECT t.name,c.name,ty.name,c.max_length,c.precision,c.scale FROM sys.tables t JOIN sys.columns c ON c.object_id=t.object_id JOIN sys.types ty ON ty.user_type_id=c.user_type_id WHERE t.schema_id=SCHEMA_ID('dbo') ORDER BY t.name,c.column_id"):
         table,col,typ,length,prec,scale=row

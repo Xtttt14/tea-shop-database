@@ -1,0 +1,50 @@
+{
+  "status": "PASSED",
+  "steps": [
+    {
+      "step": "public menu",
+      "products": 9
+    },
+    {
+      "step": "cart merges only matching size and options",
+      "status": "passed"
+    },
+    {
+      "step": "member online completed",
+      "order_id": 7
+    },
+    {
+      "step": "nonmember counter completed",
+      "order_id": 8
+    },
+    {
+      "step": "member counter opt-out completed",
+      "order_id": 9
+    },
+    {
+      "step": "paid cancellation refunded",
+      "order_id": 10
+    },
+    {
+      "step": "admin product recipe and stock pages",
+      "status": "passed"
+    },
+    {
+      "step": "LOSS and ADJUST through management UI",
+      "status": "passed"
+    },
+    {
+      "step": "safe unused product and ingredient deletion through UI",
+      "status": "passed"
+    },
+    {
+      "step": "manager assigns and revokes employee capabilities",
+      "status": "passed"
+    },
+    {
+      "step": "restock draft and receipt",
+      "status": "passed"
+    }
+  ],
+  "javascript_errors": []
+}

@@ -6,7 +6,6 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'docs' / 'diagrams'
-OUT.mkdir(parents=True, exist_ok=True)
 
 def split_columns(body):
     return re.split(r',\s*(?![^()]*\))', body)
@@ -149,8 +148,10 @@ def generate(version):
     (OUT/f'er-{version}.svg').write_text('\n'.join(svg),encoding='utf-8')
     return '\n'.join(mmd),len(es)
 
-old,oe=generate('v01');new,ne=generate('v1')
-doc='''# ER 模型、参与约束与业务规则
+if __name__ == '__main__':
+    OUT.mkdir(parents=True, exist_ok=True)
+    old,oe=generate('v01');new,ne=generate('v1')
+    doc='''# ER 模型、参与约束与业务规则
 
 第五周基准以重做后的[图册](design/diagrams.md)、[实体清单](design/entities.md)、[联系清单](design/relationships.md)为准，本页提供第六周目标图及历史对照，详见[清单承接表](design/issues.md)。每版均为20个活跃实体，归档和evidence元数据不作为业务实体。联合候选码须整体理解。Mermaid乌鸦脚不能表达精确有限上限，积分联系另标max3/max2，与第五周R26/R27一致。
 
@@ -158,8 +159,8 @@ doc='''# ER 模型、参与约束与业务规则
 
 | 版本 | 静态总图 | 可编辑文件 | 精确基数/外码对照 |
 | --- | --- | --- | --- |
-| v0.1（迁移前） | [矢量图片](diagrams/er-v01.svg) / [SVG总图](diagrams/er-v01.svg) | [draw.io](diagrams/er-v01.drawio) / [Mermaid源文件](diagrams/er-v01.mmd) | [逐联系基数](diagrams/er-v01-relations.md) |
-| v1.0（迁移后） | [矢量图片](diagrams/er-v1.svg) / [SVG总图](diagrams/er-v1.svg) | [draw.io](diagrams/er-v1.drawio) / [Mermaid源文件](diagrams/er-v1.mmd) | [逐联系基数](diagrams/er-v1-relations.md) |
+| v0.1（迁移前） | [SVG总图](diagrams/er-v01.svg) | [draw.io](diagrams/er-v01.drawio) / [Mermaid源文件](diagrams/er-v01.mmd) | [逐联系基数](diagrams/er-v01-relations.md) |
+| v1.0（迁移后） | [SVG总图](diagrams/er-v1.svg) | [draw.io](diagrams/er-v1.drawio) / [Mermaid源文件](diagrams/er-v1.mmd) | [逐联系基数](diagrams/er-v1-relations.md) |
 
 静态图用边编号对应联系表，避免长标签遮住字段；Mermaid版直接显示基数。draw.io 可导入本地文件调整连线路径。总图较大，查看时放大；下方嵌入完整Mermaid，支持它的Markdown查看器可直接渲染。
 
@@ -205,5 +206,5 @@ doc='''# ER 模型、参与约束与业务规则
 
 完整规范化证明见[第六周报告](../result/stage2/design/normalization.md)，字段变更见[v1.0字典](data-dictionary-v1.md)。图形可由`python sql/tools/build-er.py`离线重建。
 '''
-(ROOT/'docs/er-model.md').write_text(doc,encoding='utf-8')
-print(f'Generated 20 entities per version; FK relationships: {oe} -> {ne}')
+    (ROOT/'docs/er-model.md').write_text(doc,encoding='utf-8')
+    print(f'Generated 20 entities per version; FK relationships: {oe} -> {ne}')

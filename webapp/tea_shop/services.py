@@ -1,7 +1,7 @@
 import hashlib
 import json
 import secrets
-from decimal import Decimal, InvalidOperation, ROUND_FLOOR
+from decimal import Decimal, InvalidOperation
 from flask import current_app, g
 from werkzeug.security import generate_password_hash, check_password_hash
 from .db import unit_of_work
@@ -83,10 +83,18 @@ def enroll(data):
 def login_account(data):
     login = text(data.get('login'), '账号', 80)
     password = text(data.get('password'), '密码', 128)
+    portal = data.get('portal')
+    require(portal is None or portal in ('member','manager','staff'), '请选择有效的登录入口', 'INVALID_INPUT', 400)
     with unit_of_work('auth') as repo:
         row = repo.one('account', login)
         require(row and check_password_hash(row['PasswordHash'], password), '账号或密码不正确', 'INVALID_CREDENTIALS', 401)
         require(row['IsActive'] and (row['AccountType'] != 'EMPLOYEE' or row['EmployeeActive']), '账号已停用', 'INVALID_CREDENTIALS', 401)
+        if portal is not None:
+            account_type = 'CUSTOMER' if portal == 'member' else 'EMPLOYEE'
+            require(row['AccountType'] == account_type, '请使用此账号对应的登录入口', 'LOGIN_PORTAL_MISMATCH', 403)
+            if portal == 'manager':
+                permissions = {item['PermissionCode'] for item in repo.run('permissions', row['AccountID'])}
+                require('MANAGE' in permissions, '请使用门店人员登录入口', 'LOGIN_PORTAL_MISMATCH', 403)
         locked = repo.one('account_lock', row['AccountID'])
         if row['AccountType'] == 'CUSTOMER' and locked['MemberID'] is None:
             require(data.get('phone') and data.get('name'), '首次登录请补充称呼和联系方式', 'MEMBER_PROFILE_REQUIRED', 400)
@@ -100,7 +108,7 @@ def login_account(data):
 def locked_order(repo, actor, order_id, *, editable=False):
     row = repo.one('order_lock', integer(order_id, '订单编号'))
     require(row and (actor.kind != 'CUSTOMER' or row['MemberID'] == actor.member), '未找到订单', 'NOT_FOUND', 404)
-    require(row['Revision'] is not None and row['Fulfillment'] == 'PICKUP' and row['DiscountAmount'] == 0
+    require(row['Revision'] is not None and row['Fulfillment'] == 'PICKUP'
             and row['MemberCouponID'] is None, '历史或扩展业务订单仅支持查看', 'READ_ONLY_ORDER')
     if actor.kind == 'CUSTOMER' and editable:
         require(row['Channel'] == 'ONLINE', '柜台订单请由收银办理', 'FORBIDDEN', 403)
@@ -158,17 +166,18 @@ def create_order(actor, data, key, counter=False):
         member, opt = actor.member, True
         require('member_id' not in data and 'points_opt_in' not in data, '线上会员身份和积分资格由系统确定', 'INVALID_INPUT', 400)
     require(not any(k in data for k in ('coupon_id','member_coupon_id','payment_channel')) and data.get('fulfillment','PICKUP') == 'PICKUP',
-            '本期仅支持无优惠自提订单', 'UNSUPPORTED_OPERATION', 400)
+            '本期支持门店自提，会员折扣由系统自动计算', 'UNSUPPORTED_OPERATION', 400)
     def work(repo):
         rows, total = validated_items(repo, data.get('items'))
         oid = repo.one('order_insert', member, actor.employee if counter else None, 'COUNTER' if counter else 'ONLINE', total)['OrderID']
-        repo.run('context_insert', oid, actor.id, opt, int(total.to_integral_value(rounding=ROUND_FLOOR)) if opt else 0)
+        repo.run('context_insert', oid, actor.id, opt, 0)
         write_items(repo, oid, rows)
+        price = repo.one('price_order', oid)
         fault('items')
         repo.run('reservations_sync', oid)
         fault('reserve')
         event(repo, actor, oid, 'CREATE', None, 'PENDING')
-        return {'order_id': oid, 'status': 'PENDING'}
+        return {'order_id': oid, 'status': 'PENDING', 'payable': price['Payable'], 'discount': price['DiscountAmount']}
     return mutation(actor, actor.role(), 'CREATE_COUNTER' if counter else 'CREATE', key, data, work)
 
 
@@ -184,14 +193,14 @@ def edit_order(actor, oid, data, key):
         require(order['Status'] == 'PENDING', '仅待支付订单可编辑')
         require_no_pending(repo.run('payments', oid))
         require(integer(data.get('revision'), '订单版本') == order['Revision'], '订单已被更新，请刷新后重试', 'REVISION_CONFLICT')
-        rows, total = validated_items(repo, data.get('items'), repo.run('items', oid))
+        rows, _ = validated_items(repo, data.get('items'), repo.run('items', oid))
         previous = repo.run('reservations', oid)
         require(all(r['Status'] == 'RESERVED' for r in previous), '预留状态不一致')
         repo.run('item_delete', oid)
         write_items(repo, oid, rows)
-        repo.run('order_amount', oid, total)
+        repo.run('price_order', oid)
         repo.run('reservations_sync', oid)
-        require(repo.one('context_update', oid, order['Revision'], int(total) if order['PointsOptIn'] else 0)['Affected'] == 1, '订单版本冲突')
+        require(repo.one('context_update', oid, order['Revision'])['Affected'] == 1, '订单版本冲突')
         event(repo, actor, oid, 'EDIT', 'PENDING', 'PENDING')
         return {'order_id': oid, 'status':'PENDING', 'revision':order['Revision']+1}
     return mutation(actor, actor.role(), 'EDIT:'+str(oid), key, data, work)
@@ -215,11 +224,11 @@ def order_action(actor, oid, action, data, key):
         if action == 'start':
             require(repo.one('start_production', oid)['Affected']==1, '库存预留不一致')
             fault('consume')
+        elif action == 'handover':
+            require(repo.one('complete_pickup', oid)['Changed'], '订单状态冲突')
+            fault('points')
         else:
             require(repo.one('order_status', oid, before, after)['Affected']==1, '订单状态冲突')
-        if action == 'handover' and order['MemberID'] and order['PointsOptIn'] and order['PointsAwardSnapshot'] > 0:
-            repo.run('member_points', order['MemberID'], oid, order['PointsAwardSnapshot'])
-            fault('points')
         event(repo, actor, oid, action.upper(), before, after)
         return {'order_id':oid,'status':after}
     return mutation(actor, actor.role(permission), action.upper()+':'+str(oid), key, data, work)
@@ -233,10 +242,11 @@ def payment_operation(actor, oid, kind, data, key):
     if actor.kind != 'CUSTOMER':
         actor.demand('CASHIER')
     role = actor.role()
-    reason = text(data.get('reason', '顾客制作前取消'), '取消原因', 200) if kind == 'REFUND' else ''
+    default_reason = '顾客制作前取消' if actor.kind=='CUSTOMER' else '店员办理制作前取消'
+    reason = text(data.get('reason', default_reason), '取消原因', 200) if kind == 'REFUND' else ''
     op = kind+':'+str(oid)
     def accept(repo):
-        order = locked_order(repo, actor, oid, editable=(kind == 'PAY'))
+        order = locked_order(repo, actor, oid, editable=True)
         payments = repo.run('payments', oid)
         if kind == 'REFUND' and order['Status']=='CANCELLED':
             return {'order_id':oid,'status':'CANCELLED'}
@@ -278,7 +288,7 @@ def settle_payment(actor, oid, accepted, role):
     gateway = current_app.config['PAYMENT_GATEWAY']
     result = gateway.result(accepted['reference'], testing=current_app.testing, outcome=current_app.config.get('PAYMENT_OUTCOME'))
     with unit_of_work(role) as repo:
-        order = locked_order(repo, actor, oid)
+        order = locked_order(repo, actor, oid, editable=True)
         payment = next((p for p in repo.run('payments', oid) if p['PaymentID']==accepted['payment_id']), None)
         require(payment, '支付记录不存在', 'NOT_FOUND', 404)
         if payment['Status'] in ('SUCCESS','FAILED'):
@@ -302,7 +312,7 @@ def reconcile(actor, oid):
     if actor.kind != 'CUSTOMER':
         actor.demand('CASHIER')
     with unit_of_work(actor.role()) as repo:
-        order = locked_order(repo, actor, oid)
+        locked_order(repo, actor, oid, editable=True)
         payments = repo.run('payments', oid)
         pending = next((p for p in payments if p['Status'] in ('PENDING','VERIFYING')), None)
         require(pending, '没有待核对记录')

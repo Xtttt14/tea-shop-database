@@ -295,7 +295,7 @@ for name,cols in tables.items():
 (OUT/'entities.md').write_text('\n'.join(entity)+'\n',encoding='utf-8')
 
 # Independent saved server metadata checks (not today's live database).
-saved_path=ROOT/'archive/stage2/migration/TeaShopWeek6_20261010_Final/er-schema-check.json'
+saved_path=ROOT/'result/stage2/migration/evidence/er-schema-check.json'
 saved=json.loads(saved_path.read_text(encoding='utf-8-sig'))['v01']
 expected={n:[[c,t] for c,t,u,f in cols] for n,cols in tables.items()}
 assert saved['columns']==expected, 'Saved v0.1 columns/types differ'

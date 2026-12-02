@@ -10,9 +10,9 @@ $out = Join-Path $root ('result/generated/stage1/' + $DatabasePrefix)
 if (Test-Path -LiteralPath $out) { throw 'Evidence directory exists. Choose a new prefix; existing evidence will not be overwritten.' }
 New-Item -ItemType Directory -Path $out -Force | Out-Null
 $sqlcmd = (Get-Command sqlcmd -ErrorAction Stop).Source
-$baseArgs = @('-S',$Server,'-E','-C','-b','-r','1','-f','65001','-w','240','-y','80')
+$baseArgs = @('-S',$Server,'-E','-C','-b','-r','1','-f','65001')
 $scripts = @('00-create.sql','01-schema.sql','constraint.sql','02-seed.sql','view.sql','role.sql')
-$demos = @('crud.sql','services.sql','cancellation.sql','query.sql','test.sql')
+$demos = @('week2-samples.sql','crud.sql','services.sql','cancellation.sql','query.sql','test.sql')
 $manifest = [ordered]@{ startedAt=(Get-Date -Format o); server=$Server; prefix=$DatabasePrefix; status='RUNNING'; files=@{} }
 foreach ($name in ($scripts + $demos + @('snapshot.sql','inspect.sql'))) {
  $manifest.files[$name] = (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $root ('sql/' + $name))).Hash
@@ -24,7 +24,8 @@ function Invoke-CourseSql([string]$Database,[string]$Name,[string]$Label) {
  $content = [IO.File]::ReadAllText($source).Replace('TeaShopCourse',$Database)
  [IO.File]::WriteAllText($temp,$content,[Text.UTF8Encoding]::new($false))
  $log = Join-Path $out ($Label + '.txt')
- & $sqlcmd @baseArgs -d $(if ($Name -eq '00-create.sql') {'master'} else {$Database}) -i $temp -o $log
+ $formatArgs = if ($Name -eq 'week2-samples.sql') { @('-w','65535','-W','-s','|') } else { @('-w','240','-y','80') }
+ & $sqlcmd @baseArgs @formatArgs -d $(if ($Name -eq '00-create.sql') {'master'} else {$Database}) -i $temp -o $log
  if ($LASTEXITCODE -ne 0) { throw "SQL failed: $Name (exit $LASTEXITCODE), see $log and console error." }
  Write-Host "PASS $Database $Name"
 }

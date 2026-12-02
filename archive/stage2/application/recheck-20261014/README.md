@@ -1,6 +1,6 @@
 # 再次任务核对与冗余复查证据
 
-审查结论见[完整复查报告](../../../../result/stage2/reviews.md)。这是独立连接部署后的新复查，不覆盖首次审查或v2验收结果。
+本页和 [原始复查结果](database-review.json) 记录独立连接部署后的复查。后续改动见[库存权限修复](../../../../docs/application/inventory-security.md)。
 
 | 文件 | 内容 |
 | --- | --- |

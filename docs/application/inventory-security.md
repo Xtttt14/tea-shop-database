@@ -1,6 +1,6 @@
 # 预留、库存角色与标准测试模式修复
 
-日期：2026-10-21。承接[当日核对](../../result/stage2/reviews.md)与[此前复查](../../result/stage2/reviews.md)的三项剩余问题。仅更换应用过程和调用链，未修改原20张业务表或新增重复字段。
+日期：2026-10-21。承接[当日核对](../../archive/stage2/application/check-20261021/live-read-check.json)与[此前复查](../../archive/stage2/application/recheck-20261014/README.md)的三项剩余问题。修复覆盖应用过程和调用链。
 
 ## 1. 限制会员预留操作
 

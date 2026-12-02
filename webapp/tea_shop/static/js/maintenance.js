@@ -44,6 +44,6 @@ document.addEventListener('submit',async e=>{
   e.preventDefault();const f=e.target,b=$('button',f),data=Object.fromEntries(new FormData(f));
   data.ingredient_id=Number(data.ingredient_id);
   data[data.kind==='LOSS'?'quantity':'target']=data.value;delete data.value;b.disabled=true;
-  try{await api('/admin/stock/adjustments','POST',data);close();await stock();notice('库存调整及流水已保存。');}
+  try{await api('/admin/stock/adjustments','POST',data);close();await navigate('stock');notice('库存调整及流水已保存。');}
   catch(error){notice(error.message,true);}finally{if(b.isConnected)b.disabled=false;}
 });

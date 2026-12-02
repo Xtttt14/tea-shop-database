@@ -269,11 +269,11 @@
     "I11",
     "I12"
   ],
-  "historicalMetadataSource": "result/week6/TeaShopWeek6_20261010_Final/er-schema-check.json",
+  "historicalMetadataSource": "result/stage2/migration/evidence/er-schema-check.json",
   "sourceSHA256": {
     "sql/01-schema.sql": "a568283aee396386822516271e94cd0b98f01c0c51567baec6d54dfa851d87a1",
     "sql/constraint.sql": "49ffd4dcd2d6dd6aa6d169a290f8323a8bd54e21fdfde738a57c227b3c07ebeb",
-    "docs/business.md": "3ded558fdaeff1e51746bfe44ef7234595d873a915688c9016a788b22b43603d",
+    "docs/business.md": "16d9d2bfda1ce778acace9004410d41cd52734be0ff5fe4b8cffc57829ae81cd",
     "sql/services.sql": "da9ea83449d7421888e1c6b0694185543c7284ef85698152cc1aad3fa969c1fe",
     "sql/cancellation.sql": "ba7c333afebd9242aba947ed33d76246116bf2de73b3e64ba573c288fbf3d60e",
     "sql/crud.sql": "812dc49fc65cbcedd5a156111f60b8584c48a7250363ced94e2d94d578e5cbea",
@@ -282,9 +282,9 @@
     "sql/view.sql": "10df5cb10be45ed154d4e98a83d3e20ee2ec9d79cba2721fb3a50d6663773519",
     "sql/role.sql": "db06609cc7b0c3ca8b4dba9b16d0513c33375e5de199af1b96a55ed654cff690",
     "sql/02-seed.sql": "ad4e1291307a1dc632c5fac3cffad09e57a55e03bae3bcdaa41117983548a633",
-    "sql/migration.sql": "13a2a274e0f4120f00a21ccec8fd27fe92e7bb9607b3690c33e694954dcfd728",
-    "sql/tools/build-week5-er.py": "8b2a15daff3b5ef64f73f1ea24db95d65fd3cd6d9708d2cf86c2562ccb3cb24c",
-    "sql/week5-audit.sql": "9a114239a4ef9eb80f20ea645e3636c5cdc10d13b438b638bab1858932e12506"
+    "sql/migration.sql": "454a100bdae89803681961686b9a076d26701f204bee7a09933972ca4d158336",
+    "sql/tools/build-week5-er.py": "cc7d36ef54bf4794d11f255ef75fbba972707087fa9005c985ed50ef4606d85c",
+    "sql/week5-audit.sql": "dc960f1301cd42c9afea2a551672ebe4d5f8ae5d62e8002c6eb6ec53f07bfe79"
   },
   "assertions": [
     "20 tables, all columns and 34 FKs match saved v01 SQL Server metadata",

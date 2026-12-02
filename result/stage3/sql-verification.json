@@ -1,0 +1,2784 @@
+{
+  "status": "PASSED",
+  "database": "TeaShopTest_V20_20261128_123352_7ca943",
+  "started": "2026-11-28T12:33:52",
+  "finished": "2026-11-28T12:33:57",
+  "results": {
+    "fixture IDs": {
+      "P": 10,
+      "Q": 11,
+      "ProductP": 10,
+      "ProductQ": 11,
+      "EmployeeID": 1
+    },
+    "W10 inclusive sales totals": {
+      "expected": [
+        6,
+        7,
+        "104.20"
+      ],
+      "actual": [
+        6,
+        7,
+        "104.20"
+      ]
+    },
+    "W10 normal sales result sets": [
+      [
+        {
+          "OrderCount": 6,
+          "GoodsTotal": "100.00",
+          "DiscountTotal": "4.80",
+          "ReceiptTotal": "104.20",
+          "SalesQuantity": 7
+        }
+      ],
+      [
+        {
+          "SalesDate": "2026-09-09",
+          "OrderCount": 6,
+          "GoodsTotal": "100.00",
+          "DiscountTotal": "4.80",
+          "ReceiptTotal": "104.20"
+        }
+      ],
+      [
+        {
+          "ProductID": 1,
+          "ProductName": "原味奶茶",
+          "SalesQuantity": 4,
+          "SalesAmount": "48.00",
+          "OrderCount": 3
+        },
+        {
+          "ProductID": 3,
+          "ProductName": "鲜奶茶",
+          "SalesQuantity": 2,
+          "SalesAmount": "36.00",
+          "OrderCount": 2
+        },
+        {
+          "ProductID": 2,
+          "ProductName": "原味奶茶",
+          "SalesQuantity": 1,
+          "SalesAmount": "16.00",
+          "OrderCount": 1
+        }
+      ]
+    ],
+    "W10 empty sales counts": {
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ]
+    },
+    "W10 date rejection": [
+      {
+        "native": 57301,
+        "message": "[42000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Start and end dates are required and must be in order (57301) (SQLExecDirectW)"
+      },
+      {
+        "native": 57301,
+        "message": "[42000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Start and end dates are required and must be in order (57301) (SQLExecDirectW)"
+      }
+    ],
+    "W10 reorder target, already enough, wrong SKU, NULL": {
+      "expected": [
+        5,
+        0,
+        null,
+        null
+      ],
+      "actual": [
+        5,
+        0,
+        null,
+        null
+      ]
+    },
+    "W10 discount values and invalid parameters": {
+      "expected": [
+        "0.00",
+        "0.00",
+        "3.00",
+        null,
+        null,
+        null
+      ],
+      "actual": [
+        "0.00",
+        "0.00",
+        "3.00",
+        null,
+        null,
+        null
+      ]
+    },
+    "W10 sales TVF from SELECT": {
+      "expected": 3,
+      "actual": 3
+    },
+    "W10 adjustment input": {
+      "product": 10,
+      "quantity": 2,
+      "reason": "Lab positive",
+      "employee": 1
+    },
+    "W10 positive cup-equivalent stock adjustment": {
+      "expected": [
+        12,
+        8
+      ],
+      "actual": [
+        12,
+        8
+      ]
+    },
+    "W10 adjustment errors": [
+      {
+        "native": 57303,
+        "message": "[42000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Product missing or has no recipe (57303) (SQLExecDirectW)"
+      },
+      {
+        "native": 57302,
+        "message": "[42000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Nonzero adjustment in cup-equivalents required (57302) (SQLExecDirectW)"
+      },
+      {
+        "native": 57302,
+        "message": "[42000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Nonzero adjustment in cup-equivalents required (57302) (SQLExecDirectW)"
+      },
+      {
+        "native": 57304,
+        "message": "[42000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Insufficient available stock (57304) (SQLExecDirectW)"
+      }
+    ],
+    "W10 rejected adjustments preserve all rows": {
+      "expected": {
+        "AuditCount": 3,
+        "MovementCount": 3,
+        "Reservations": 0,
+        "AwardCount": 0,
+        "Points": 45,
+        "Items": 0,
+        "Payments": 0,
+        "RestockLines": 0,
+        "RestockQuantity": null,
+        "CompletedAt": null,
+        "ReceivedAt": null,
+        "stock": [
+          12,
+          8
+        ],
+        "order_status": null,
+        "restock_status": null
+      },
+      "actual": {
+        "AuditCount": 3,
+        "MovementCount": 3,
+        "Reservations": 0,
+        "AwardCount": 0,
+        "Points": 45,
+        "Items": 0,
+        "Payments": 0,
+        "RestockLines": 0,
+        "RestockQuantity": null,
+        "CompletedAt": null,
+        "ReceivedAt": null,
+        "stock": [
+          12,
+          8
+        ],
+        "order_status": null,
+        "restock_status": null
+      }
+    },
+    "W11 stock audit includes multi-row INSERT": {
+      "expected": 2,
+      "actual": 2
+    },
+    "W11 one-row stock insert audited": {
+      "expected": 1,
+      "actual": 1
+    },
+    "W11 one insert plus one-row and two-row update audits": {
+      "expected": 4,
+      "actual": 4
+    },
+    "W11 audit details": [
+      {
+        "AuditID": 11,
+        "IngredientID": 12,
+        "BeforeQuantity": null,
+        "AfterQuantity": "0.000",
+        "QuantityDelta": "0.000",
+        "BeforeReserved": null,
+        "AfterReserved": "0.000",
+        "Operation": "INSERT",
+        "EmployeeID": null,
+        "AccountID": null,
+        "SqlOperator": "LAPTOP-TSTIFIM8\\xmc",
+        "OccurredAt": "2026-11-28 12:33:55.416000"
+      },
+      {
+        "AuditID": 12,
+        "IngredientID": 10,
+        "BeforeQuantity": "10.000",
+        "AfterQuantity": "11.000",
+        "QuantityDelta": "1.000",
+        "BeforeReserved": "0.000",
+        "AfterReserved": "0.000",
+        "Operation": "INCREASE",
+        "EmployeeID": null,
+        "AccountID": null,
+        "SqlOperator": "LAPTOP-TSTIFIM8\\xmc",
+        "OccurredAt": "2026-11-28 12:33:55.419000"
+      },
+      {
+        "AuditID": 13,
+        "IngredientID": 11,
+        "BeforeQuantity": "8.000",
+        "AfterQuantity": "10.000",
+        "QuantityDelta": "2.000",
+        "BeforeReserved": "0.000",
+        "AfterReserved": "0.000",
+        "Operation": "INCREASE",
+        "EmployeeID": null,
+        "AccountID": null,
+        "SqlOperator": "LAPTOP-TSTIFIM8\\xmc",
+        "OccurredAt": "2026-11-28 12:33:55.421000"
+      },
+      {
+        "AuditID": 14,
+        "IngredientID": 10,
+        "BeforeQuantity": "11.000",
+        "AfterQuantity": "13.000",
+        "QuantityDelta": "2.000",
+        "BeforeReserved": "0.000",
+        "AfterReserved": "0.000",
+        "Operation": "INCREASE",
+        "EmployeeID": null,
+        "AccountID": null,
+        "SqlOperator": "LAPTOP-TSTIFIM8\\xmc",
+        "OccurredAt": "2026-11-28 12:33:55.421000"
+      }
+    ],
+    "W11 audit and stock roll back together": {
+      "expected": 0,
+      "actual": 0
+    },
+    "W11 rank values and 3-calendar-day average": {
+      "expected": [
+        1,
+        2,
+        3,
+        "34.733333"
+      ],
+      "actual": [
+        1,
+        2,
+        3,
+        "34.733333"
+      ]
+    },
+    "W11 window results": [
+      [
+        {
+          "ProductID": 1,
+          "ProductName": "原味奶茶",
+          "SalesQuantity": 4,
+          "SalesAmount": "48.00",
+          "SalesRank": 1
+        },
+        {
+          "ProductID": 3,
+          "ProductName": "鲜奶茶",
+          "SalesQuantity": 2,
+          "SalesAmount": "36.00",
+          "SalesRank": 2
+        },
+        {
+          "ProductID": 2,
+          "ProductName": "原味奶茶",
+          "SalesQuantity": 1,
+          "SalesAmount": "16.00",
+          "SalesRank": 3
+        }
+      ],
+      [
+        {
+          "SalesDate": "2026-09-01",
+          "Revenue": "0.00",
+          "RunningRevenue": "0.00",
+          "ThreeDayAverage": "0.000000"
+        },
+        {
+          "SalesDate": "2026-09-02",
+          "Revenue": "0.00",
+          "RunningRevenue": "0.00",
+          "ThreeDayAverage": "0.000000"
+        },
+        {
+          "SalesDate": "2026-09-03",
+          "Revenue": "0.00",
+          "RunningRevenue": "0.00",
+          "ThreeDayAverage": "0.000000"
+        },
+        {
+          "SalesDate": "2026-09-04",
+          "Revenue": "0.00",
+          "RunningRevenue": "0.00",
+          "ThreeDayAverage": "0.000000"
+        },
+        {
+          "SalesDate": "2026-09-05",
+          "Revenue": "0.00",
+          "RunningRevenue": "0.00",
+          "ThreeDayAverage": "0.000000"
+        },
+        {
+          "SalesDate": "2026-09-06",
+          "Revenue": "0.00",
+          "RunningRevenue": "0.00",
+          "ThreeDayAverage": "0.000000"
+        },
+        {
+          "SalesDate": "2026-09-07",
+          "Revenue": "0.00",
+          "RunningRevenue": "0.00",
+          "ThreeDayAverage": "0.000000"
+        },
+        {
+          "SalesDate": "2026-09-08",
+          "Revenue": "0.00",
+          "RunningRevenue": "0.00",
+          "ThreeDayAverage": "0.000000"
+        },
+        {
+          "SalesDate": "2026-09-09",
+          "Revenue": "104.20",
+          "RunningRevenue": "104.20",
+          "ThreeDayAverage": "34.733333"
+        },
+        {
+          "SalesDate": "2026-09-10",
+          "Revenue": "0.00",
+          "RunningRevenue": "104.20",
+          "ThreeDayAverage": "34.733333"
+        },
+        {
+          "SalesDate": "2026-09-11",
+          "Revenue": "0.00",
+          "RunningRevenue": "104.20",
+          "ThreeDayAverage": "34.733333"
+        },
+        {
+          "SalesDate": "2026-09-12",
+          "Revenue": "0.00",
+          "RunningRevenue": "104.20",
+          "ThreeDayAverage": "0.000000"
+        },
+        {
+          "SalesDate": "2026-09-13",
+          "Revenue": "0.00",
+          "RunningRevenue": "104.20",
+          "ThreeDayAverage": "0.000000"
+        },
+        {
+          "SalesDate": "2026-09-14",
+          "Revenue": "0.00",
+          "RunningRevenue": "104.20",
+          "ThreeDayAverage": "0.000000"
+        },
+        {
+          "SalesDate": "2026-09-15",
+          "Revenue": "0.00",
+          "RunningRevenue": "104.20",
+          "ThreeDayAverage": "0.000000"
+        },
+        {
+          "SalesDate": "2026-09-16",
+          "Revenue": "0.00",
+          "RunningRevenue": "104.20",
+          "ThreeDayAverage": "0.000000"
+        },
+        {
+          "SalesDate": "2026-09-17",
+          "Revenue": "0.00",
+          "RunningRevenue": "104.20",
+          "ThreeDayAverage": "0.000000"
+        },
+        {
+          "SalesDate": "2026-09-18",
+          "Revenue": "0.00",
+          "RunningRevenue": "104.20",
+          "ThreeDayAverage": "0.000000"
+        },
+        {
+          "SalesDate": "2026-09-19",
+          "Revenue": "0.00",
+          "RunningRevenue": "104.20",
+          "ThreeDayAverage": "0.000000"
+        },
+        {
+          "SalesDate": "2026-09-20",
+          "Revenue": "0.00",
+          "RunningRevenue": "104.20",
+          "ThreeDayAverage": "0.000000"
+        },
+        {
+          "SalesDate": "2026-09-21",
+          "Revenue": "0.00",
+          "RunningRevenue": "104.20",
+          "ThreeDayAverage": "0.000000"
+        },
+        {
+          "SalesDate": "2026-09-22",
+          "Revenue": "0.00",
+          "RunningRevenue": "104.20",
+          "ThreeDayAverage": "0.000000"
+        },
+        {
+          "SalesDate": "2026-09-23",
+          "Revenue": "0.00",
+          "RunningRevenue": "104.20",
+          "ThreeDayAverage": "0.000000"
+        },
+        {
+          "SalesDate": "2026-09-24",
+          "Revenue": "0.00",
+          "RunningRevenue": "104.20",
+          "ThreeDayAverage": "0.000000"
+        },
+        {
+          "SalesDate": "2026-09-25",
+          "Revenue": "0.00",
+          "RunningRevenue": "104.20",
+          "ThreeDayAverage": "0.000000"
+        },
+        {
+          "SalesDate": "2026-09-26",
+          "Revenue": "0.00",
+          "RunningRevenue": "104.20",
+          "ThreeDayAverage": "0.000000"
+        },
+        {
+          "SalesDate": "2026-09-27",
+          "Revenue": "0.00",
+          "RunningRevenue": "104.20",
+          "ThreeDayAverage": "0.000000"
+        },
+        {
+          "SalesDate": "2026-09-28",
+          "Revenue": "0.00",
+          "RunningRevenue": "104.20",
+          "ThreeDayAverage": "0.000000"
+        },
+        {
+          "SalesDate": "2026-09-29",
+          "Revenue": "0.00",
+          "RunningRevenue": "104.20",
+          "ThreeDayAverage": "0.000000"
+        },
+        {
+          "SalesDate": "2026-09-30",
+          "Revenue": "0.00",
+          "RunningRevenue": "104.20",
+          "ThreeDayAverage": "0.000000"
+        }
+      ]
+    ],
+    "W12 root, intermediate, leaf and absent nodes": {
+      "expected": [
+        5,
+        2,
+        1,
+        0
+      ],
+      "actual": [
+        5,
+        2,
+        1,
+        0
+      ]
+    },
+    "W12 CTE results": [
+      [
+        {
+          "CategoryID": 1,
+          "ParentID": null,
+          "CategoryName": "茶饮",
+          "Depth": 0,
+          "CategoryPath": "茶饮"
+        },
+        {
+          "CategoryID": 2,
+          "ParentID": 1,
+          "CategoryName": "奶茶系列",
+          "Depth": 1,
+          "CategoryPath": "茶饮 / 奶茶系列"
+        },
+        {
+          "CategoryID": 3,
+          "ParentID": 1,
+          "CategoryName": "纯茶系列",
+          "Depth": 1,
+          "CategoryPath": "茶饮 / 纯茶系列"
+        },
+        {
+          "CategoryID": 4,
+          "ParentID": 1,
+          "CategoryName": "果茶系列",
+          "Depth": 1,
+          "CategoryPath": "茶饮 / 果茶系列"
+        },
+        {
+          "CategoryID": 5,
+          "ParentID": 4,
+          "CategoryName": "鲜果茶",
+          "Depth": 2,
+          "CategoryPath": "茶饮 / 果茶系列 / 鲜果茶"
+        }
+      ],
+      [
+        {
+          "CategoryID": 4,
+          "ParentID": 1,
+          "CategoryName": "果茶系列",
+          "Depth": 0,
+          "CategoryPath": "果茶系列"
+        },
+        {
+          "CategoryID": 5,
+          "ParentID": 4,
+          "CategoryName": "鲜果茶",
+          "Depth": 1,
+          "CategoryPath": "果茶系列 / 鲜果茶"
+        }
+      ],
+      [
+        {
+          "CategoryID": 5,
+          "ParentID": 4,
+          "CategoryName": "鲜果茶",
+          "Depth": 0,
+          "CategoryPath": "鲜果茶"
+        }
+      ],
+      []
+    ],
+    "W12 order mid-write failure": {
+      "native": 57309,
+      "message": "[42000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Simulated order failure after stock/status/points (57309) (SQLExecDirectW)"
+    },
+    "W12 rollback restores order, details, payment, stock, audit, movements and points": {
+      "expected": {
+        "AuditCount": 4,
+        "MovementCount": 4,
+        "Reservations": 0,
+        "AwardCount": 0,
+        "Points": 45,
+        "Items": 2,
+        "Payments": 1,
+        "RestockLines": 0,
+        "RestockQuantity": null,
+        "CompletedAt": null,
+        "ReceivedAt": null,
+        "stock": [
+          10,
+          8
+        ],
+        "order_status": "READY",
+        "restock_status": null
+      },
+      "actual": {
+        "AuditCount": 4,
+        "MovementCount": 4,
+        "Reservations": 0,
+        "AwardCount": 0,
+        "Points": 45,
+        "Items": 2,
+        "Payments": 1,
+        "RestockLines": 0,
+        "RestockQuantity": null,
+        "CompletedAt": null,
+        "ReceivedAt": null,
+        "stock": [
+          10,
+          8
+        ],
+        "order_status": "READY",
+        "restock_status": null
+      }
+    },
+    "W12 order commit status, stock, flows, award and balance": {
+      "expected": [
+        "COMPLETED",
+        [
+          8,
+          7
+        ],
+        2,
+        2,
+        1,
+        84
+      ],
+      "actual": [
+        "COMPLETED",
+        [
+          8,
+          7
+        ],
+        2,
+        2,
+        1,
+        84
+      ]
+    },
+    "W12 order initial, call and committed": {
+      "order": 7,
+      "before": {
+        "AuditCount": 4,
+        "MovementCount": 4,
+        "Reservations": 0,
+        "AwardCount": 0,
+        "Points": 45,
+        "Items": 2,
+        "Payments": 1,
+        "RestockLines": 0,
+        "RestockQuantity": null,
+        "CompletedAt": null,
+        "ReceivedAt": null,
+        "stock": [
+          10,
+          8
+        ],
+        "order_status": "READY",
+        "restock_status": null
+      },
+      "call": [
+        [
+          {
+            "OrderID": 7,
+            "Status": "COMPLETED",
+            "Changed": true
+          }
+        ]
+      ],
+      "after": {
+        "AuditCount": 6,
+        "MovementCount": 6,
+        "Reservations": 2,
+        "AwardCount": 1,
+        "Points": 84,
+        "Items": 2,
+        "Payments": 1,
+        "RestockLines": 0,
+        "RestockQuantity": null,
+        "CompletedAt": "2026-11-28 12:33:56",
+        "ReceivedAt": null,
+        "stock": [
+          8,
+          7
+        ],
+        "order_status": "COMPLETED",
+        "restock_status": null
+      }
+    },
+    "W12 repeated completion reports unchanged": {
+      "expected": false,
+      "actual": false
+    },
+    "W12 repeated completion has no repeated writes": {
+      "expected": {
+        "AuditCount": 6,
+        "MovementCount": 6,
+        "Reservations": 2,
+        "AwardCount": 1,
+        "Points": 84,
+        "Items": 2,
+        "Payments": 1,
+        "RestockLines": 0,
+        "RestockQuantity": null,
+        "CompletedAt": "2026-11-28 12:33:56",
+        "ReceivedAt": null,
+        "stock": [
+          8,
+          7
+        ],
+        "order_status": "COMPLETED",
+        "restock_status": null
+      },
+      "actual": {
+        "AuditCount": 6,
+        "MovementCount": 6,
+        "Reservations": 2,
+        "AwardCount": 1,
+        "Points": 84,
+        "Items": 2,
+        "Payments": 1,
+        "RestockLines": 0,
+        "RestockQuantity": null,
+        "CompletedAt": "2026-11-28 12:33:56",
+        "ReceivedAt": null,
+        "stock": [
+          8,
+          7
+        ],
+        "order_status": "COMPLETED",
+        "restock_status": null
+      }
+    },
+    "W11 repeated status UPDATE rejected": {
+      "native": 57204,
+      "message": "[42000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Completed order cannot be changed or completed again (57204) (SQLExecDirectW)"
+    },
+    "W11 completion trigger rejects invalid paid order": {
+      "native": 57204,
+      "message": "[42000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Order completion requires matching items, payment and consumed inventory (57204) (SQLExecDirectW)"
+    },
+    "W12 order input rejections": [
+      {
+        "native": 57205,
+        "message": "[42000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Order not found (57205) (SQLExecDirectW)"
+      },
+      {
+        "native": 57204,
+        "message": "[42000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Order detail and subtotal do not agree (57204) (SQLExecDirectW)"
+      },
+      {
+        "native": 57304,
+        "message": "[42000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Insufficient available stock for order (57304) (SQLExecDirectW)"
+      }
+    ],
+    "W12 restock mid-write failure": {
+      "native": 57309,
+      "message": "[42000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Simulated failure after stock write, before receipt (57309) (SQLExecDirectW)"
+    },
+    "W12 failed receipt leaves document, lines, audit and stock unchanged": {
+      "expected": {
+        "AuditCount": 8,
+        "MovementCount": 8,
+        "Reservations": 0,
+        "AwardCount": 0,
+        "Points": 84,
+        "Items": 0,
+        "Payments": 0,
+        "RestockLines": 2,
+        "RestockQuantity": "7.000",
+        "CompletedAt": null,
+        "ReceivedAt": null,
+        "stock": [
+          10,
+          8
+        ],
+        "order_status": null,
+        "restock_status": "PENDING"
+      },
+      "actual": {
+        "AuditCount": 8,
+        "MovementCount": 8,
+        "Reservations": 0,
+        "AwardCount": 0,
+        "Points": 84,
+        "Items": 0,
+        "Payments": 0,
+        "RestockLines": 2,
+        "RestockQuantity": "7.000",
+        "CompletedAt": null,
+        "ReceivedAt": null,
+        "stock": [
+          10,
+          8
+        ],
+        "order_status": null,
+        "restock_status": "PENDING"
+      }
+    },
+    "W12 receipt commit stock and status": {
+      "expected": [
+        [
+          15,
+          10
+        ],
+        "RECEIVED",
+        2,
+        2
+      ],
+      "actual": [
+        [
+          15,
+          10
+        ],
+        "RECEIVED",
+        2,
+        2
+      ]
+    },
+    "W12 restock initial, call and committed": {
+      "doc": 1,
+      "before": {
+        "AuditCount": 8,
+        "MovementCount": 8,
+        "Reservations": 0,
+        "AwardCount": 0,
+        "Points": 84,
+        "Items": 0,
+        "Payments": 0,
+        "RestockLines": 2,
+        "RestockQuantity": "7.000",
+        "CompletedAt": null,
+        "ReceivedAt": null,
+        "stock": [
+          10,
+          8
+        ],
+        "order_status": null,
+        "restock_status": "PENDING"
+      },
+      "call": [
+        [
+          {
+            "RestockID": 1,
+            "Status": "RECEIVED",
+            "Changed": true
+          }
+        ]
+      ],
+      "after": {
+        "AuditCount": 10,
+        "MovementCount": 10,
+        "Reservations": 0,
+        "AwardCount": 0,
+        "Points": 84,
+        "Items": 0,
+        "Payments": 0,
+        "RestockLines": 2,
+        "RestockQuantity": "7.000",
+        "CompletedAt": null,
+        "ReceivedAt": "2026-11-28 12:33:56",
+        "stock": [
+          15,
+          10
+        ],
+        "order_status": null,
+        "restock_status": "RECEIVED"
+      }
+    },
+    "W12 repeated receipt reports unchanged": {
+      "expected": false,
+      "actual": false
+    },
+    "W12 repeated receipt has no repeated writes": {
+      "expected": {
+        "AuditCount": 10,
+        "MovementCount": 10,
+        "Reservations": 0,
+        "AwardCount": 0,
+        "Points": 84,
+        "Items": 0,
+        "Payments": 0,
+        "RestockLines": 2,
+        "RestockQuantity": "7.000",
+        "CompletedAt": null,
+        "ReceivedAt": "2026-11-28 12:33:56",
+        "stock": [
+          15,
+          10
+        ],
+        "order_status": null,
+        "restock_status": "RECEIVED"
+      },
+      "actual": {
+        "AuditCount": 10,
+        "MovementCount": 10,
+        "Reservations": 0,
+        "AwardCount": 0,
+        "Points": 84,
+        "Items": 0,
+        "Payments": 0,
+        "RestockLines": 2,
+        "RestockQuantity": "7.000",
+        "CompletedAt": null,
+        "ReceivedAt": "2026-11-28 12:33:56",
+        "stock": [
+          15,
+          10
+        ],
+        "order_status": null,
+        "restock_status": "RECEIVED"
+      }
+    },
+    "W12 nonpositive restock invalid": {
+      "native": 57302,
+      "message": "[42000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Provide distinct stock ingredients and positive quantities (57302) (SQLExecDirectW)"
+    },
+    "W12 restock JSON must be an array": {
+      "native": 57302,
+      "message": "[42000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Active employee, note and restock lines required (57302) (SQLExecDirectW)"
+    },
+    "W13 two distinct SPIDs": {
+      "expected": true,
+      "actual": true
+    },
+    "W13 environment": {
+      "ProductVersion": "16.0.1000.6",
+      "RCSI": 0,
+      "A": 58,
+      "B": 59,
+      "observer": 56
+    },
+    "W13 executed steps": [
+      {
+        "script": "lock_A",
+        "step": "A1",
+        "parameters": {
+          "order": 10
+        },
+        "started_at": "2026-11-28T12:33:55.656",
+        "ended_at": "2026-11-28T12:33:55.658"
+      },
+      {
+        "script": "lock_B",
+        "step": "B1",
+        "parameters": {
+          "doc": 2
+        },
+        "started_at": "2026-11-28T12:33:55.659",
+        "ended_at": "2026-11-28T12:33:55.739"
+      },
+      {
+        "script": "lock_A",
+        "step": "A2",
+        "parameters": {},
+        "started_at": "2026-11-28T12:33:55.738",
+        "ended_at": "2026-11-28T12:33:55.739"
+      },
+      {
+        "script": "lock_A",
+        "step": "A1",
+        "parameters": {
+          "order": 11
+        },
+        "started_at": "2026-11-28T12:33:55.744",
+        "ended_at": "2026-11-28T12:33:55.745"
+      },
+      {
+        "script": "lock_B",
+        "step": "B1",
+        "parameters": {
+          "doc": 3
+        },
+        "started_at": "2026-11-28T12:33:55.745",
+        "ended_at": "2026-11-28T12:33:55.931"
+      },
+      {
+        "script": "lock_A",
+        "step": "A3",
+        "parameters": {},
+        "started_at": "2026-11-28T12:33:55.930",
+        "ended_at": "2026-11-28T12:33:55.930"
+      },
+      {
+        "script": "isolation_A",
+        "step": "A1",
+        "parameters": {
+          "doc": 4
+        },
+        "started_at": "2026-11-28T12:33:55.934",
+        "ended_at": "2026-11-28T12:33:55.935"
+      },
+      {
+        "script": "isolation_B",
+        "step": "B1",
+        "parameters": {},
+        "started_at": "2026-11-28T12:33:55.935",
+        "ended_at": "2026-11-28T12:33:55.937"
+      },
+      {
+        "script": "isolation_A",
+        "step": "A2",
+        "parameters": {},
+        "started_at": "2026-11-28T12:33:55.937",
+        "ended_at": "2026-11-28T12:33:55.937"
+      },
+      {
+        "script": "isolation_A",
+        "step": "A1",
+        "parameters": {
+          "doc": 5
+        },
+        "started_at": "2026-11-28T12:33:55.938",
+        "ended_at": "2026-11-28T12:33:55.939"
+      },
+      {
+        "script": "isolation_B",
+        "step": "B2",
+        "parameters": {},
+        "started_at": "2026-11-28T12:33:55.940",
+        "ended_at": "2026-11-28T12:33:56.124"
+      },
+      {
+        "script": "isolation_A",
+        "step": "A2",
+        "parameters": {},
+        "started_at": "2026-11-28T12:33:56.123",
+        "ended_at": "2026-11-28T12:33:56.124"
+      },
+      {
+        "script": "repeat_A",
+        "step": "A1",
+        "parameters": {},
+        "started_at": "2026-11-28T12:33:56.125",
+        "ended_at": "2026-11-28T12:33:56.126"
+      },
+      {
+        "script": "lock_B",
+        "step": "B1",
+        "parameters": {
+          "doc": 6
+        },
+        "started_at": "2026-11-28T12:33:56.127",
+        "ended_at": "2026-11-28T12:33:56.128"
+      },
+      {
+        "script": "repeat_A",
+        "step": "A2",
+        "parameters": {},
+        "started_at": "2026-11-28T12:33:56.128",
+        "ended_at": "2026-11-28T12:33:56.128"
+      },
+      {
+        "script": "repeat_A",
+        "step": "A3",
+        "parameters": {},
+        "started_at": "2026-11-28T12:33:56.129",
+        "ended_at": "2026-11-28T12:33:56.129"
+      },
+      {
+        "script": "repeat_A",
+        "step": "A4",
+        "parameters": {},
+        "started_at": "2026-11-28T12:33:56.131",
+        "ended_at": "2026-11-28T12:33:56.131"
+      },
+      {
+        "script": "lock_B",
+        "step": "B1",
+        "parameters": {
+          "doc": 7
+        },
+        "started_at": "2026-11-28T12:33:56.133",
+        "ended_at": "2026-11-28T12:33:56.316"
+      },
+      {
+        "script": "repeat_A",
+        "step": "A2",
+        "parameters": {},
+        "started_at": "2026-11-28T12:33:56.314",
+        "ended_at": "2026-11-28T12:33:56.315"
+      },
+      {
+        "script": "repeat_A",
+        "step": "A3",
+        "parameters": {},
+        "started_at": "2026-11-28T12:33:56.315",
+        "ended_at": "2026-11-28T12:33:56.316"
+      },
+      {
+        "script": "deadlock_A",
+        "step": "A1",
+        "parameters": {},
+        "started_at": "2026-11-28T12:33:56.322",
+        "ended_at": "2026-11-28T12:33:56.324"
+      },
+      {
+        "script": "deadlock_B",
+        "step": "B1",
+        "parameters": {},
+        "started_at": "2026-11-28T12:33:56.325",
+        "ended_at": "2026-11-28T12:33:56.325"
+      },
+      {
+        "script": "deadlock_A",
+        "step": "A2",
+        "parameters": {},
+        "started_at": "2026-11-28T12:33:56.326",
+        "ended_at": "2026-11-28T12:33:56.831"
+      },
+      {
+        "script": "deadlock_B",
+        "step": "B2",
+        "parameters": {},
+        "started_at": "2026-11-28T12:33:56.510",
+        "ended_at": "2026-11-28T12:33:56.831"
+      },
+      {
+        "script": "deadlock_A",
+        "step": "A3",
+        "parameters": {},
+        "started_at": "2026-11-28T12:33:56.832",
+        "ended_at": "2026-11-28T12:33:56.832"
+      },
+      {
+        "script": "ordered_A",
+        "step": "A1",
+        "parameters": {
+          "order": 12
+        },
+        "started_at": "2026-11-28T12:33:56.845",
+        "ended_at": "2026-11-28T12:33:56.847"
+      },
+      {
+        "script": "ordered_B",
+        "step": "B1",
+        "parameters": {
+          "doc": 8
+        },
+        "started_at": "2026-11-28T12:33:56.848",
+        "ended_at": "2026-11-28T12:33:57.036"
+      },
+      {
+        "script": "ordered_A",
+        "step": "A2",
+        "parameters": {},
+        "started_at": "2026-11-28T12:33:57.034",
+        "ended_at": "2026-11-28T12:33:57.035"
+      },
+      {
+        "script": "race_A",
+        "step": "A1",
+        "parameters": {
+          "order": 13
+        },
+        "started_at": "2026-11-28T12:33:57.047",
+        "ended_at": "2026-11-28T12:33:57.049"
+      },
+      {
+        "script": "race_B",
+        "step": "B1",
+        "parameters": {
+          "order": 14
+        },
+        "started_at": "2026-11-28T12:33:57.047",
+        "ended_at": "2026-11-28T12:33:57.050"
+      },
+      {
+        "script": "cleanup",
+        "step": "C1",
+        "parameters": {},
+        "started_at": "2026-11-28T12:33:57.058",
+        "ended_at": "2026-11-28T12:33:57.058"
+      },
+      {
+        "script": "cleanup",
+        "step": "C1",
+        "parameters": {},
+        "started_at": "2026-11-28T12:33:57.059",
+        "ended_at": "2026-11-28T12:33:57.060"
+      }
+    ],
+    "W13 lock wait A2": {
+      "step": "B1 waits on order P",
+      "requests": [
+        {
+          "session_id": 59,
+          "blocking_session_id": 58,
+          "wait_type": "LCK_M_S",
+          "wait_time": 14,
+          "wait_resource": "KEY: 38:72057594046054400 (d08358b1108f)"
+        }
+      ],
+      "locks": [
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(d08358b1108f)",
+          "request_mode": "X",
+          "request_status": "GRANT",
+          "TableName": "Stock"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(d08358b1108f)",
+          "request_mode": "X",
+          "request_status": "GRANT",
+          "TableName": "SalesOrder"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(5d937923d5a3)",
+          "request_mode": "X",
+          "request_status": "GRANT",
+          "TableName": "StockAudit"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(0dc41cc9c987)",
+          "request_mode": "RangeS-S",
+          "request_status": "GRANT",
+          "TableName": "Recipe"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(adb6ffb04dbe)",
+          "request_mode": "RangeS-S",
+          "request_status": "GRANT",
+          "TableName": "Recipe"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(adb6ffb04dbe)",
+          "request_mode": "X",
+          "request_status": "GRANT",
+          "TableName": "StockReservation"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(c85bef024756)",
+          "request_mode": "X",
+          "request_status": "GRANT",
+          "TableName": "StockReservation"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(138d582e8a67)",
+          "request_mode": "X",
+          "request_status": "GRANT",
+          "TableName": "StockMovement"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "StockReservation"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "Stock"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "StockMovement"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "SalesOrder"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IS",
+          "request_status": "GRANT",
+          "TableName": "Recipe"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "StockAudit"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "PAGE",
+          "resource_description": "1:464",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "Stock"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "PAGE",
+          "resource_description": "1:472",
+          "request_mode": "IS",
+          "request_status": "GRANT",
+          "TableName": "Recipe"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "PAGE",
+          "resource_description": "1:600",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "SalesOrder"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "PAGE",
+          "resource_description": "1:728",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "StockMovement"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "PAGE",
+          "resource_description": "1:736",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "StockReservation"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "PAGE",
+          "resource_description": "1:744",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "StockReservation"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "PAGE",
+          "resource_description": "1:984",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "StockAudit"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "KEY",
+          "resource_description": "(58660a9f7cef)",
+          "request_mode": "RangeS-S",
+          "request_status": "GRANT",
+          "TableName": "RestockLine"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "KEY",
+          "resource_description": "(61a06abd401c)",
+          "request_mode": "U",
+          "request_status": "GRANT",
+          "TableName": "Restock"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IS",
+          "request_status": "GRANT",
+          "TableName": "Stock"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IS",
+          "request_status": "GRANT",
+          "TableName": "RestockLine"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "Restock"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "PAGE",
+          "resource_description": "1:9144",
+          "request_mode": "IU",
+          "request_status": "GRANT",
+          "TableName": "Restock"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "PAGE",
+          "resource_description": "1:464",
+          "request_mode": "IS",
+          "request_status": "GRANT",
+          "TableName": "Stock"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "PAGE",
+          "resource_description": "1:1056",
+          "request_mode": "IS",
+          "request_status": "GRANT",
+          "TableName": "RestockLine"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "KEY",
+          "resource_description": "(d08358b1108f)",
+          "request_mode": "S",
+          "request_status": "WAIT",
+          "TableName": "Stock"
+        }
+      ]
+    },
+    "W13 wait and release A2": {
+      "expected": [
+        13,
+        "COMPLETED",
+        "RECEIVED"
+      ],
+      "actual": [
+        13,
+        "COMPLETED",
+        "RECEIVED"
+      ]
+    },
+    "W13 released A2 result": [
+      [
+        {
+          "RestockID": 2,
+          "Status": "RECEIVED",
+          "Changed": true
+        }
+      ]
+    ],
+    "W13 lock wait A3": {
+      "step": "B1 waits on order P",
+      "requests": [
+        {
+          "session_id": 59,
+          "blocking_session_id": 58,
+          "wait_type": "LCK_M_S",
+          "wait_time": 114,
+          "wait_resource": "KEY: 38:72057594046054400 (d08358b1108f)"
+        }
+      ],
+      "locks": [
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(415dea877bb0)",
+          "request_mode": "X",
+          "request_status": "GRANT",
+          "TableName": "StockReservation"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(d08358b1108f)",
+          "request_mode": "X",
+          "request_status": "GRANT",
+          "TableName": "Stock"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(8bb54241d9ea)",
+          "request_mode": "X",
+          "request_status": "GRANT",
+          "TableName": "StockAudit"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(29cf3326f583)",
+          "request_mode": "X",
+          "request_status": "GRANT",
+          "TableName": "SalesOrder"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(0dc41cc9c987)",
+          "request_mode": "RangeS-S",
+          "request_status": "GRANT",
+          "TableName": "Recipe"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(f488775e2c8b)",
+          "request_mode": "X",
+          "request_status": "GRANT",
+          "TableName": "StockReservation"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(adb6ffb04dbe)",
+          "request_mode": "RangeS-S",
+          "request_status": "GRANT",
+          "TableName": "Recipe"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(9a8b5dabb681)",
+          "request_mode": "X",
+          "request_status": "GRANT",
+          "TableName": "StockMovement"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "Stock"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "StockMovement"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "StockReservation"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "StockAudit"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "SalesOrder"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IS",
+          "request_status": "GRANT",
+          "TableName": "Recipe"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "PAGE",
+          "resource_description": "1:984",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "StockAudit"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "PAGE",
+          "resource_description": "1:464",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "Stock"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "PAGE",
+          "resource_description": "1:472",
+          "request_mode": "IS",
+          "request_status": "GRANT",
+          "TableName": "Recipe"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "PAGE",
+          "resource_description": "1:600",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "SalesOrder"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "PAGE",
+          "resource_description": "1:728",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "StockMovement"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "PAGE",
+          "resource_description": "1:736",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "StockReservation"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "PAGE",
+          "resource_description": "1:744",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "StockReservation"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "KEY",
+          "resource_description": "(98ec012aa510)",
+          "request_mode": "U",
+          "request_status": "GRANT",
+          "TableName": "Restock"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "KEY",
+          "resource_description": "(015882711dda)",
+          "request_mode": "RangeS-S",
+          "request_status": "GRANT",
+          "TableName": "RestockLine"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IS",
+          "request_status": "GRANT",
+          "TableName": "Stock"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IS",
+          "request_status": "GRANT",
+          "TableName": "RestockLine"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "Restock"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "PAGE",
+          "resource_description": "1:464",
+          "request_mode": "IS",
+          "request_status": "GRANT",
+          "TableName": "Stock"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "PAGE",
+          "resource_description": "1:1056",
+          "request_mode": "IS",
+          "request_status": "GRANT",
+          "TableName": "RestockLine"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "PAGE",
+          "resource_description": "1:9144",
+          "request_mode": "IU",
+          "request_status": "GRANT",
+          "TableName": "Restock"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "KEY",
+          "resource_description": "(d08358b1108f)",
+          "request_mode": "S",
+          "request_status": "WAIT",
+          "TableName": "Stock"
+        }
+      ]
+    },
+    "W13 wait and release A3": {
+      "expected": [
+        15,
+        "READY",
+        "RECEIVED"
+      ],
+      "actual": [
+        15,
+        "READY",
+        "RECEIVED"
+      ]
+    },
+    "W13 released A3 result": [
+      [
+        {
+          "RestockID": 3,
+          "Status": "RECEIVED",
+          "Changed": true
+        }
+      ]
+    ],
+    "W13 dirty read before rollback then restored": {
+      "expected": [
+        15,
+        10
+      ],
+      "actual": [
+        15,
+        10
+      ]
+    },
+    "W13 read committed lock wait": {
+      "step": "B2 READ COMMITTED + READCOMMITTEDLOCK on P",
+      "requests": [
+        {
+          "session_id": 59,
+          "blocking_session_id": 58,
+          "wait_type": "LCK_M_S",
+          "wait_time": 111,
+          "wait_resource": "KEY: 38:72057594046054400 (d08358b1108f)"
+        }
+      ],
+      "locks": [
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(ffffffffffff)",
+          "request_mode": "RangeS-S",
+          "request_status": "GRANT",
+          "TableName": "RestockLine"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(d08358b1108f)",
+          "request_mode": "X",
+          "request_status": "GRANT",
+          "TableName": "Stock"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(59855d342c69)",
+          "request_mode": "X",
+          "request_status": "GRANT",
+          "TableName": "Restock"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(429a44ad1e48)",
+          "request_mode": "X",
+          "request_status": "GRANT",
+          "TableName": "StockMovement"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(3c3c2120b3cc)",
+          "request_mode": "RangeS-S",
+          "request_status": "GRANT",
+          "TableName": "RestockLine"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(f2bd8f591ddb)",
+          "request_mode": "X",
+          "request_status": "GRANT",
+          "TableName": "StockAudit"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "StockMovement"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "StockAudit"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IS",
+          "request_status": "GRANT",
+          "TableName": "RestockLine"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "Restock"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "Stock"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "PAGE",
+          "resource_description": "1:9144",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "Restock"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "PAGE",
+          "resource_description": "1:464",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "Stock"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "PAGE",
+          "resource_description": "1:728",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "StockMovement"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "PAGE",
+          "resource_description": "1:984",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "StockAudit"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "PAGE",
+          "resource_description": "1:1056",
+          "request_mode": "IS",
+          "request_status": "GRANT",
+          "TableName": "RestockLine"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IS",
+          "request_status": "GRANT",
+          "TableName": "Stock"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "PAGE",
+          "resource_description": "1:464",
+          "request_mode": "IS",
+          "request_status": "GRANT",
+          "TableName": "Stock"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "KEY",
+          "resource_description": "(d08358b1108f)",
+          "request_mode": "S",
+          "request_status": "WAIT",
+          "TableName": "Stock"
+        }
+      ]
+    },
+    "W13 read committed sees persisted stock": {
+      "expected": 10,
+      "actual": 10
+    },
+    "W13 nonrepeatable read READ COMMITTED": {
+      "expected": [
+        10,
+        15
+      ],
+      "actual": [
+        10,
+        15
+      ]
+    },
+    "W13 repeatable read lock wait": {
+      "step": "B1 waits on P read lock",
+      "requests": [
+        {
+          "session_id": 59,
+          "blocking_session_id": 58,
+          "wait_type": "LCK_M_X",
+          "wait_time": 109,
+          "wait_resource": "KEY: 38:72057594046054400 (d08358b1108f)"
+        }
+      ],
+      "locks": [
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(d08358b1108f)",
+          "request_mode": "S",
+          "request_status": "GRANT",
+          "TableName": "Stock"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IS",
+          "request_status": "GRANT",
+          "TableName": "Stock"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "PAGE",
+          "resource_description": "1:464",
+          "request_mode": "IS",
+          "request_status": "GRANT",
+          "TableName": "Stock"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "KEY",
+          "resource_description": "(d08358b1108f)",
+          "request_mode": "X",
+          "request_status": "CONVERT",
+          "TableName": "Stock"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "KEY",
+          "resource_description": "(40fd182c0dd9)",
+          "request_mode": "U",
+          "request_status": "GRANT",
+          "TableName": "Restock"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "KEY",
+          "resource_description": "(8e4031fd70a6)",
+          "request_mode": "RangeS-S",
+          "request_status": "GRANT",
+          "TableName": "RestockLine"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "KEY",
+          "resource_description": "(d08358b1108f)",
+          "request_mode": "U",
+          "request_status": "GRANT",
+          "TableName": "Stock"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IS",
+          "request_status": "GRANT",
+          "TableName": "RestockLine"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "Restock"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "Stock"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "PAGE",
+          "resource_description": "1:464",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "Stock"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "PAGE",
+          "resource_description": "1:1056",
+          "request_mode": "IS",
+          "request_status": "GRANT",
+          "TableName": "RestockLine"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "PAGE",
+          "resource_description": "1:9144",
+          "request_mode": "IU",
+          "request_status": "GRANT",
+          "TableName": "Restock"
+        }
+      ]
+    },
+    "W13 repeatable read and released B": {
+      "expected": [
+        10,
+        10,
+        15
+      ],
+      "actual": [
+        10,
+        10,
+        15
+      ]
+    },
+    "W13 deadlock first edge": {
+      "step": "A holds P and waits on Q held by B",
+      "requests": [
+        {
+          "session_id": 58,
+          "blocking_session_id": 59,
+          "wait_type": "LCK_M_X",
+          "wait_time": 111,
+          "wait_resource": "KEY: 38:72057594046054400 (29cf3326f583)"
+        }
+      ],
+      "locks": [
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(d08358b1108f)",
+          "request_mode": "X",
+          "request_status": "GRANT",
+          "TableName": "Stock"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(249bb43b1192)",
+          "request_mode": "X",
+          "request_status": "GRANT",
+          "TableName": "StockAudit"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "Stock"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "Sch-S",
+          "request_status": "GRANT",
+          "TableName": "ActorID"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IS",
+          "request_status": "GRANT",
+          "TableName": "AccessTicket"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "StockAudit"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IS",
+          "request_status": "GRANT",
+          "TableName": "AppAccount"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IS",
+          "request_status": "GRANT",
+          "TableName": "Employee"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "PAGE",
+          "resource_description": "1:464",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "Stock"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "PAGE",
+          "resource_description": "1:984",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "StockAudit"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(29cf3326f583)",
+          "request_mode": "X",
+          "request_status": "WAIT",
+          "TableName": "Stock"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "KEY",
+          "resource_description": "(b5116aabefe0)",
+          "request_mode": "X",
+          "request_status": "GRANT",
+          "TableName": "StockAudit"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "KEY",
+          "resource_description": "(29cf3326f583)",
+          "request_mode": "X",
+          "request_status": "GRANT",
+          "TableName": "Stock"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "StockAudit"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "Stock"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "PAGE",
+          "resource_description": "1:464",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "Stock"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "PAGE",
+          "resource_description": "1:984",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "StockAudit"
+        }
+      ]
+    },
+    "W13 deadlock victim": {
+      "A": 58,
+      "B": 59,
+      "victim": 59,
+      "native": 1205,
+      "message": "[40001] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]事务(进程 ID 59)与另一个进程被死锁在 锁 资源上，并且已被选作死锁牺牲品。请重新运行该事务。 (1205) (SQLExecDirectW)",
+      "cycle": "A owns Stock(P), wants Stock(Q); B owns Stock(Q), wants Stock(P)"
+    },
+    "W13 victim rollback (B +7 removed from Q), surviving writes": {
+      "expected": [
+        [
+          11,
+          9
+        ],
+        2,
+        0
+      ],
+      "actual": [
+        [
+          11,
+          9
+        ],
+        2,
+        0
+      ]
+    },
+    "W13 ordered business lock wait": {
+      "step": "Both business cursors use IngredientID ASC; B waits on P",
+      "requests": [
+        {
+          "session_id": 59,
+          "blocking_session_id": 58,
+          "wait_type": "LCK_M_S",
+          "wait_time": 112,
+          "wait_resource": "KEY: 38:72057594046054400 (d08358b1108f)"
+        }
+      ],
+      "locks": [
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(ffffffffffff)",
+          "request_mode": "RangeS-S",
+          "request_status": "GRANT",
+          "TableName": "Recipe"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(d08358b1108f)",
+          "request_mode": "S",
+          "request_status": "GRANT",
+          "TableName": "Product"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(d08358b1108f)",
+          "request_mode": "X",
+          "request_status": "GRANT",
+          "TableName": "Stock"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(8194443284a0)",
+          "request_mode": "S",
+          "request_status": "GRANT",
+          "TableName": "Employee"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(5825af9f5a00)",
+          "request_mode": "X",
+          "request_status": "GRANT",
+          "TableName": "StockReservation"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(b81181109ebc)",
+          "request_mode": "X",
+          "request_status": "GRANT",
+          "TableName": "StockReservation"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(29cf3326f583)",
+          "request_mode": "S",
+          "request_status": "GRANT",
+          "TableName": "Product"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(29cf3326f583)",
+          "request_mode": "X",
+          "request_status": "GRANT",
+          "TableName": "Stock"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(11ea04af99f6)",
+          "request_mode": "S",
+          "request_status": "GRANT",
+          "TableName": "Payment"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(11ea04af99f6)",
+          "request_mode": "X",
+          "request_status": "GRANT",
+          "TableName": "SalesOrder"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(11ea04af99f6)",
+          "request_mode": "S",
+          "request_status": "GRANT",
+          "TableName": "OrderContext"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(0dc41cc9c987)",
+          "request_mode": "RangeS-S",
+          "request_status": "GRANT",
+          "TableName": "Recipe"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(3a09d927829c)",
+          "request_mode": "X",
+          "request_status": "GRANT",
+          "TableName": "StockAudit"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(21f16eedb33b)",
+          "request_mode": "S",
+          "request_status": "GRANT",
+          "TableName": "OrderItem"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(699e377606a4)",
+          "request_mode": "X",
+          "request_status": "GRANT",
+          "TableName": "StockReservation"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(adb6ffb04dbe)",
+          "request_mode": "RangeS-S",
+          "request_status": "GRANT",
+          "TableName": "Recipe"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(c1c540627787)",
+          "request_mode": "S",
+          "request_status": "GRANT",
+          "TableName": "OrderItem"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(633751c9e3a9)",
+          "request_mode": "X",
+          "request_status": "GRANT",
+          "TableName": "StockAudit"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(ab3b33cc1933)",
+          "request_mode": "X",
+          "request_status": "GRANT",
+          "TableName": "StockMovement"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(90d25ce1e3a8)",
+          "request_mode": "X",
+          "request_status": "GRANT",
+          "TableName": "StockReservation"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "KEY",
+          "resource_description": "(5277585bfc3f)",
+          "request_mode": "X",
+          "request_status": "GRANT",
+          "TableName": "StockMovement"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "StockMovement"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IS",
+          "request_status": "GRANT",
+          "TableName": "OrderItem"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "Sch-S",
+          "request_status": "GRANT",
+          "TableName": "ActorID"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IS",
+          "request_status": "GRANT",
+          "TableName": "AccessTicket"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IS",
+          "request_status": "GRANT",
+          "TableName": "Payment"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IS",
+          "request_status": "GRANT",
+          "TableName": "Product"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "StockAudit"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IS",
+          "request_status": "GRANT",
+          "TableName": "AppAccount"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "Stock"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "StockReservation"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "Sch-S",
+          "request_status": "GRANT",
+          "TableName": "SeqStockMovement"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "SalesOrder"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IS",
+          "request_status": "GRANT",
+          "TableName": "Employee"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IS",
+          "request_status": "GRANT",
+          "TableName": "Recipe"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IS",
+          "request_status": "GRANT",
+          "TableName": "OrderContext"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "Sch-S",
+          "request_status": "GRANT",
+          "TableName": "SeqStockReservation"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "PAGE",
+          "resource_description": "1:464",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "Stock"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "PAGE",
+          "resource_description": "1:472",
+          "request_mode": "IS",
+          "request_status": "GRANT",
+          "TableName": "Recipe"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "PAGE",
+          "resource_description": "1:488",
+          "request_mode": "IS",
+          "request_status": "GRANT",
+          "TableName": "Employee"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "PAGE",
+          "resource_description": "1:600",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "SalesOrder"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "PAGE",
+          "resource_description": "1:624",
+          "request_mode": "IS",
+          "request_status": "GRANT",
+          "TableName": "OrderItem"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "PAGE",
+          "resource_description": "1:640",
+          "request_mode": "IS",
+          "request_status": "GRANT",
+          "TableName": "Payment"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "PAGE",
+          "resource_description": "1:656",
+          "request_mode": "IS",
+          "request_status": "GRANT",
+          "TableName": "Payment"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "PAGE",
+          "resource_description": "1:728",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "StockMovement"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "PAGE",
+          "resource_description": "1:736",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "StockReservation"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "PAGE",
+          "resource_description": "1:744",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "StockReservation"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "PAGE",
+          "resource_description": "1:984",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "StockAudit"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "PAGE",
+          "resource_description": "1:1040",
+          "request_mode": "IS",
+          "request_status": "GRANT",
+          "TableName": "OrderContext"
+        },
+        {
+          "request_session_id": 58,
+          "resource_type": "PAGE",
+          "resource_description": "1:376",
+          "request_mode": "IS",
+          "request_status": "GRANT",
+          "TableName": "Product"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "KEY",
+          "resource_description": "(c9fb1da9313f)",
+          "request_mode": "U",
+          "request_status": "GRANT",
+          "TableName": "Restock"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "KEY",
+          "resource_description": "(1fcaef6d8ed4)",
+          "request_mode": "RangeS-S",
+          "request_status": "GRANT",
+          "TableName": "RestockLine"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IS",
+          "request_status": "GRANT",
+          "TableName": "Stock"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IS",
+          "request_status": "GRANT",
+          "TableName": "RestockLine"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "OBJECT",
+          "resource_description": "",
+          "request_mode": "IX",
+          "request_status": "GRANT",
+          "TableName": "Restock"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "PAGE",
+          "resource_description": "1:9144",
+          "request_mode": "IU",
+          "request_status": "GRANT",
+          "TableName": "Restock"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "PAGE",
+          "resource_description": "1:464",
+          "request_mode": "IS",
+          "request_status": "GRANT",
+          "TableName": "Stock"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "PAGE",
+          "resource_description": "1:1056",
+          "request_mode": "IS",
+          "request_status": "GRANT",
+          "TableName": "RestockLine"
+        },
+        {
+          "request_session_id": 59,
+          "resource_type": "KEY",
+          "resource_description": "(d08358b1108f)",
+          "request_mode": "S",
+          "request_status": "WAIT",
+          "TableName": "Stock"
+        }
+      ]
+    },
+    "W13 ordered transactions both commit": {
+      "expected": [
+        [
+          13,
+          9
+        ],
+        "COMPLETED",
+        "RECEIVED"
+      ],
+      "actual": [
+        [
+          13,
+          9
+        ],
+        "COMPLETED",
+        "RECEIVED"
+      ]
+    },
+    "W13 competing orders on P": [
+      {
+        "order": 13,
+        "result": "COMPLETED"
+      },
+      {
+        "order": 14,
+        "result": "INSUFFICIENT_STOCK",
+        "native": 57304
+      }
+    ],
+    "W13 competing orders do not oversell": {
+      "expected": [
+        [
+          4,
+          8
+        ],
+        [
+          "COMPLETED",
+          "READY"
+        ],
+        1
+      ],
+      "actual": [
+        [
+          4,
+          8
+        ],
+        [
+          "COMPLETED",
+          "READY"
+        ],
+        1
+      ]
+    },
+    "W13 all business stock reconciles with movements": {
+      "expected": 0,
+      "actual": 0
+    },
+    "W13 both sessions closed all transactions": {
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ]
+    }
+  }
+}

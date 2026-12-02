@@ -1,22 +1,24 @@
-"""Exercise actual independent role connections, including autocommit callers."""
+"""Exercise the restricted database identities, including autocommit callers."""
 from contextlib import contextmanager
 from uuid import uuid4
 import pyodbc
 import pytest
 from conftest import signin, send, create, pay, fulfill
-from tea_shop.db import OPTIONS
+from tea_shop.db import OPTIONS, base_connection
 from tea_shop.stock_sql import RETIRED
 
 
 @contextmanager
 def connection(app, db, role, account):
-    if app.config['DEV_IMPERSONATE']:
-        pytest.skip('Independent-connection regression requires the standard test mode')
     ticket=uuid4().hex+uuid4().hex
     db.execute('EXEC app.issue_ticket ?,?',account,ticket)
-    conn=pyodbc.connect(app.config['CONNECTIONS'][role],autocommit=True)
+    impersonate=app.config['DEV_IMPERSONATE']
+    connection_string=base_connection(app.config['TEST_DATABASE']) if impersonate else app.config['CONNECTIONS'][role]
+    conn=pyodbc.connect(connection_string,autocommit=True)
     try:
         conn.execute(OPTIONS)
+        if impersonate:
+            conn.execute("EXECUTE AS USER='tea_app_"+role+"'")
         conn.execute("EXEC sys.sp_set_session_context @key=N'tea_ticket',@value=?,@read_only=1",ticket)
         assert conn.execute('SELECT USER_NAME()').fetchval()=='tea_app_'+role
         yield conn

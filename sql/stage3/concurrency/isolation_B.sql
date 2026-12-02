@@ -1,0 +1,7 @@
+-- Dedicated lab database only. Replay one marked step at a time.
+-- STEP B1
+SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
+SELECT OnHand FROM dbo.Stock WHERE IngredientID={p};
+-- STEP B2
+SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+SELECT OnHand FROM dbo.Stock WITH(READCOMMITTEDLOCK) WHERE IngredientID={p};

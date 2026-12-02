@@ -1,0 +1,34 @@
+{
+  "database": "TeaShopTest_20261128_124222_38babe",
+  "completed_at": "2026-11-28T12:42:45.977156",
+  "scope": "isolated real SQL Server; all test databases retained",
+  "connection_mode": "restricted-impersonation",
+  "versions": {
+    "Flask": "3.1.2",
+    "pyodbc": "5.3.0",
+    "pytest": "8.4.2"
+  },
+  "source_sha256": {
+    "manage.py": "c1761e7af158ef0df32d79131440e4e6398fc98027a48db7aea3d289798dc1a2",
+    "serve.py": "03f81b1b188faa3a34ad54b9c6da09c98ca9f8650d459292fc9d01f5d17f1998",
+    "tea_shop\\__init__.py": "6b4e181bbd15a21caea3cf02bde4c464f36b8283ef0948400d72f2e46abaea75",
+    "tea_shop\\admin.py": "5d932f002095193353c5f0cef6c446227f84ea37b9d9d33790a248ca92115782",
+    "tea_shop\\database_errors.py": "d3b0093e2ccab43b408fe2cebc92b281349534a8c1e022e0260a3ef3c0fd8421",
+    "tea_shop\\db.py": "0441e25f47e8a3815f83b10821bc7835ba94583d80b1179439e499137b642756",
+    "tea_shop\\db_security.py": "7856d02b8ea1dbfb1735d2bd718a4f24b6f67ee77e6e6eb67007e44269a7c02b",
+    "tea_shop\\errors.py": "14c8d17d022a8934c35aea849d2b09a27160f8b14ad52fd7564b8de4e75dd046",
+    "tea_shop\\gateway.py": "8934377e74357624c6374493ddc0f48dd57033340cf9ec103b301c22eca5837c",
+    "tea_shop\\queries.py": "25c3d136592bfc23d2f0f6f5d2ec4fc845abc4793664822baf8ba8e0b26f925f",
+    "tea_shop\\repositories.py": "1b8dc8206bf592bd00772d8736958cc38b35cd2fa2047264b12198a2df7c859a",
+    "tea_shop\\routes.py": "1cd315d62aacc1c68cf66c46c8124fd87e79100907b9e2bc781368bcc8d164d7",
+    "tea_shop\\security.py": "53daa87b6f781cc95c00a98a685d5bfe9de056648e42271648e4ba73abaac1bf",
+    "tea_shop\\services.py": "85964408283b739b12d23247ee1112f0134bdab997fc88bfa4f7f1faaad0f13f",
+    "tea_shop\\stock_sql.py": "73da58b50c14f64e5fd7a3940b7887fecb6398dd344d7f688003e0e2a9a6add3",
+    "tests\\browser_flow.py": "6368ec56a844c0824ca1b6de52441b87d1273f60325f3f160252d893561b65a5",
+    "tests\\conftest.py": "33ad54982333afe2030d19ef29659eb5b69e668d2958f5b043257cc3526ad080",
+    "tests\\test_flows.py": "083b1f4ad96d557c88d652faa8ef25cef6fdeeaa426e30cb275c67e95ff59900",
+    "tests\\test_inventory_actions.py": "a48a7290a8c911d3eb92eb91e7246ad9a16ce404a15758f1b7d6d92a5c5003ed",
+    "tests\\test_stage3.py": "d9fb5246b7980c20a7e5f7386b324b7c49ad25c2bebb9f11fd593b9c27e8698b",
+    "tests\\test_v2.py": "c68e2f4e060e0a682684e6b41e9e6fc5ca8b863ebf690f29550c0ffdcbcfdede"
+  }
+}

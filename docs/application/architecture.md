@@ -4,8 +4,6 @@
 webapp/
   manage.py                  离线建库、升级、过程刷新、用户配置
   serve.py                   本机Waitress入口，禁用调试器
-  export_model.py            从实际数据库导出26表模型
-  export_samples.py          真实响应/脱敏日志样例
   tea_shop/
     __init__.py              配置、请求准备、统一响应/异常和日志
     routes.py                仅HTTP解析与业务调用，无连接和SQL

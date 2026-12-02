@@ -34,9 +34,15 @@ for name in ['04-conflict-rejected','05b-baseline-drift-rejected','07-rollback-r
     assert code in (run/(name+'.txt')).read_text(encoding='utf-8-sig')
 for a,b in [('v01-snapshot-before','v01-snapshot-after'),('v10-before-regression','v10-after-regression'),('v01-snapshot-before','copy-snapshot')]:
     assert (run/(a+'.txt')).read_bytes()==(run/(b+'.txt')).read_bytes(), f'Snapshot mismatch: {a}/{b}'
-assert hashlib.sha256((run/'v01-copy-only.bak').read_bytes()).hexdigest().upper()==m['backupSHA256']
+backup_hash_matches=None
+backup_link=''
+if m.get('backupSHA256'):
+    backup_hash_matches=hashlib.sha256((run/'v01-copy-only.bak').read_bytes()).hexdigest().upper()==m['backupSHA256']
+    assert backup_hash_matches, 'Exported backup hash mismatch'
+    backup_link=' / [v0.1备份](v01-copy-only.bak)'
 schema=run/'er-schema-check.json'
-er_status='已另存实际结构核对结果，两个版本均通过。' if schema.exists() else '可另运行check-er.py核对图形与实际结构。'
+er_evidence=('[ER/实际结构核对](er-schema-check.json) | 实际结构核对通过。' if schema.exists()
+             else 'ER/实际结构核对 | 可运行 check-er.py 核对图形与实际结构。')
 text=f'''# 第六周最终迁移与回归结果
 
 运行：`{run.name}`。状态：**PASSED**。开始：{m['startedAt']}；结束：{m['finishedAt']}（北京时间）。
@@ -49,7 +55,7 @@ text=f'''# 第六周最终迁移与回归结果
 | --- | --- |
 | [v01-test.txt](v01-test.txt) | 原v0.1测试通过，建立可信基线 |
 | [第五周清单迁移前审查](v01-week5-audit.txt) | 实际元数据及异常候选；无异常不是规则已强制 |
-| [备份与还原日志](01-backup-restore.txt) / [v0.1备份](v01-copy-only.bak) | COPY_ONLY、CHECKSUM、VERIFYONLY与真实RESTORE；还原副本签名等于原库 |
+| [备份与还原日志](01-backup-restore.txt){backup_link} | COPY_ONLY、CHECKSUM、VERIFYONLY与真实RESTORE；还原副本签名等于原库 |
 | [迁移前查询](02-baseline.txt) | 20关系和4业务视图的行数/哈希、订单明细、商品销量、库存实际值 |
 | [冲突拒绝](04-conflict-rejected.txt) | 56013：会员与券实例归属不一致，未创建新表 |
 | [基线漂移拒绝](05b-baseline-drift-rejected.txt) | 56020：禁用CHECK不符合第五周基线，拒绝迁移后恢复约束 |
@@ -57,10 +63,10 @@ text=f'''# 第六周最终迁移与回归结果
 | [正式迁移](09-migration.txt) | 事件表、数据复制、外码重接、归档与兼容视图全部提交 |
 | [逐项回归原始结果](10-regression.txt) | 每项Expected/Actual/Passed，共{count}项；末尾输出迁移后明细/销量/库存 |
 | [重复运行拒绝](11-repeat-rejected.txt) | 56011：成功迁移后不可再次迁移 |
-| [最终清单](manifest.json) | 时间、库名、状态、SQL源文件SHA-256及备份哈希 |
-| [ER/实际结构核对](er-schema-check.json) | {er_status} |
+| [最终清单](manifest.json) | 时间、库名、状态、SQL源文件SHA-256及备份位置 |
+| {er_evidence} |
 
-所有执行文件的`.sql`副本也保存在本目录，可检查实际运行的是哪个库。SQL Server服务端默认数据目录另留有原始COPY_ONLY备份；本目录`.bak`为同一文件的复制，哈希已核对。
+本目录保存执行时使用的 SQL。原始 COPY_ONLY 备份由 SQL Server 保存，导出的备份副本通过 SHA-256 核对。
 
 ## 迁移前后逐关系行数
 
@@ -97,8 +103,8 @@ PointExchangeEvent为1行，archive.PointExchange另保留1行旧证据，Member
 
 ## 其他运行记录
 
-archive/stage2/migration 中103219、103250为真实调试失败，103320、103435为中间版本通过，均保留，不用于证明最终版本成功。最终验收以本目录、对应源文件哈希和原始输出为准。脚本中的WRITE测试由AI工具执行，组员亲自复现情况应另记，不冒充人工验收。
+正式提交材料见[第二阶段验收](../../../../result/stage2/README.md)。本目录保存独立复跑证据。
 '''
 (run/'README.md').write_text(text,encoding='utf-8')
-(run/'artifact-check.json').write_text(json.dumps({'status':'PASSED','regressionChecks':count,'sqlSourcesMatchManifest':True,'backupHashMatches':True,'threeSnapshotPairsMatch':True,'toolSHA256':hashes},ensure_ascii=False,indent=2),encoding='utf-8')
+(run/'artifact-check.json').write_text(json.dumps({'status':'PASSED','regressionChecks':count,'sqlSourcesMatchManifest':True,'backupHashMatches':backup_hash_matches,'threeSnapshotPairsMatch':True,'toolSHA256':hashes},ensure_ascii=False,indent=2),encoding='utf-8')
 print(f'Exported actual evidence index: {count} passed checks, {len(rows)} relation/view comparisons')

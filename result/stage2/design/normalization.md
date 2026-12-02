@@ -8,7 +8,7 @@
 
 本次重点处理 PointExchange 中 `MemberCouponID → MemberID, CouponID`。其余关系按业务语义审查后保留。商品名称、成交价和配送地址属于历史事实，不能从当前基础资料反推；不为减少表面重复而删除快照。余额、积分、库存和订单金额汇总属于有维护成本的冗余，明确其一致性边界，不声称全库已经严格满足 3NF。
 
-2026-10-10 在本机 SQL Server Express 创建独立 v0.1 基线，以 COPY_ONLY + CHECKSUM 备份并还原为 v1.0 工作副本；没有将删库重建当作迁移。原始脚本与原有结果均保留。[旧版历史证据](../../../archive/stage2/migration/TeaShopWeek6_20261010_Final/README.md) 保存备份、迁移前查询、迁移后查询、预期/实际值、脚本哈希及失败恢复实验。
+在本机 SQL Server Express 创建独立 v0.1 基线，以 COPY_ONLY + CHECKSUM 备份并还原为 v1.0 迁移工作副本。[正式迁移证据](../migration/evidence/README.md) 收录迁移前后查询、预期与实际值、脚本哈希和失败恢复实验。
 
 ## 2. 函数依赖分析方法
 

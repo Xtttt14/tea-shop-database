@@ -31,7 +31,7 @@ def install_procedures(conn,database):
         complete(conn.execute(statement))
         generated+=statement+'\nGO\n'
     for name,query in QUERIES.items():
-        statement=procedure_sql(name,query)
+        statement='\n'.join(line.rstrip() for line in procedure_sql(name,query).splitlines())
         conn.execute(statement)
         generated+=statement+'\nGO\n'
         for role in ALL:
@@ -71,7 +71,6 @@ def upgrade(database):
         while cursor.nextset():
             pass
         execute_file(conn,ROOT/'sql/app/upgrade-v2.sql',database)
-        install_procedures(conn,database)
         after=snapshot(conn)
         if before!=after:
             raise RuntimeError('Business data changed during application upgrade')
@@ -132,6 +131,45 @@ def execute_file(conn,path,database):
                 pass
 
 
+def install_stage3(conn, database):
+    execute_file(conn, ROOT / 'sql/app/03-security.sql', database)
+    folder = ROOT / 'sql/stage3'
+    for name in ('schema.sql', 'function.sql', 'procedure.sql', 'order_transaction.sql',
+                 'restock_transaction.sql', 'trigger.sql', 'catalog_seed.sql'):
+        execute_file(conn, folder / name, database)
+        print('PASS stage3', name)
+    install_procedures(conn, database)
+    conn.execute("INSERT app.Stage3Version(VersionCode) VALUES('v2.0')")
+
+
+def upgrade_stage3(database):
+    if not re.fullmatch(r'TeaShopApp_[A-Za-z0-9_]{1,60}', database):
+        raise ValueError('Only a dedicated TeaShopApp database can be upgraded')
+    conn = pyodbc.connect(base_connection(database), autocommit=True, timeout=5)
+    try:
+        conn.execute(OPTIONS)
+        if conn.execute("SELECT OBJECT_ID('app.Stage3Version','U')").fetchval() is not None:
+            raise ValueError('v2.0 is already installed')
+        folder = conn.execute("SELECT CONVERT(nvarchar(4000),SERVERPROPERTY('InstanceDefaultBackupPath'))").fetchval()
+        if not folder:
+            folder = conn.execute("SELECT CONVERT(nvarchar(4000),SERVERPROPERTY('InstanceDefaultDataPath'))").fetchval()
+        stamp = datetime.now().strftime('%Y%m%d_%H%M%S_%f')
+        backup = folder.rstrip('\\/') + '\\' + database + '_before_stage3_' + stamp + '.bak'
+        complete(conn.execute(f'BACKUP DATABASE [{database}] TO DISK=? WITH COPY_ONLY,CHECKSUM',backup))
+        complete(conn.execute('RESTORE VERIFYONLY FROM DISK=? WITH CHECKSUM',backup))
+        print('PASS stage3 backup verified:',backup)
+        conn.autocommit = False
+        install_stage3(conn, database)
+        conn.commit()
+        print('PASS v2.0 upgrade:',database)
+    except BaseException:
+        if not conn.autocommit:
+            conn.rollback()
+        raise
+    finally:
+        conn.close()
+
+
 def init(database):
     if not re.fullmatch(r'TeaShop(?:App|Test)_[A-Za-z0-9_]{1,60}',database):
         raise ValueError('Refusing DB name: use TeaShopApp_* or TeaShopTest_*')
@@ -155,7 +193,9 @@ def init(database):
             conn.execute(f'CREATE SEQUENCE app.Seq{table} AS int START WITH {start} INCREMENT BY 1')
         for role in ALL:
             conn.execute(f'CREATE ROLE tea_app_role_{role}; CREATE USER tea_app_{role} WITHOUT LOGIN; ALTER ROLE tea_app_role_{role} ADD MEMBER tea_app_{role};')
-        install_procedures(conn,database)
+        conn.autocommit = False
+        install_stage3(conn,database)
+        conn.commit()
         print('PASS application schema/procedures/role grants',database)
     finally:
         conn.close()
@@ -189,7 +229,7 @@ def main():
     from tea_shop import load_env
     load_env()
     parser=argparse.ArgumentParser()
-    parser.add_argument('command',choices=['init','seed','upgrade','provision','refresh'])
+    parser.add_argument('command',choices=['init','seed','upgrade','stage3','provision','refresh'])
     parser.add_argument('--database',required=True)
     parser.add_argument('--enable-contained',action='store_true')
     args=parser.parse_args()
@@ -197,11 +237,16 @@ def main():
         init(args.database)
     elif args.command=='upgrade':
         upgrade(args.database)
+        upgrade_stage3(args.database)
+    elif args.command=='stage3':
+        upgrade_stage3(args.database)
     elif args.command=='refresh':
         if not re.fullmatch(r'TeaShop(?:App|Test)_[A-Za-z0-9_]{1,60}',args.database):
             raise ValueError('Dedicated app/test database required')
         conn=pyodbc.connect(base_connection(args.database),autocommit=False)
         try:
+            if conn.execute("SELECT OBJECT_ID('app.Stage3Version','U')").fetchval() is None:
+                raise ValueError('Install stage3 before refreshing the v2.0 web procedures')
             install_procedures(conn,args.database)
             conn.commit()
         except BaseException:

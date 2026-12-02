@@ -10,7 +10,7 @@
 | --- | --- |
 | [v01-test.txt](v01-test.txt) | 原v0.1测试通过，建立可信基线 |
 | [第五周清单迁移前审查](v01-week5-audit.txt) | 实际元数据及异常候选；无异常不是规则已强制 |
-| [备份与还原日志](01-backup-restore.txt) / [v0.1备份](v01-copy-only.bak) | COPY_ONLY、CHECKSUM、VERIFYONLY与真实RESTORE；还原副本签名等于原库 |
+| [备份与还原日志](01-backup-restore.txt) | COPY_ONLY、CHECKSUM、VERIFYONLY与真实RESTORE；还原副本签名等于原库 |
 | [迁移前查询](02-baseline.txt) | 20关系和4业务视图的行数/哈希、订单明细、商品销量、库存实际值 |
 | [冲突拒绝](04-conflict-rejected.txt) | 56013：会员与券实例归属不一致，未创建新表 |
 | [基线漂移拒绝](05b-baseline-drift-rejected.txt) | 56020：禁用CHECK不符合第五周基线，拒绝迁移后恢复约束 |
@@ -21,7 +21,7 @@
 | [最终清单](manifest.json) | 时间、库名、状态、SQL源文件SHA-256及备份哈希 |
 | [ER/实际结构核对](er-schema-check.json) | 已另存实际结构核对结果，两个版本均通过。 |
 
-所有执行文件的`.sql`副本也保存在本目录，可检查实际运行的是哪个库。SQL Server服务端默认数据目录另留有原始COPY_ONLY备份；本目录`.bak`为同一文件的复制，哈希已核对。
+所有执行文件的 `.sql` 副本也保存在本目录。备份二进制默认保留在 SQL Server 主机，按[复现说明](../README.md)重跑可重新生成。验证脚本支持 `-ExportBackup` 将备份另存至输出目录，需要执行用户具有备份文件的读取权限。
 
 ## 迁移前后逐关系行数
 
@@ -81,4 +81,4 @@ PointExchangeEvent为1行，archive.PointExchange另保留1行旧证据，Member
 
 ## 其他运行记录
 
-旧目录103219、103250为真实调试失败，103320、103435为中间版本通过，已移至 archive/stage2/migration 保留，不用于证明最终版本成功。最终验收以本目录、对应源文件哈希和原始输出为准。脚本中的WRITE测试由AI工具执行，组员亲自复现情况应另记，不冒充人工验收。
+最终验收使用本目录的源码哈希和原始输出。旧调试及中间批次已移出项目目录。脚本中的写入测试由 AI 工具执行，组员复现情况按实际记录。

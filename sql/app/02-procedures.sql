@@ -15,6 +15,10 @@ DROP PROCEDURE IF EXISTS app.stock_receipt;
 GO
 DROP PROCEDURE IF EXISTS app.stock_adjust;
 GO
+DROP PROCEDURE IF EXISTS app.order_amount;
+GO
+DROP PROCEDURE IF EXISTS app.member_points;
+GO
 CREATE OR ALTER PROCEDURE app.account @login nvarchar(80) AS BEGIN SET NOCOUNT ON; SELECT a.*,e.IsActive AS EmployeeActive,
  e.EmployeeName,m.DisplayName FROM app.AppAccount a LEFT JOIN dbo.Employee e ON e.EmployeeID=a.EmployeeID
  LEFT JOIN dbo.Member m ON m.MemberID=a.MemberID WHERE LoginName=@login; END
@@ -77,10 +81,11 @@ GO
 GRANT EXECUTE ON app.lookup_member TO tea_app_role_cashier;
 GRANT EXECUTE ON app.lookup_member TO tea_app_role_manager;
 GO
-CREATE OR ALTER PROCEDURE app.catalog  AS BEGIN SET NOCOUNT ON; SELECT p.*,CASE WHEN EXISTS(SELECT 1 FROM dbo.Recipe r WHERE r.ProductID=p.ProductID)
+CREATE OR ALTER PROCEDURE app.catalog  AS BEGIN SET NOCOUNT ON; SELECT p.*,c.CategoryID,c.CategoryName,CASE WHEN EXISTS(SELECT 1 FROM dbo.Recipe r WHERE r.ProductID=p.ProductID)
  AND NOT EXISTS(SELECT 1 FROM dbo.Recipe r LEFT JOIN dbo.Stock s ON s.IngredientID=r.IngredientID
  WHERE r.ProductID=p.ProductID AND (s.IngredientID IS NULL OR s.OnHand-s.Reserved<r.Quantity)) THEN 1 ELSE 0 END CanOrder
- FROM dbo.Product p WHERE IsActive=1 ORDER BY ProductID; END
+ FROM dbo.Product p LEFT JOIN app.ProductClassification pc ON pc.ProductID=p.ProductID
+ LEFT JOIN dbo.ProductCategory c ON c.CategoryID=pc.CategoryID WHERE p.IsActive=1 ORDER BY p.ProductID; END
 GO
 GRANT EXECUTE ON app.catalog TO tea_app_role_auth;
 GRANT EXECUTE ON app.catalog TO tea_app_role_member;
@@ -89,12 +94,15 @@ GRANT EXECUTE ON app.catalog TO tea_app_role_maker;
 GRANT EXECUTE ON app.catalog TO tea_app_role_manager;
 GO
 CREATE OR ALTER PROCEDURE app.products  AS BEGIN SET NOCOUNT ON; EXEC app.AssertAccess;
-SELECT * FROM dbo.Product ORDER BY ProductID; END
+SELECT p.*,c.CategoryID,c.CategoryName,app.ReorderQuantity(p.ProductID,20) AS ShortOfTwenty FROM dbo.Product p
+ LEFT JOIN app.ProductClassification pc ON pc.ProductID=p.ProductID
+ LEFT JOIN dbo.ProductCategory c ON c.CategoryID=pc.CategoryID ORDER BY p.ProductID; END
 GO
 GRANT EXECUTE ON app.products TO tea_app_role_manager;
 GO
 CREATE OR ALTER PROCEDURE app.product_lock @id int AS BEGIN SET NOCOUNT ON; EXEC app.AssertAccess;
-SELECT * FROM dbo.Product WITH(UPDLOCK,HOLDLOCK) WHERE ProductID=@id; END
+SELECT p.*,pc.CategoryID FROM dbo.Product p WITH(UPDLOCK,HOLDLOCK)
+ LEFT JOIN app.ProductClassification pc ON pc.ProductID=p.ProductID WHERE p.ProductID=@id; END
 GO
 GRANT EXECUTE ON app.product_lock TO tea_app_role_member;
 GRANT EXECUTE ON app.product_lock TO tea_app_role_cashier;
@@ -108,10 +116,14 @@ GRANT EXECUTE ON app.recipe TO tea_app_role_member;
 GRANT EXECUTE ON app.recipe TO tea_app_role_cashier;
 GRANT EXECUTE ON app.recipe TO tea_app_role_manager;
 GO
-CREATE OR ALTER PROCEDURE app.product_save @id int,@code varchar(20),@name nvarchar(60),@size nvarchar(10),@price decimal(10,2),@active bit AS BEGIN SET NOCOUNT ON; EXEC app.AssertAccess;
-IF @id IS NULL BEGIN
+CREATE OR ALTER PROCEDURE app.product_save @id int,@code varchar(20),@name nvarchar(60),@size nvarchar(10),@price decimal(10,2),@active bit,@category int AS BEGIN SET NOCOUNT ON; EXEC app.AssertAccess;
+IF @category IS NOT NULL AND NOT EXISTS(SELECT 1 FROM dbo.ProductCategory WHERE CategoryID=@category)
+ THROW 57302,'Unknown product category',1;
+ IF @id IS NULL BEGIN
  SET @id=NEXT VALUE FOR app.SeqProduct; INSERT dbo.Product VALUES(@id,@code,@name,@size,@price,0); END
  ELSE UPDATE dbo.Product SET ProductCode=@code,ProductName=@name,CupSize=@size,Price=@price,IsActive=@active WHERE ProductID=@id;
+ DELETE app.ProductClassification WHERE ProductID=@id;
+ IF @category IS NOT NULL INSERT app.ProductClassification VALUES(@id,@category);
  SELECT @id ProductID; END
 GO
 GRANT EXECUTE ON app.product_save TO tea_app_role_manager;
@@ -132,19 +144,27 @@ INSERT dbo.Recipe VALUES(@product,@ingredient,@quantity); END
 GO
 GRANT EXECUTE ON app.recipe_insert TO tea_app_role_manager;
 GO
+CREATE OR ALTER PROCEDURE app.categories  AS BEGIN SET NOCOUNT ON; EXEC app.AssertAccess;
+SELECT CategoryID,CategoryName FROM dbo.ProductCategory WHERE ParentID IS NOT NULL ORDER BY CategoryID; END
+GO
+GRANT EXECUTE ON app.categories TO tea_app_role_manager;
+GO
 CREATE OR ALTER PROCEDURE app.ingredients  AS BEGIN SET NOCOUNT ON; EXEC app.AssertAccess;
-SELECT * FROM dbo.Ingredient ORDER BY IngredientID; END
+SELECT i.*,p.IngredientGroup,p.Target FROM dbo.Ingredient i
+ LEFT JOIN app.IngredientPolicy p ON p.IngredientID=i.IngredientID ORDER BY i.IngredientID; END
 GO
 GRANT EXECUTE ON app.ingredients TO tea_app_role_manager;
 GO
-CREATE OR ALTER PROCEDURE app.ingredient_insert @name nvarchar(60),@unit nvarchar(10) AS BEGIN SET NOCOUNT ON; EXEC app.AssertAccess;
+CREATE OR ALTER PROCEDURE app.ingredient_insert @name nvarchar(60),@unit nvarchar(10),@group nvarchar(20),@target decimal(12,3) AS BEGIN SET NOCOUNT ON; EXEC app.AssertAccess;
 DECLARE @id int=NEXT VALUE FOR app.SeqIngredient;
- INSERT dbo.Ingredient VALUES(@id,@name,@unit); INSERT dbo.Stock(IngredientID,OnHand) VALUES(@id,0); SELECT @id IngredientID; END
+ INSERT dbo.Ingredient VALUES(@id,@name,@unit); INSERT app.IngredientPolicy VALUES(@id,@group,@target);
+ INSERT dbo.Stock(IngredientID,OnHand) VALUES(@id,0); SELECT @id IngredientID; END
 GO
 GRANT EXECUTE ON app.ingredient_insert TO tea_app_role_manager;
 GO
 CREATE OR ALTER PROCEDURE app.stock  AS BEGIN SET NOCOUNT ON; EXEC app.AssertAccess;
-SELECT * FROM dbo.v_StockAvailable ORDER BY IngredientID; END
+SELECT s.*,p.IngredientGroup,p.Target,app.IngredientReorder(s.IngredientID) AS Suggested
+ FROM dbo.v_StockAvailable s LEFT JOIN app.IngredientPolicy p ON p.IngredientID=s.IngredientID ORDER BY s.IngredientID; END
 GO
 GRANT EXECUTE ON app.stock TO tea_app_role_manager;
 GO
@@ -163,7 +183,7 @@ SET XACT_ABORT ON;
     IF @own_transaction=1 BEGIN TRANSACTION;
     ELSE SAVE TRANSACTION inventory_action;
     BEGIN TRY
-    
+
 DECLARE @state varchar(16),@channel varchar(10),@amount decimal(10,2);
 SELECT @state=Status,@channel=Channel,@amount=Payable
 FROM dbo.SalesOrder WITH(UPDLOCK,HOLDLOCK) WHERE OrderID=@order;
@@ -226,7 +246,7 @@ SET XACT_ABORT ON;
     IF @own_transaction=1 BEGIN TRANSACTION;
     ELSE SAVE TRANSACTION inventory_action;
     BEGIN TRY
-    
+
 DECLARE @state varchar(16),@channel varchar(10),@amount decimal(10,2);
 SELECT @state=Status,@channel=Channel,@amount=Payable
 FROM dbo.SalesOrder WITH(UPDLOCK,HOLDLOCK) WHERE OrderID=@order;
@@ -281,7 +301,7 @@ SET XACT_ABORT ON;
     IF @own_transaction=1 BEGIN TRANSACTION;
     ELSE SAVE TRANSACTION inventory_action;
     BEGIN TRY
-    
+
 DECLARE @state varchar(16),@channel varchar(10),@amount decimal(10,2);
 SELECT @state=Status,@channel=Channel,@amount=Payable
 FROM dbo.SalesOrder WITH(UPDLOCK,HOLDLOCK) WHERE OrderID=@order;
@@ -295,25 +315,8 @@ IF NOT EXISTS(SELECT 1 FROM app.AccountPermission WHERE AccountID=app.ActorID() 
 IF @state<>'PAID' OR NOT EXISTS(SELECT 1 FROM dbo.Payment WHERE OrderID=@order AND Kind='PAY' AND Status='SUCCESS' AND Amount=@amount)
  OR EXISTS(SELECT 1 FROM dbo.Payment WHERE OrderID=@order AND (Status IN('PENDING','VERIFYING') OR (Kind='REFUND' AND Status='SUCCESS')))
  THROW 57204,'Order cannot start production',1;
-IF NOT EXISTS(SELECT 1 FROM dbo.StockReservation WHERE OrderID=@order)
- OR EXISTS(SELECT 1 FROM dbo.StockReservation WHERE OrderID=@order AND Status<>'RESERVED')
- THROW 57204,'Reservation state mismatch',1;
 DECLARE @employee int=(SELECT EmployeeID FROM app.AppAccount WHERE AccountID=app.ActorID());
-DECLARE @iid int,@qty decimal(12,3);
-DECLARE ingredients CURSOR LOCAL FAST_FORWARD FOR SELECT IngredientID,ReservedQuantity
- FROM dbo.StockReservation WITH(UPDLOCK,HOLDLOCK) WHERE OrderID=@order ORDER BY IngredientID;
-OPEN ingredients; FETCH NEXT FROM ingredients INTO @iid,@qty;
-WHILE @@FETCH_STATUS=0
-BEGIN
- UPDATE dbo.Stock WITH(UPDLOCK,HOLDLOCK) SET OnHand=OnHand-@qty,Reserved=Reserved-@qty
- WHERE IngredientID=@iid AND Reserved>=@qty AND OnHand>=@qty;
- IF @@ROWCOUNT<>1 THROW 57204,'Inventory reservation mismatch',1;
- INSERT dbo.StockMovement(MovementID,IngredientID,Kind,Delta,OrderID,EmployeeID,Note)
- VALUES(NEXT VALUE FOR app.SeqStockMovement,@iid,'SALE',-@qty,@order,@employee,N'订单开始制作标准耗料');
- FETCH NEXT FROM ingredients INTO @iid,@qty;
-END;
-CLOSE ingredients; DEALLOCATE ingredients;
-UPDATE dbo.StockReservation SET Status='CONSUMED',ReleasedAt=SYSDATETIME() WHERE OrderID=@order AND Status='RESERVED';
+EXEC app.ConsumeOrderStock @order,@employee;
 UPDATE dbo.SalesOrder SET Status='MAKING' WHERE OrderID=@order AND Status='PAID';
 SELECT 1 AS Affected;
 
@@ -335,7 +338,7 @@ SET XACT_ABORT ON;
     IF @own_transaction=1 BEGIN TRANSACTION;
     ELSE SAVE TRANSACTION inventory_action;
     BEGIN TRY
-    
+
 IF @kind IS NULL OR @kind NOT IN('INBOUND','LOSS','ADJUST') OR @value IS NULL OR @value<0
  OR (@kind IN('INBOUND','LOSS') AND @value=0) OR NULLIF(LTRIM(RTRIM(@note)),N'') IS NULL
  THROW 57204,'Invalid inventory adjustment',1;
@@ -346,10 +349,8 @@ SET @delta=CASE @kind WHEN 'INBOUND' THEN @value WHEN 'LOSS' THEN -@value ELSE @
 IF @onhand+@delta<@reserved THROW 57204,'Adjustment would consume reserved stock',1;
 IF @delta<>0
 BEGIN
- UPDATE dbo.Stock SET OnHand=OnHand+@delta WHERE IngredientID=@id;
- INSERT dbo.StockMovement(MovementID,IngredientID,Kind,Delta,OrderID,EmployeeID,Note)
- VALUES(NEXT VALUE FOR app.SeqStockMovement,@id,@kind,@delta,NULL,
- (SELECT EmployeeID FROM app.AppAccount WHERE AccountID=app.ActorID()),@note);
+ DECLARE @employee int=(SELECT EmployeeID FROM app.AppAccount WHERE AccountID=app.ActorID());
+ EXEC app.ApplyStockDelta @id,@delta,@note,@employee,@kind;
 END;
 SELECT @delta AS Delta,CONVERT(bit,CASE WHEN @delta=0 THEN 0 ELSE 1 END) AS Changed;
 
@@ -363,6 +364,13 @@ SELECT @delta AS Delta,CONVERT(bit,CASE WHEN @delta=0 THEN 0 ELSE 1 END) AS Chan
     ; END
 GO
 GRANT EXECUTE ON app.inventory_change TO tea_app_role_manager;
+GO
+CREATE OR ALTER PROCEDURE app.product_stock_adjust @product int,@quantity int,@note nvarchar(200) AS BEGIN SET NOCOUNT ON; EXEC app.AssertAccess;
+DECLARE @employee int=
+ (SELECT EmployeeID FROM app.AppAccount WHERE AccountID=app.ActorID());
+ EXEC app.AdjustProductStock @product,@quantity,@note,@employee; END
+GO
+GRANT EXECUTE ON app.product_stock_adjust TO tea_app_role_manager;
 GO
 CREATE OR ALTER PROCEDURE app.movements  AS BEGIN SET NOCOUNT ON; EXEC app.AssertAccess;
 SELECT TOP 200 * FROM dbo.StockMovement ORDER BY MovementID DESC; END
@@ -428,10 +436,10 @@ GRANT EXECUTE ON app.context_insert TO tea_app_role_member;
 GRANT EXECUTE ON app.context_insert TO tea_app_role_cashier;
 GRANT EXECUTE ON app.context_insert TO tea_app_role_manager;
 GO
-CREATE OR ALTER PROCEDURE app.context_update @order int,@revision int,@award int AS BEGIN SET NOCOUNT ON; EXEC app.AssertAccess;
+CREATE OR ALTER PROCEDURE app.context_update @order int,@revision int AS BEGIN SET NOCOUNT ON; EXEC app.AssertAccess;
 IF USER_NAME()='tea_app_member' AND @order IS NOT NULL AND NOT EXISTS(SELECT 1 FROM dbo.SalesOrder WHERE OrderID=@order AND MemberID=app.ActorMemberID()) THROW 57205,'Order not owned by actor',1;
 IF NOT EXISTS(SELECT 1 FROM dbo.SalesOrder WHERE OrderID=@order AND Status='PENDING') OR EXISTS(SELECT 1 FROM dbo.Payment WHERE OrderID=@order AND Status IN('PENDING','VERIFYING','SUCCESS')) THROW 57204,'Order is not editable',1;
-UPDATE app.OrderContext SET Revision=Revision+1,PointsAwardSnapshot=@award
+UPDATE app.OrderContext SET Revision=Revision+1
  WHERE OrderID=@order AND Revision=@revision; SELECT @@ROWCOUNT Affected; END
 GO
 GRANT EXECUTE ON app.context_update TO tea_app_role_member;
@@ -457,14 +465,24 @@ GRANT EXECUTE ON app.item_delete TO tea_app_role_member;
 GRANT EXECUTE ON app.item_delete TO tea_app_role_cashier;
 GRANT EXECUTE ON app.item_delete TO tea_app_role_manager;
 GO
-CREATE OR ALTER PROCEDURE app.order_amount @order int,@amount decimal(10,2) AS BEGIN SET NOCOUNT ON; EXEC app.AssertAccess;
+CREATE OR ALTER PROCEDURE app.price_order @order int AS BEGIN SET NOCOUNT ON; EXEC app.AssertAccess;
 IF USER_NAME()='tea_app_member' AND @order IS NOT NULL AND NOT EXISTS(SELECT 1 FROM dbo.SalesOrder WHERE OrderID=@order AND MemberID=app.ActorMemberID()) THROW 57205,'Order not owned by actor',1;
 IF NOT EXISTS(SELECT 1 FROM dbo.SalesOrder WHERE OrderID=@order AND Status='PENDING') OR EXISTS(SELECT 1 FROM dbo.Payment WHERE OrderID=@order AND Status IN('PENDING','VERIFYING','SUCCESS')) THROW 57204,'Order is not editable',1;
-UPDATE dbo.SalesOrder SET GoodsAmount=@amount WHERE OrderID=@order; END
+DECLARE @subtotal decimal(10,2),@member int,@discount decimal(10,2),@rate decimal(5,4);
+ SELECT @subtotal=SUM(LineAmount) FROM dbo.OrderItem WHERE OrderID=@order;
+ SELECT @member=MemberID FROM dbo.SalesOrder WHERE OrderID=@order;
+ SELECT @discount=DiscountAmount,@rate=DiscountRate FROM app.MemberDiscount(@member,@subtotal);
+ IF @discount IS NULL THROW 57302,'Cannot price this order',1;
+ UPDATE dbo.SalesOrder SET GoodsAmount=@subtotal,DiscountAmount=@discount WHERE OrderID=@order;
+ UPDATE app.OrderPricing SET DiscountRate=@rate WHERE OrderID=@order;
+ IF @@ROWCOUNT=0 INSERT app.OrderPricing VALUES(@order,@rate);
+ UPDATE app.OrderContext SET PointsPolicyCode='P2',PointsAwardSnapshot=CASE WHEN PointsOptIn=1
+  THEN CONVERT(int,FLOOR(@subtotal-@discount)) ELSE 0 END WHERE OrderID=@order;
+ SELECT @subtotal-@discount AS Payable,@discount AS DiscountAmount,@rate AS DiscountRate; END
 GO
-GRANT EXECUTE ON app.order_amount TO tea_app_role_member;
-GRANT EXECUTE ON app.order_amount TO tea_app_role_cashier;
-GRANT EXECUTE ON app.order_amount TO tea_app_role_manager;
+GRANT EXECUTE ON app.price_order TO tea_app_role_member;
+GRANT EXECUTE ON app.price_order TO tea_app_role_cashier;
+GRANT EXECUTE ON app.price_order TO tea_app_role_manager;
 GO
 CREATE OR ALTER PROCEDURE app.reservations @order int AS BEGIN SET NOCOUNT ON; EXEC app.AssertAccess;
 IF USER_NAME()='tea_app_member' AND @order IS NOT NULL AND NOT EXISTS(SELECT 1 FROM dbo.SalesOrder WHERE OrderID=@order AND MemberID=app.ActorMemberID()) THROW 57205,'Order not owned by actor',1;
@@ -486,8 +504,14 @@ GRANT EXECUTE ON app.order_lock TO tea_app_role_manager;
 GRANT EXECUTE ON app.order_lock TO tea_app_role_maker;
 GO
 CREATE OR ALTER PROCEDURE app.order_read @id int AS BEGIN SET NOCOUNT ON; EXEC app.AssertAccess;
-SELECT o.*,c.PointsOptIn,c.PointsAwardSnapshot,c.Revision,c.PointsPolicyCode
- FROM dbo.SalesOrder o LEFT JOIN app.OrderContext c ON o.OrderID=c.OrderID WHERE o.OrderID=@id
+SELECT o.*,c.PointsOptIn,c.PointsAwardSnapshot,c.Revision,c.PointsPolicyCode,
+ source.Reason AS CancelReason,finished.CreatedAt AS CancelledAt
+ FROM dbo.SalesOrder o LEFT JOIN app.OrderContext c ON o.OrderID=c.OrderID
+ OUTER APPLY (SELECT TOP (1) e.Reason FROM app.OperationEvent e WHERE e.OrderID=o.OrderID
+ AND o.Status='CANCELLED' AND e.Operation IN('CANCEL','REFUND_REQUEST') ORDER BY e.EventID DESC) source
+ OUTER APPLY (SELECT TOP (1) e.CreatedAt FROM app.OperationEvent e WHERE e.OrderID=o.OrderID
+ AND o.Status='CANCELLED' AND e.Operation IN('CANCEL','REFUND_SUCCESS') ORDER BY e.EventID DESC) finished
+ WHERE o.OrderID=@id
  AND (USER_NAME()<>'tea_app_member' OR o.MemberID=app.ActorMemberID()); END
 GO
 GRANT EXECUTE ON app.order_read TO tea_app_role_member;
@@ -495,7 +519,10 @@ GRANT EXECUTE ON app.order_read TO tea_app_role_cashier;
 GRANT EXECUTE ON app.order_read TO tea_app_role_manager;
 GO
 CREATE OR ALTER PROCEDURE app.orders  AS BEGIN SET NOCOUNT ON; EXEC app.AssertAccess;
-SELECT TOP 100 o.*,c.Revision FROM dbo.SalesOrder o LEFT JOIN app.OrderContext c ON c.OrderID=o.OrderID
+SELECT TOP 100 o.*,c.Revision,
+ CONVERT(bit,CASE WHEN EXISTS(SELECT 1 FROM dbo.Payment p WHERE p.OrderID=o.OrderID
+ AND p.Status IN('PENDING','VERIFYING')) THEN 1 ELSE 0 END) AS HasPendingSettlement
+ FROM dbo.SalesOrder o LEFT JOIN app.OrderContext c ON c.OrderID=o.OrderID
  WHERE USER_NAME()<>'tea_app_member' OR o.MemberID=app.ActorMemberID() ORDER BY o.OrderID DESC; END
 GO
 GRANT EXECUTE ON app.orders TO tea_app_role_member;
@@ -515,15 +542,15 @@ CREATE OR ALTER PROCEDURE app.order_status @id int,@before varchar(16),@after va
 IF USER_NAME()='tea_app_member' AND @id IS NOT NULL AND NOT EXISTS(SELECT 1 FROM dbo.SalesOrder WHERE OrderID=@id AND MemberID=app.ActorMemberID()) THROW 57205,'Order not owned by actor',1;
 IF NOT ((USER_NAME() IN('tea_app_member','tea_app_cashier','tea_app_manager') AND
          ((@before='PENDING' AND @after IN('PAID','CANCELLED')) OR (@before='PAID' AND @after='CANCELLED')))
-         OR (USER_NAME() IN('tea_app_maker','tea_app_manager') AND (@before='MAKING' AND @after='READY'))
-         OR (USER_NAME() IN('tea_app_cashier','tea_app_manager') AND @before='READY' AND @after='COMPLETED'))
+         OR (USER_NAME() IN('tea_app_maker','tea_app_manager') AND (@before='MAKING' AND @after='READY')
+         AND EXISTS(SELECT 1 FROM app.AccountPermission WHERE AccountID=app.ActorID() AND PermissionCode='MAKE')))
          THROW 57203,'Role cannot perform this transition',1;
         IF @after IN('PAID','MAKING','READY','COMPLETED') AND NOT EXISTS(SELECT 1 FROM dbo.Payment p JOIN dbo.SalesOrder o ON o.OrderID=p.OrderID WHERE p.OrderID=@id AND p.Kind='PAY' AND p.Status='SUCCESS' AND p.Amount=o.Payable) THROW 57204,'Successful payment required',1;
         IF @after='CANCELLED' AND EXISTS(SELECT 1 FROM dbo.StockReservation WHERE OrderID=@id AND Status='RESERVED') THROW 57204,'Release reservations first',1;
         IF @after='CANCELLED' AND @before='PAID' AND NOT EXISTS(SELECT 1 FROM dbo.Payment WHERE OrderID=@id AND Kind='REFUND' AND Status='SUCCESS') THROW 57204,'Successful refund required',1;
         IF @after='MAKING' AND EXISTS(SELECT 1 FROM dbo.StockReservation WHERE OrderID=@id AND Status<>'CONSUMED') THROW 57204,'Consume reservations first',1;
-        UPDATE dbo.SalesOrder SET Status=@after,
- CompletedAt=CASE WHEN @after='COMPLETED' THEN SYSDATETIME() ELSE CompletedAt END WHERE OrderID=@id AND Status=@before;
+        UPDATE dbo.SalesOrder SET Status=@after
+ WHERE OrderID=@id AND Status=@before;
  SELECT @@ROWCOUNT Affected; END
 GO
 GRANT EXECUTE ON app.order_status TO tea_app_role_member;
@@ -551,6 +578,7 @@ GRANT EXECUTE ON app.payments TO tea_app_role_maker;
 GO
 CREATE OR ALTER PROCEDURE app.payment_insert @order int,@kind varchar(10),@channel varchar(10),@amount decimal(10,2),@reference varchar(60),@original int AS BEGIN SET NOCOUNT ON; EXEC app.AssertAccess;
 IF USER_NAME()='tea_app_member' AND @order IS NOT NULL AND NOT EXISTS(SELECT 1 FROM dbo.SalesOrder WHERE OrderID=@order AND MemberID=app.ActorMemberID()) THROW 57205,'Order not owned by actor',1;
+IF USER_NAME()='tea_app_member' AND NOT EXISTS(SELECT 1 FROM dbo.SalesOrder WHERE OrderID=@order AND Channel='ONLINE') THROW 57203,'Counter payment requires cashier',1;
 DECLARE @id int=NEXT VALUE FOR app.SeqPayment;
  INSERT dbo.Payment(PaymentID,OrderID,Kind,Channel,Amount,Status,ReferenceNo,OriginalPaymentID)
  VALUES(@id,@order,@kind,@channel,@amount,'PENDING',@reference,@original); SELECT @id PaymentID; END
@@ -560,27 +588,29 @@ GRANT EXECUTE ON app.payment_insert TO tea_app_role_cashier;
 GRANT EXECUTE ON app.payment_insert TO tea_app_role_manager;
 GO
 CREATE OR ALTER PROCEDURE app.payment_result @id int,@status varchar(10) AS BEGIN SET NOCOUNT ON; EXEC app.AssertAccess;
-IF USER_NAME()='tea_app_member' AND NOT EXISTS(SELECT 1 FROM dbo.Payment p JOIN dbo.SalesOrder o ON o.OrderID=p.OrderID WHERE p.PaymentID=@id AND o.MemberID=app.ActorMemberID()) THROW 57203,'Payment not owned by actor',1;
+IF USER_NAME()='tea_app_member' AND NOT EXISTS(SELECT 1 FROM dbo.Payment p JOIN dbo.SalesOrder o ON o.OrderID=p.OrderID WHERE p.PaymentID=@id AND o.MemberID=app.ActorMemberID() AND o.Channel='ONLINE') THROW 57203,'Online member payment required',1;
 UPDATE dbo.Payment SET Status=@status WHERE PaymentID=@id AND Status IN('PENDING','VERIFYING'); SELECT @@ROWCOUNT Affected; END
 GO
 GRANT EXECUTE ON app.payment_result TO tea_app_role_member;
 GRANT EXECUTE ON app.payment_result TO tea_app_role_cashier;
 GRANT EXECUTE ON app.payment_result TO tea_app_role_manager;
 GO
-CREATE OR ALTER PROCEDURE app.member_points @member int,@order int,@award int AS BEGIN SET NOCOUNT ON; EXEC app.AssertAccess;
-IF USER_NAME()='tea_app_member' AND ISNULL(@member,-1)<>app.ActorMemberID() THROW 57203,'Member mismatch',1;
+CREATE OR ALTER PROCEDURE app.complete_pickup @order int AS BEGIN SET NOCOUNT ON; EXEC app.AssertAccess;
 IF USER_NAME()='tea_app_member' AND @order IS NOT NULL AND NOT EXISTS(SELECT 1 FROM dbo.SalesOrder WHERE OrderID=@order AND MemberID=app.ActorMemberID()) THROW 57205,'Order not owned by actor',1;
-IF NOT EXISTS(SELECT 1 FROM dbo.SalesOrder o JOIN app.OrderContext c ON c.OrderID=o.OrderID
-        WHERE o.OrderID=@order AND o.MemberID=@member AND o.Status='COMPLETED' AND c.PointsOptIn=1 AND c.PointsAwardSnapshot=@award AND @award>0)
-        THROW 57204,'Point award does not match completed order decision',1;
-UPDATE dbo.Member SET Points=Points+@award WHERE MemberID=@member;
- INSERT dbo.PointLedger(PointID,MemberID,OrderID,ExchangeID,Kind,Delta) VALUES(NEXT VALUE FOR app.SeqPointLedger,@member,@order,NULL,'EARN',@award); END
+IF NOT EXISTS(SELECT 1 FROM app.AccountPermission
+ WHERE AccountID=app.ActorID() AND PermissionCode='CASHIER') THROW 57203,'Cashier permission required',1;
+ DECLARE @employee int=(SELECT EmployeeID FROM app.AppAccount WHERE AccountID=app.ActorID());
+ EXEC app.CompleteOrder @order,@employee; END
 GO
-GRANT EXECUTE ON app.member_points TO tea_app_role_cashier;
-GRANT EXECUTE ON app.member_points TO tea_app_role_manager;
+GRANT EXECUTE ON app.complete_pickup TO tea_app_role_cashier;
+GRANT EXECUTE ON app.complete_pickup TO tea_app_role_manager;
 GO
 CREATE OR ALTER PROCEDURE app.points  AS BEGIN SET NOCOUNT ON; EXEC app.AssertAccess;
-SELECT PointID,OrderID,ExchangeID,Kind,Delta FROM dbo.PointLedger WHERE MemberID=app.ActorMemberID() ORDER BY PointID DESC; END
+SELECT p.PointID,p.OrderID,p.ExchangeID,p.Kind,p.Delta,o.OrderNo,
+ COALESCE(o.CompletedAt,e.ExchangedAt) AS OccurredAt FROM dbo.PointLedger p
+ LEFT JOIN dbo.SalesOrder o ON o.OrderID=p.OrderID
+ LEFT JOIN dbo.PointExchangeEvent e ON e.ExchangeID=p.ExchangeID
+ WHERE p.MemberID=app.ActorMemberID() ORDER BY p.PointID DESC; END
 GO
 GRANT EXECUTE ON app.points TO tea_app_role_member;
 GO
@@ -589,10 +619,87 @@ SELECT MemberCode,DisplayName,Points FROM dbo.Member WHERE MemberID=app.ActorMem
 GO
 GRANT EXECUTE ON app.member_summary TO tea_app_role_member;
 GO
-CREATE OR ALTER PROCEDURE app.sales  AS BEGIN SET NOCOUNT ON; EXEC app.AssertAccess;
-SELECT * FROM dbo.v_DailySales ORDER BY SalesDate DESC; END
+CREATE OR ALTER PROCEDURE app.sales @startDate date,@endDate date AS BEGIN SET NOCOUNT ON; EXEC app.AssertAccess;
+EXEC app.SalesStatistics @startDate,@endDate; END
 GO
 GRANT EXECUTE ON app.sales TO tea_app_role_manager;
+GO
+CREATE OR ALTER PROCEDURE app.staff_list  AS BEGIN SET NOCOUNT ON; EXEC app.AssertAccess;
+SELECT a.AccountID,a.LoginName,e.EmployeeName,e.Job,e.IsActive,
+ CAST(MAX(CASE WHEN p.PermissionCode='CASHIER' THEN 1 ELSE 0 END) AS bit) AS Cashier,
+ CAST(MAX(CASE WHEN p.PermissionCode='MAKE' THEN 1 ELSE 0 END) AS bit) AS Make
+ FROM app.AppAccount a JOIN dbo.Employee e ON e.EmployeeID=a.EmployeeID
+ LEFT JOIN app.AccountPermission p ON p.AccountID=a.AccountID
+ WHERE a.AccountType='EMPLOYEE' AND NOT EXISTS(SELECT 1 FROM app.AccountPermission m
+ WHERE m.AccountID=a.AccountID AND m.PermissionCode='MANAGE')
+ GROUP BY a.AccountID,a.LoginName,e.EmployeeName,e.Job,e.IsActive ORDER BY e.EmployeeName,a.AccountID; END
+GO
+GRANT EXECUTE ON app.staff_list TO tea_app_role_manager;
+GO
+CREATE OR ALTER PROCEDURE app.staff_permissions_set @staff int,@cashier bit,@make bit AS BEGIN SET NOCOUNT ON; EXEC app.AssertAccess;
+SET XACT_ABORT ON;
+    DECLARE @own_transaction bit=CASE WHEN @@TRANCOUNT=0 THEN 1 ELSE 0 END;
+    IF @own_transaction=1 BEGIN TRANSACTION;
+    ELSE SAVE TRANSACTION inventory_action;
+    BEGIN TRY
+
+ IF @staff=app.ActorID() OR @cashier IS NULL OR @make IS NULL OR NOT EXISTS(
+ SELECT 1 FROM app.AppAccount WITH(UPDLOCK,HOLDLOCK) WHERE AccountID=@staff AND AccountType='EMPLOYEE')
+ OR EXISTS(SELECT 1 FROM app.AccountPermission WHERE AccountID=@staff AND PermissionCode='MANAGE')
+ THROW 57203,'Only staff capabilities may be managed',1;
+ DECLARE @oldCashier bit=CASE WHEN EXISTS(SELECT 1 FROM app.AccountPermission
+ WHERE AccountID=@staff AND PermissionCode='CASHIER') THEN 1 ELSE 0 END;
+ DECLARE @oldMake bit=CASE WHEN EXISTS(SELECT 1 FROM app.AccountPermission
+ WHERE AccountID=@staff AND PermissionCode='MAKE') THEN 1 ELSE 0 END;
+ IF @oldCashier<>@cashier OR @oldMake<>@make
+ BEGIN
+  DELETE app.AccountPermission WHERE AccountID=@staff AND PermissionCode IN('CASHIER','MAKE');
+  IF @cashier=1 INSERT app.AccountPermission VALUES(@staff,'CASHIER');
+  IF @make=1 INSERT app.AccountPermission VALUES(@staff,'MAKE');
+  INSERT app.StaffPermissionAudit(ManagerAccountID,StaffAccountID,BeforeCashier,BeforeMake,AfterCashier,AfterMake)
+   VALUES(app.ActorID(),@staff,@oldCashier,@oldMake,@cashier,@make);
+ END;
+ SELECT @staff AS AccountID,@cashier AS Cashier,@make AS Make;
+
+    IF @own_transaction=1 COMMIT TRANSACTION;
+    END TRY
+    BEGIN CATCH
+      IF @own_transaction=1 AND XACT_STATE()<>0 ROLLBACK TRANSACTION;
+      ELSE IF @own_transaction=0 AND XACT_STATE()=1 ROLLBACK TRANSACTION inventory_action;
+      THROW;
+    END CATCH
+    ; END
+GO
+GRANT EXECUTE ON app.staff_permissions_set TO tea_app_role_manager;
+GO
+CREATE OR ALTER PROCEDURE app.restocks  AS BEGIN SET NOCOUNT ON; EXEC app.AssertAccess;
+SELECT TOP (50) r.RestockID,r.Status,r.Note,r.CreatedAt,r.ReceivedAt,
+ (SELECT l.IngredientID,i.IngredientName,i.Unit,l.Quantity FROM app.RestockLine l JOIN dbo.Ingredient i
+ ON i.IngredientID=l.IngredientID WHERE l.RestockID=r.RestockID ORDER BY l.IngredientID FOR JSON PATH) AS Lines
+ FROM app.Restock r ORDER BY r.RestockID DESC; END
+GO
+GRANT EXECUTE ON app.restocks TO tea_app_role_manager;
+GO
+CREATE OR ALTER PROCEDURE app.restock_create @note nvarchar(200),@lines nvarchar(max) AS BEGIN SET NOCOUNT ON; EXEC app.AssertAccess;
+DECLARE @employee int=
+ (SELECT EmployeeID FROM app.AppAccount WHERE AccountID=app.ActorID());
+ EXEC app.CreateRestock @employee,@note,@lines; END
+GO
+GRANT EXECUTE ON app.restock_create TO tea_app_role_manager;
+GO
+CREATE OR ALTER PROCEDURE app.restock_receive @doc int AS BEGIN SET NOCOUNT ON; EXEC app.AssertAccess;
+DECLARE @employee int=
+ (SELECT EmployeeID FROM app.AppAccount WHERE AccountID=app.ActorID());
+ EXEC app.ReceiveRestock @doc,@employee; END
+GO
+GRANT EXECUTE ON app.restock_receive TO tea_app_role_manager;
+GO
+CREATE OR ALTER PROCEDURE app.stock_audit  AS BEGIN SET NOCOUNT ON; EXEC app.AssertAccess;
+SELECT TOP (50) a.*,i.IngredientName,e.EmployeeName
+ FROM app.StockAudit a LEFT JOIN dbo.Ingredient i ON i.IngredientID=a.IngredientID
+ LEFT JOIN dbo.Employee e ON e.EmployeeID=a.EmployeeID ORDER BY AuditID DESC; END
+GO
+GRANT EXECUTE ON app.stock_audit TO tea_app_role_manager;
 GO
 CREATE OR ALTER PROCEDURE app.product_references @id int AS BEGIN SET NOCOUNT ON; EXEC app.AssertAccess;
 SELECT (SELECT COUNT(*) FROM dbo.OrderItem WHERE ProductID=@id)
@@ -607,7 +714,8 @@ GRANT EXECUTE ON app.product_delete TO tea_app_role_manager;
 GO
 CREATE OR ALTER PROCEDURE app.ingredient_references @id int AS BEGIN SET NOCOUNT ON; EXEC app.AssertAccess;
 SELECT (SELECT COUNT(*) FROM dbo.Recipe WHERE IngredientID=@id)
- +(SELECT COUNT(*) FROM dbo.StockMovement WHERE IngredientID=@id)+(SELECT COUNT(*) FROM dbo.StockReservation WHERE IngredientID=@id) ReferencesCount; END
+ +(SELECT COUNT(*) FROM dbo.StockMovement WHERE IngredientID=@id)+(SELECT COUNT(*) FROM dbo.StockReservation WHERE IngredientID=@id)
+ +(SELECT COUNT(*) FROM app.RestockLine WHERE IngredientID=@id) ReferencesCount; END
 GO
 GRANT EXECUTE ON app.ingredient_references TO tea_app_role_manager;
 GO

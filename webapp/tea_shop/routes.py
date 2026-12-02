@@ -123,7 +123,27 @@ def member():
 
 @bp.get('/api/admin/<resource>')
 def admin_read(resource):
-    return queries.management(actor(),resource)
+    return queries.management(actor(),resource,dates=(request.args.get('start'),request.args.get('end')))
+
+
+@bp.put('/api/admin/staff/<int:staff_id>/permissions')
+def permissions(staff_id):
+    return admin.staff_permissions(actor(),staff_id,body(),key())
+
+
+@bp.post('/api/admin/restocks')
+def create_restock():
+    return admin.restock_create(actor(),body(),key()),201
+
+
+@bp.post('/api/admin/restocks/<int:doc>/receive')
+def receive_restock(doc):
+    return admin.restock_receive(actor(),doc,body(),key())
+
+
+@bp.post('/api/admin/products/<int:pid>/stock-adjustment')
+def product_stock_adjust(pid):
+    return admin.product_stock_adjust(actor(),pid,body(),key())
 
 
 @bp.get('/api/admin/products/<int:pid>/recipe')

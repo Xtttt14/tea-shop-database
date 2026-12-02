@@ -1,4 +1,4 @@
-from .services import text, number, integer, mutation, event
+from .services import text, number, integer, mutation, event, encoded
 from .errors import require
 from decimal import Decimal,InvalidOperation
 
@@ -8,16 +8,23 @@ def product_save(actor, data, key, pid=None):
     code, name = text(data.get('code'), '商品编码',20), text(data.get('name'),'商品名称',60)
     size, price = text(data.get('size'),'规格',10), number(data.get('price'),'价格')
     active = data.get('active',False)
+    category = data.get('category_id')
+    if category is not None:
+        category = integer(category, '商品分类')
     require(type(active) is bool, '上架状态必须为布尔值','INVALID_INPUT',400)
     def work(repo):
+        assigned_category = category
         if pid:
-            require(repo.one('product_lock',pid), '商品不存在','NOT_FOUND',404)
+            current = repo.one('product_lock',pid)
+            require(current, '商品不存在','NOT_FOUND',404)
+            if 'category_id' not in data:
+                assigned_category = current['CategoryID']
             if active:
                 recipe=repo.run('recipe',pid)
                 require(recipe and all(repo.one('stock_lock',r['IngredientID']) for r in recipe), '上架前请配置配方和物料库存')
         else:
             require(not active, '新商品请先下架保存、配置配方后上架','INVALID_INPUT',400)
-        result=repo.one('product_save',pid,code,name,size,price,active)
+        result=repo.one('product_save',pid,code,name,size,price,active,assigned_category)
         event(repo,actor,None,'PRODUCT_SAVE',reason=code)
         return result
     return mutation(actor,'manager','PRODUCT:'+str(pid),key,data,work)
@@ -51,18 +58,23 @@ def receipt(actor,data,key):
     qty=number(data.get('quantity'),'入库量',3,'999999999.999')
     note=text(data.get('note'),'入库原因',200)
     def work(repo):
-        require(repo.one('stock_lock',iid),'物料不存在','NOT_FOUND',404)
-        repo.one('inventory_change',iid,'INBOUND',qty,note)
+        lines=encoded([{'ingredient_id':iid,'quantity':qty}])
+        doc=repo.one('restock_create',note,lines)['RestockID']
+        repo.one('restock_receive',doc)
         event(repo,actor,None,'STOCK_RECEIPT',reason=note)
-        return {'ingredient_id':iid,'quantity':qty}
+        return {'ingredient_id':iid,'quantity':qty,'restock_id':doc}
     return mutation(actor,'manager','STOCK_RECEIPT',key,data,work)
 
 
 def ingredient(actor,data,key):
     actor.demand('MANAGE')
     name,unit=text(data.get('name'),'物料名称',60),text(data.get('unit'),'单位',10)
+    group=text(data.get('group','其他'),'原料品类',20)
+    target=data.get('target',0)
+    if target not in (0,'0'):
+        target=number(target,'补货目标',3,'999999999.999')
     def work(repo):
-        result=repo.one('ingredient_insert',name,unit)
+        result=repo.one('ingredient_insert',name,unit,group,target)
         event(repo,actor,None,'INGREDIENT_CREATE',reason=name)
         return result
     return mutation(actor,'manager','INGREDIENT_CREATE',key,data,work)
@@ -125,3 +137,44 @@ def delete_unused(actor,kind,identity,data,key):
         event(repo,actor,None,kind.upper()+'_DELETE',reason=f'{identity}: {reason}')
         return {'deleted':True,'id':identity}
     return mutation(actor,'manager',kind.upper()+'_DELETE:'+str(identity),key,data,work)
+
+
+def staff_permissions(actor, staff_id, data, key):
+    actor.demand('MANAGE')
+    require(set(data)=={'cashier','make'} and all(type(v) is bool for v in data.values()),
+            '请分别选择收银与制作权限', 'INVALID_INPUT', 400)
+    return mutation(actor,'manager',f'STAFF:{staff_id}',key,data,
+                    lambda repo: repo.one('staff_permissions_set',staff_id,data['cashier'],data['make']))
+
+
+def restock_create(actor, data, key):
+    actor.demand('MANAGE')
+    note = text(data.get('note'), '补货备注', 200)
+    rows = data.get('items')
+    require(isinstance(rows,list) and 1<=len(rows)<=50, '补货单应包含1至50项物料', 'INVALID_INPUT', 400)
+    lines = []
+    for row in rows:
+        require(isinstance(row,dict), '物料格式无效', 'INVALID_INPUT', 400)
+        lines.append({'ingredient_id':integer(row.get('ingredient_id'),'物料编号'),
+                      'quantity':number(row.get('quantity'),'补货量',3,'999999999.999')})
+    require(len({row['ingredient_id'] for row in lines})==len(lines), '同一物料只能出现一次', 'INVALID_INPUT', 400)
+    return mutation(actor,'manager','RESTOCK_CREATE',key,data,
+                    lambda repo: repo.one('restock_create',note,encoded(lines)))
+
+
+def restock_receive(actor, doc, data, key):
+    actor.demand('MANAGE')
+    return mutation(actor,'manager',f'RESTOCK_RECEIVE:{doc}',key,data,
+                    lambda repo: repo.one('restock_receive',doc))
+
+
+def product_stock_adjust(actor, product, data, key):
+    actor.demand('MANAGE')
+    quantity = integer(data.get('quantity'),'调整杯数',low=-100000,high=100000)
+    require(quantity!=0,'调整杯数不能为零','INVALID_INPUT',400)
+    note = text(data.get('note'),'调整原因',200)
+    def work(repo):
+        result = repo.run('product_stock_adjust',product,quantity,note)
+        event(repo,actor,None,'PRODUCT_STOCK_ADJUST',reason=note)
+        return {'items':result}
+    return mutation(actor,'manager',f'PRODUCT_STOCK:{product}',key,data,work)

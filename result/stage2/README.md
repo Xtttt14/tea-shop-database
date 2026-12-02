@@ -20,8 +20,8 @@
 
 数据库快照、源码哈希、测试报告、截图分别承担不同证据作用，不能只凭页面图判断事务正确。95项与75项为不同实验，不相加宣称为单轮测试数。[第二阶段AI使用记录](../../docs/stage2_ailog.md)已按E-R图、关系修复和补充、前端Web构建整理，分别说明AI输出、人工修改依据及验证结论。
 
-[本次整理说明](cleanup.md) · [历史归档](../../archive/README.md)
+[目录整理清单](organization-manifest.json) · [历史归档](../../archive/README.md)
 
 ## 文档整理后的唯一位置
 
-设计细节位于[docs/design](../../docs/design/README.md)，应用手册与接口位于[docs/application](../../docs/application/manual.md)，所有设计图和图源集中于[docs/diagrams](../../docs/diagrams)。旧审查已合并至[历史审查记录](reviews.md)。图片不再在本结果目录重复存储，本页直接引用唯一来源；原运行截图继续按批次保留。
+设计细节位于[设计文档](../../docs/design/README.md)，应用手册与接口位于[应用文档](../../docs/application/manual.md)，设计图与图源集中于[图表目录](../../docs/diagrams)。历史审查包括[权限复查](../../archive/stage2/application/recheck-20261014/README.md)、[字段冗余核对](../../archive/stage2/application/redundancy-review/README.md)和[修复验收](../../docs/application/inventory-security.md)。

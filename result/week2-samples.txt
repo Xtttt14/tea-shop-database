@@ -1,0 +1,118 @@
+﻿已将数据库上下文更改为 "TeaShopVerify_20261128_123549_A"。
+Coupon
+CouponID|CouponName|MinimumAmount|DiscountAmount|StartsAt|ExpiresAt
+--------|----------|-------------|--------------|--------|---------
+1|满20减3|20.00|3.00|2026-01-01 00:00:00|2027-01-01 00:00:00
+2|满30减5|30.00|5.00|2026-01-01 00:00:00|2027-01-01 00:00:00
+3|积分兑换5元券|30.00|5.00|2026-01-01 00:00:00|2027-01-01 00:00:00
+Delivery
+OrderID|Recipient|Phone|Address|RiderID|Status|PickedAt|DeliveredAt|ExceptionNote
+-------|---------|-----|-------|-------|------|--------|-----------|-------------
+1|示例收件人甲|TEST-PHONE-001|虚构地址：示例校园测试楼A|5|DELIVERED|2026-09-09 10:15:00|2026-09-09 10:35:00|NULL
+5|示例收件人乙|TEST-PHONE-001|虚构地址：示例校园测试楼B|5|DELIVERED|2026-09-09 14:15:00|2026-09-09 14:35:00|NULL
+6|示例收件人丙|TEST-PHONE-002|虚构地址：示例校园测试楼C|5|DELIVERED|2026-09-09 15:20:00|2026-09-09 15:40:00|NULL
+Employee
+EmployeeID|EmployeeCode|EmployeeName|Job|IsActive
+----------|------------|------------|---|--------
+1|E001|示例店长|MANAGER|1
+2|E002|示例收银|CASHIER|1
+3|E003|示例制作|MAKER|1
+Ingredient
+IngredientID|IngredientName|Unit
+------------|--------------|----
+1|茶汤|毫升
+2|牛奶|毫升
+3|杯具|套
+Member
+MemberID|MemberCode|DisplayName|Phone|Balance|Points
+--------|----------|-----------|-----|-------|------
+1|M001|测试会员甲|TEST-PHONE-001|88.00|35
+2|M002|测试会员乙|TEST-PHONE-002|.00|24
+MemberCoupon
+MemberCouponID|MemberID|CouponID|Status
+--------------|--------|--------|------
+1|1|1|USED
+2|1|2|AVAILABLE
+3|2|1|AVAILABLE
+OrderItem
+OrderID|LineNumber|ProductID|ProductName|CupSize|Quantity|UnitPrice|IsGift|Sugar|Temperature|LineAmount
+-------|----------|---------|-----------|-------|--------|---------|------|-----|-----------|----------
+1|1|1|原味奶茶|中杯|2|12.00|0|半糖|少冰|24.00
+2|1|2|原味奶茶|大杯|1|16.00|0|全糖|正常冰|16.00
+3|1|3|鲜奶茶|中杯|1|18.00|0|无糖|热|18.00
+OrderPromotionUsage
+OrderID|PromotionID|MemberCouponID|SourceType|PromotionNameSnapshot|DiscountAmount|AppliedAt
+-------|-----------|--------------|----------|---------------------|--------------|---------
+1|NULL|1|COUPON|满20减3|3.00|2026-09-09 10:00:00
+3|1|NULL|PROMOTION|鲜奶茶9折|1.80|2026-09-09 10:00:00
+Payment
+PaymentID|OrderID|Kind|Channel|Amount|Status|ReferenceNo|OriginalPaymentID|CreatedAt
+---------|-------|----|-------|------|------|-----------|-----------------|---------
+1|1|PAY|EXTERNAL|24.00|SUCCESS|DEMO-PAY-001|NULL|2026-09-09 16:00:00
+2|2|PAY|CASH|16.00|SUCCESS|DEMO-PAY-002|NULL|2026-09-09 16:00:00
+3|3|PAY|EXTERNAL|16.20|SUCCESS|DEMO-PAY-003|NULL|2026-09-09 16:00:00
+PointExchange
+ExchangeID|ExchangeNo|MemberID|CouponID|MemberCouponID|PointsCost|Status|ExchangedAt
+----------|----------|--------|--------|--------------|----------|------|-----------
+1|EXCHANGE-001|2|3|4|10|SUCCESS|2026-09-09 12:20:00
+905|EXCHANGE-WK02|1|3|905|10|SUCCESS|2026-09-09 16:05:00
+PointLedger
+PointID|MemberID|OrderID|ExchangeID|Kind|Delta
+-------|--------|-------|----------|----|-----
+1|1|1|NULL|EARN|21
+2|2|3|NULL|EARN|16
+3|1|4|NULL|EARN|12
+Product
+ProductID|ProductCode|ProductName|CupSize|Price|IsActive
+---------|-----------|-----------|-------|-----|--------
+1|TEA-M|原味奶茶|中杯|12.00|1
+2|TEA-L|原味奶茶|大杯|16.00|1
+3|MILK-M|鲜奶茶|中杯|18.00|1
+Promotion
+PromotionID|PromotionCode|PromotionName|PromotionType|ProductID|DiscountRate|StartsAt|ExpiresAt|IsActive
+-----------|-------------|-------------|-------------|---------|------------|--------|---------|--------
+1|DISC-MILK|鲜奶茶9折|DISCOUNT|3|.9000|2026-01-01 00:00:00|2027-01-01 00:00:00|1
+2|BOGO-TEA|原味奶茶买一送一|BUY_ONE_GET_ONE|1|NULL|2026-01-01 00:00:00|2027-01-01 00:00:00|1
+3|TOPUP-500|充500送25|RECHARGE_BONUS|NULL|NULL|2026-01-01 00:00:00|2027-01-01 00:00:00|1
+RechargeRecord
+RechargeID|RechargeNo|MemberID|PromotionID|PrincipalAmount|BonusAmount|Status|ExternalReferenceNo|RequestedAt|ConfirmedAt
+----------|----------|--------|-----------|---------------|-----------|------|-------------------|-----------|-----------
+1|TOPUP-001|1|NULL|100.00|.00|SUCCESS|DEMO-TOPUP-001|2026-09-09 09:00:00|2026-09-09 09:01:00
+2|TOPUP-002|2|3|500.00|25.00|FAILED|DEMO-TOPUP-002|2026-09-09 09:10:00|NULL
+3|TOPUP-003|2|NULL|50.00|.00|VERIFYING|DEMO-TOPUP-003|2026-09-09 09:20:00|NULL
+Recipe
+ProductID|IngredientID|Quantity
+---------|------------|--------
+1|1|200.000
+1|2|100.000
+1|3|1.000
+SalesOrder
+OrderID|OrderNo|MemberID|EmployeeID|Channel|Fulfillment|Status|CreatedAt|CompletedAt|GoodsAmount|DiscountAmount|DeliveryFee|Payable|MemberCouponID
+-------|-------|--------|----------|-------|-----------|------|---------|-----------|-----------|--------------|-----------|-------|--------------
+1|DEMO-001|1|2|ONLINE|DELIVERY|COMPLETED|2026-09-09 10:00:00|2026-09-09 10:35:00|24.00|3.00|3.00|24.00|1
+2|DEMO-002|NULL|2|COUNTER|PICKUP|COMPLETED|2026-09-09 11:00:00|2026-09-09 11:10:00|16.00|.00|.00|16.00|NULL
+3|DEMO-003|2|2|ONLINE|PICKUP|COMPLETED|2026-09-09 12:00:00|2026-09-09 12:10:00|18.00|1.80|.00|16.20|NULL
+Stock
+IngredientID|OnHand|Reserved
+------------|------|--------
+1|8600.000|.000
+2|9050.000|.000
+3|993.000|.000
+StockMovement
+MovementID|IngredientID|Kind|Delta|OrderID|EmployeeID|Note|CreatedAt
+----------|------------|----|-----|-------|----------|----|---------
+1|1|INBOUND|10000.000|NULL|4|初始入库|2026-09-09 16:00:00
+2|2|INBOUND|10000.000|NULL|4|初始入库|2026-09-09 16:00:00
+3|3|INBOUND|1000.000|NULL|4|初始入库|2026-09-09 16:00:00
+StockReservation
+ReservationID|OrderID|IngredientID|ReservedQuantity|Status|ReservedAt|ReleasedAt
+-------------|-------|------------|----------------|------|----------|----------
+1|1|1|400.000|CONSUMED|2026-09-09 10:00:00|2026-09-09 10:03:00
+2|1|2|200.000|CONSUMED|2026-09-09 10:00:00|2026-09-09 10:03:00
+3|1|3|2.000|CONSUMED|2026-09-09 10:00:00|2026-09-09 10:03:00
+WalletLedger
+WalletID|MemberID|Kind|Delta|OrderID|RechargeID|FundingType|ReferenceNo|CreatedAt
+--------|--------|----|-----|-------|----------|-----------|-----------|---------
+1|1|RECHARGE|100.00|NULL|1|PRINCIPAL|DEMO-TOPUP-001|2026-09-09 16:00:00
+2|1|SPEND|-12.00|4|NULL|PRINCIPAL|DEMO-WALLET-004|2026-09-09 16:00:00
+PASS: 20 sample tables shown; all sample writes rolled back

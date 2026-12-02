@@ -1,0 +1,45 @@
+{
+  "status": "PASSED",
+  "when": "2026-11-25T11:11:55",
+  "database": "TeaShopApp_Local20261117",
+  "backup_verified": true,
+  "before": {
+    "products": 3,
+    "ingredients": 3,
+    "orders": 6,
+    "accounts": 5,
+    "version": 1
+  },
+  "after": {
+    "products": 9,
+    "ingredients": 9,
+    "orders": 6,
+    "accounts": 5,
+    "version": 2
+  },
+  "preserved_original_order_member_and_permissions": true,
+  "home": 200,
+  "menu": 200,
+  "manager_login": 200,
+  "admin_interfaces": {
+    "staff": 200,
+    "sales": 200,
+    "restocks": 200,
+    "stock-audit": 200
+  },
+  "rechecked_at": "2026-11-25T11:18:10",
+  "shared_staff_portal": {
+    "manager": [
+      "CASHIER",
+      "MAKE",
+      "MANAGE"
+    ],
+    "cashier": [
+      "CASHIER"
+    ],
+    "maker": [
+      "MAKE"
+    ]
+  },
+  "cancellation_availability_and_audit_fields": "PASSED"
+}

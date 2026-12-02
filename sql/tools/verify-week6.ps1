@@ -1,6 +1,7 @@
 param(
  [string]$Server='.\SQLEXPRESS',
- [string]$Prefix=('TeaShopWeek6_'+(Get-Date -Format 'yyyyMMdd_HHmmss'))
+ [string]$Prefix=('TeaShopWeek6_'+(Get-Date -Format 'yyyyMMdd_HHmmss')),
+ [switch]$ExportBackup
 )
 $ErrorActionPreference='Stop'
 if($Prefix -notmatch '^TeaShopWeek6_[A-Za-z0-9_]{1,60}$'){throw 'Invalid isolated database prefix'}
@@ -58,12 +59,20 @@ RESTORE DATABASE [$target] FROM DISK=@backup WITH CHECKSUM,
 SELECT @backup AS BackupPath;
 "@
  Run-Sql master '01-backup-restore' $backupSql
- $backupPath=(& $exe -S $Server -E -C -b -h -1 -W -Q "SET NOCOUNT ON; SELECT CONVERT(nvarchar(4000),SERVERPROPERTY('InstanceDefaultDataPath'))+N'$Prefix.bak';" | Out-String).Trim()
- if($LASTEXITCODE -ne 0){throw 'Cannot locate verified backup'}
- Copy-Item -LiteralPath $backupPath -Destination (Join-Path $out 'v01-copy-only.bak')
- $manifest.backupSHA256=(Get-FileHash -LiteralPath (Join-Path $out 'v01-copy-only.bak')).Hash
  Run-File $target 'snapshot.sql' 'copy-snapshot'
  if((Get-FileHash (Join-Path $out 'v01-snapshot-before.txt')).Hash -ne (Get-FileHash (Join-Path $out 'copy-snapshot.txt')).Hash){throw 'Restored copy differs from baseline'}
+ $manifest.backupFile=$Prefix+'.bak'
+ $manifest.backupExport='ServerOnly'
+ $backupEvidence='- Verified backup retained on the SQL Server host: '+$manifest.backupFile
+ if($ExportBackup){
+  $backupPath=(& $exe -S $Server -E -C -b -h -1 -W -Q "SET NOCOUNT ON; SELECT CONVERT(nvarchar(4000),SERVERPROPERTY('InstanceDefaultDataPath'))+N'$Prefix.bak';" | Out-String).Trim()
+  if($LASTEXITCODE -ne 0){throw 'Cannot locate verified backup'}
+  $exportPath=Join-Path $out 'v01-copy-only.bak'
+  Copy-Item -LiteralPath $backupPath -Destination $exportPath
+  $manifest.backupSHA256=(Get-FileHash -LiteralPath $exportPath).Hash
+  $manifest.backupExport='Copied'
+  $backupEvidence='- [Baseline database backup](v01-copy-only.bak)'
+ }
  Run-File $target 'week6-baseline.sql' '02-baseline'
  # Test rejection of conflicting ownership without modifying the baseline DB.
  Run-Sql $target '03-conflict-inject' "UPDATE dbo.PointExchange SET MemberID=CASE WHEN MemberID=1 THEN 2 ELSE 1 END;"
@@ -102,7 +111,7 @@ Write-Host "Week 6 evidence: $out"
  '',
  '- [Manifest and SQL hashes](manifest.json)',
  '- [Backup and restore log](01-backup-restore.txt)',
- '- [Baseline database backup](v01-copy-only.bak)',
+ $backupEvidence,
  '- [Before migration results](02-baseline.txt)',
  '- [Migration output](09-migration.txt)',
  '- [Expected and actual regression results](10-regression.txt)',

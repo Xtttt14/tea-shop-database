@@ -72,7 +72,7 @@ SQL 脚本是本仓库现有的程序代码；未发现应用代码、ORM 或独
 | [查询](../../sql/query.sql)、[视图](../../sql/view.sql)、[授权](../../sql/role.sql) | 连接语义、统计口径、只读身份隔离 | C：查询/演示授权逻辑 |
 | [测试](../../sql/test.sql)、[固定样例](../../sql/02-seed.sql) | 样例对账及非法写入测试 | 事后/样例证据，不证明所有业务写入正确 |
 | [后续迁移](../../sql/migration.sql) | 兑换归属冲突检查及v1.0处置 | 后续版本证据，不属于v0.1约束 |
-| [历史SQL Server元数据核对](../../archive/stage2/migration/TeaShopWeek6_20261010_Final/er-schema-check.json) | v01表/列/类型、PK、FK | 历史数据库旁证；未收录NULL性、CHECK可信状态与全部唯一性元数据，不冒称全部现场验证 |
+| [历史SQL Server元数据核对](../../result/stage2/migration/evidence/er-schema-check.json) | v01表/列/类型、PK、FK | 历史数据库旁证；未收录NULL性、CHECK可信状态与全部唯一性元数据 |
 
 联系表逐条提供建表起始行定位；规则表逐项给出约束名、代码行为和业务章节。实体表给出完整CHECK原式及过滤索引，不能将字段注释中的“正整数”等未实现约定当成D。
 

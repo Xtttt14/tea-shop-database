@@ -1,7 +1,7 @@
 """Atomic inventory actions; quantities for orders come from stored business rows."""
 
 RETIRED = ('reserve', 'reservation_insert', 'reservation_delete', 'reservation_end',
-           'stock_consume', 'movement', 'stock_receipt', 'stock_adjust')
+           'stock_consume', 'movement', 'stock_receipt', 'stock_adjust', 'order_amount', 'member_points')
 
 
 def atomic(sql):
@@ -102,25 +102,8 @@ IF NOT EXISTS(SELECT 1 FROM app.AccountPermission WHERE AccountID=app.ActorID() 
 IF @state<>'PAID' OR NOT EXISTS(SELECT 1 FROM dbo.Payment WHERE OrderID=@order AND Kind='PAY' AND Status='SUCCESS' AND Amount=@amount)
  OR EXISTS(SELECT 1 FROM dbo.Payment WHERE OrderID=@order AND (Status IN('PENDING','VERIFYING') OR (Kind='REFUND' AND Status='SUCCESS')))
  THROW 57204,'Order cannot start production',1;
-IF NOT EXISTS(SELECT 1 FROM dbo.StockReservation WHERE OrderID=@order)
- OR EXISTS(SELECT 1 FROM dbo.StockReservation WHERE OrderID=@order AND Status<>'RESERVED')
- THROW 57204,'Reservation state mismatch',1;
 DECLARE @employee int=(SELECT EmployeeID FROM app.AppAccount WHERE AccountID=app.ActorID());
-DECLARE @iid int,@qty decimal(12,3);
-DECLARE ingredients CURSOR LOCAL FAST_FORWARD FOR SELECT IngredientID,ReservedQuantity
- FROM dbo.StockReservation WITH(UPDLOCK,HOLDLOCK) WHERE OrderID=@order ORDER BY IngredientID;
-OPEN ingredients; FETCH NEXT FROM ingredients INTO @iid,@qty;
-WHILE @@FETCH_STATUS=0
-BEGIN
- UPDATE dbo.Stock WITH(UPDLOCK,HOLDLOCK) SET OnHand=OnHand-@qty,Reserved=Reserved-@qty
- WHERE IngredientID=@iid AND Reserved>=@qty AND OnHand>=@qty;
- IF @@ROWCOUNT<>1 THROW 57204,'Inventory reservation mismatch',1;
- INSERT dbo.StockMovement(MovementID,IngredientID,Kind,Delta,OrderID,EmployeeID,Note)
- VALUES(NEXT VALUE FOR app.SeqStockMovement,@iid,'SALE',-@qty,@order,@employee,N'订单开始制作标准耗料');
- FETCH NEXT FROM ingredients INTO @iid,@qty;
-END;
-CLOSE ingredients; DEALLOCATE ingredients;
-UPDATE dbo.StockReservation SET Status='CONSUMED',ReleasedAt=SYSDATETIME() WHERE OrderID=@order AND Status='RESERVED';
+EXEC app.ConsumeOrderStock @order,@employee;
 UPDATE dbo.SalesOrder SET Status='MAKING' WHERE OrderID=@order AND Status='PAID';
 SELECT 1 AS Affected;
 """)
@@ -136,10 +119,8 @@ SET @delta=CASE @kind WHEN 'INBOUND' THEN @value WHEN 'LOSS' THEN -@value ELSE @
 IF @onhand+@delta<@reserved THROW 57204,'Adjustment would consume reserved stock',1;
 IF @delta<>0
 BEGIN
- UPDATE dbo.Stock SET OnHand=OnHand+@delta WHERE IngredientID=@id;
- INSERT dbo.StockMovement(MovementID,IngredientID,Kind,Delta,OrderID,EmployeeID,Note)
- VALUES(NEXT VALUE FOR app.SeqStockMovement,@id,@kind,@delta,NULL,
- (SELECT EmployeeID FROM app.AppAccount WHERE AccountID=app.ActorID()),@note);
+ DECLARE @employee int=(SELECT EmployeeID FROM app.AppAccount WHERE AccountID=app.ActorID());
+ EXEC app.ApplyStockDelta @id,@delta,@note,@employee,@kind;
 END;
 SELECT @delta AS Delta,CONVERT(bit,CASE WHEN @delta=0 THEN 0 ELSE 1 END) AS Changed;
 """)
