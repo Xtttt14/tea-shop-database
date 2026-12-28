@@ -1,0 +1,1 @@
+WITH Ranked AS (SELECT o.MemberID, o.OrderID, ROW_NUMBER() OVER (PARTITION BY o.MemberID ORDER BY o.CompletedAt DESC, o.OrderID DESC) AS rn FROM dbo.SalesOrder AS o WHERE o.Status = 'COMPLETED' AND o.MemberID IS NOT NULL AND o.CompletedAt >= '2026-09-09' AND o.CompletedAt < '2026-09-11') SELECT MemberID, OrderID FROM Ranked WHERE rn = 1 ORDER BY MemberID ASC

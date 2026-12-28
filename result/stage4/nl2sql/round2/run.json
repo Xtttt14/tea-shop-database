@@ -1,0 +1,36 @@
+{
+  "model": "deepseek-flash",
+  "created": 1798433357,
+  "usage": {
+    "prompt_tokens": 1391,
+    "completion_tokens": 3176,
+    "total_tokens": 4567,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1391
+  },
+  "id": "035134eb-f451-4685-ba4c-72fe6e908b07",
+  "request": {
+    "model": "deepseek-flash",
+    "messages": [
+      {
+        "role": "user",
+        "content": "根据所给模式为每题生成一条只读 SQL Server 查询，仅可用 SELECT 或 WITH ... SELECT，表和字段必须来自给定模式。按题目要求的列顺序返回，不附加列。说明所用表及关键条件。\n\n先检查业务粒度，再写 SQL。note 中交代每行代表什么、关键过滤与避免重复或遗漏的处理。SQL 分行排版，为计算列提供清晰别名。\n- 区分订单、明细、商品和原料。订单金额不得因连接多条明细重复累加，也不能通过对金额去重消除重复单。统计单数须判断是否需要去重；杯数累加前转 bigint。\n- 日期归属、状态与赠品按模式约定。日期范围用含起不含止的半开区间。需要连续日期时从起止日期动态生成，不要逐日罗列日期常量，返回 date 类型。\n- 保留零值对象时检查外连接条件位置、空值与计数。排序区分保留所有并列者和只选一条的情形。\n- 客单价优先 AVG，最终按要求四舍五入并转为 decimal(18,2)。避免中间取整。\n- 输出前复核 T-SQL 语法、列来源、结果排序和窗口分区。\n\n\n# 茶序门店查询模式\n\nSQL Server 2025 Express (17.0.1000.7)，dbo 架构。以下为 sql/01-schema.sql 的查询字段子集。PK 主键，FK 外键，? 可空。编号为 int，金额为 decimal(10,2) 元，库存及配方为 decimal(12,3)，时间为门店本地 datetime2(0)。文字列为 nvarchar，状态和渠道为 varchar。仅使用以下字段。\n\n- Product(ProductID PK, ProductName 菜单品名, CupSize 规格如中杯或大杯, Price 现价, IsActive bit 1在售0停售)。同名不同规格是不同商品。\n- Ingredient(IngredientID PK, IngredientName 原料名, Unit 计量单位如毫升、套)。\n- Stock(IngredientID PK FK→Ingredient, OnHand 账面量, Reserved 已预留量)。可用量为账面量减预留量，0≤预留量≤账面量。\n- Recipe(ProductID FK→Product, IngredientID FK→Ingredient, Quantity 每杯标准用量>0)，前两列联合主键。\n- Member(MemberID PK, DisplayName 会员昵称, Points 当前积分非负整数)。\n- SalesOrder(OrderID PK, MemberID? FK→Member 空表示散客, Channel 下单渠道 ONLINE/COUNTER, Status 状态 PENDING/PAID/MAKING/READY/DELIVERING/COMPLETED/CANCELLED/REFUNDED, CreatedAt 创建时间, CompletedAt? 完成时间, GoodsAmount 商品总额, DiscountAmount 优惠额, DeliveryFee 配送费, Payable 计算列应付=商品总额−优惠额+配送费)。\n- OrderItem(OrderID FK→SalesOrder, LineNumber int 行号, ProductID FK→Product, Quantity int 正杯数, UnitPrice 成交单价, IsGift bit 1赠品0正价行, LineAmount 计算列=杯数×成交单价)。前两列联合主键。赠品单价为零。同一订单同款可出现多行。\n\n沿用 app.ProductSalesSummary 和 app.SalesStatistics 的口径。销售只计 COMPLETED，按 CompletedAt 归日。销量按明细杯数含赠品，营业额按整单 Payable，商品销售额按 LineAmount。日期区间含首尾整天。\n\n\n01 哪些在售商品现价至少16元？列商品ID、品名、规格、现价，按现价降序，同价按ID升序。\n02 积分最高的两名会员是谁？列会员ID、昵称、积分，按积分降序，同分取ID小的在前。\n03 列出每种有库存记录的原料ID、原料名、单位和可用量，按原料ID升序。\n04 每款在售商品做10杯要用多少牛奶？列商品ID、牛奶用量（毫升，不用牛奶记0），按商品ID升序。\n05 2026年9月9日至10日每天完成多少单，营业额多少？列日期、订单数、营业额，按日期升序。\n06 2026年9月9日至10日各下单渠道的客单价是多少？列渠道、客单价（四舍五入两位），按渠道升序。\n07 2026年9月9日至10日各有销量商品卖了几杯，涉及多少笔订单？列商品ID、销量、订单数，按商品ID升序。\n08 2026年9月9日至10日哪些在售商品没有销量？列商品ID、品名，按ID升序。\n09 2026年9月9日至10日每位会员消费了多少钱？列会员ID、完成单数、消费总额，未消费也列出并填0，按会员ID升序。\n10 2026年9月9日至10日哪些完成订单的应付高于同期所有完成订单平均应付？列订单ID、应付，按ID升序。\n11 2026年9月9日至10日，含商品1的完成订单整单营业额合计多少？只列总额。\n12 2026年9月9日至10日按配方计算各种实际用到的原料理论消耗量。列原料ID、单位、用量，按ID升序。\n13 2026年9月9日至10日每个有消费的会员最后一笔完成订单是什么？完成时刻相同取订单ID大的。列会员ID、订单ID，按会员ID升序。\n14 2026年9月9日至10日每天销量最高的商品有哪些？保留并列第一，列日期、商品ID、杯数，按日期和商品ID升序。\n15 2026年9月9日至11日所有在售商品每天的销量及从9日开始的累计销量是多少？包含零销量日。列商品ID、日期、当日杯数、累计杯数，按商品ID、日期升序。\n\n\n请只返回 JSON 对象 {\"questions\":[{\"id\":1,\"sql\":\"...\",\"note\":\"...\"}]}，按题号升序覆盖全部15题。每条SQL不得有注释、GO或多条语句。"
+      }
+    ],
+    "response_format": {
+      "type": "json_object"
+    },
+    "temperature": 0,
+    "max_tokens": 8192,
+    "thinking": {
+      "type": "disabled"
+    }
+  }
+}

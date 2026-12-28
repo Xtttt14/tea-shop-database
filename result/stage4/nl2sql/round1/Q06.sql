@@ -1,0 +1,1 @@
+SELECT o.Channel, ROUND(SUM(o.Payable) / COUNT(*), 2) AS AvgOrderValue FROM dbo.SalesOrder AS o WHERE o.Status = 'COMPLETED' AND o.CompletedAt >= '2026-09-09' AND o.CompletedAt < '2026-09-11' GROUP BY o.Channel ORDER BY o.Channel ASC

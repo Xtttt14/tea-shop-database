@@ -1,0 +1,1 @@
+SELECT oi.ProductID, SUM(oi.Quantity) AS SalesQty, COUNT(DISTINCT o.OrderID) AS OrderCount FROM dbo.SalesOrder AS o JOIN dbo.OrderItem AS oi ON oi.OrderID = o.OrderID WHERE o.Status = 'COMPLETED' AND o.CompletedAt >= '2026-09-09' AND o.CompletedAt < '2026-09-11' GROUP BY oi.ProductID ORDER BY oi.ProductID ASC

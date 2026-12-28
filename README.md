@@ -1,8 +1,26 @@
 # 茶序奶茶店数据库应用
 
-当前版本 **v2.0** 使用 SQL Server、Flask 和原生 HTML/CSS/JavaScript。游客可浏览茶单，会员可下单、取消订单和查看积分。店长和店员使用同一个「门店人员登录」入口，由系统按权限分配操作页面。课程演示使用模拟支付。
+**v3.0 · 数据库数据调用与补货应用**。在 SQL Server、Flask 和原生 HTML/CSS/JavaScript 网站基础上，新增自然语言查询实验和预测驱动的补货事务。预测与补货通过独立实验库的 Python 和 SQL 脚本演示。原网站保留模拟支付、会员、店长和店员操作。
 
-## 第 1—13 周交付索引
+[打开课堂展示](result/stage4/demo.html) · [第四阶段报告与学期总结](docs/stage4_report.md) · [分工](docs/stage4_team.md) · [AI 日志](docs/stage4_ailog.md) · [个人总结参考稿](docs/course_reflections.md)
+
+## v3.0 复现入口
+
+解压完整项目后，从根目录使用 PowerShell。环境为 Windows、Python 3.13、SQL Server Express（实测 2025）、ODBC Driver 18 和有建库权限的 Windows 账号。数据库服务使用本机命名实例 `.\SQLEXPRESS`。展示页面可直接在浏览器离线打开，用方向键切换。
+
+1. [第 14 周](analysis/nl2sql/README.md)整理脱敏模式与题目，生成、审阅、执行并对照两轮 SQL。重放已有查询不需要 API 密钥。重新生成时仅在本地配置 DeepSeek。
+2. [第 15 周](analysis/dataset/README.md)构造交易并导出 CSV → [第 16 周](analysis/prediction/README.md)按商品训练与预测写回 → [第 17 周](result/stage4/restock/README.md)选择有效批次、事务入库、验证反馈。见[代码结构图与两条流程](docs/stage4_report.md)。
+
+```powershell
+python -m venv analysis/prediction/.venv
+$py = 'analysis/prediction/.venv/Scripts/python.exe'
+& $py -m pip install -r analysis/prediction/requirements.txt
+& $py analysis/replay.py
+```
+
+已配置环境可跳过创建和安装。重放脚本在新临时库执行第 15—17 周，结束后清理本次创建的库，结果写入 result/generated 下的独立目录。初次安装依赖以外不需要外部 API。已入库的实验库请使用 [只读追溯查询](sql/stage4/inspect_restock.sql)；需要保留新库时按各周说明逐步执行。
+
+## 第 1—17 周交付索引
 
 | 周次 | 交付内容 | 位置 |
 | --- | --- | --- |
@@ -17,6 +35,10 @@
 | 11 | 库存审计与订单完成触发器、排名、累计、移动平均 | [窗口函数](sql/stage3/window_query.sql)、[触发器](sql/stage3/trigger.sql) |
 | 12 | 递归层级查询、订单和补货事务、回滚与重复操作 | [递归查询](sql/stage3/recursive_query.sql)、[第三阶段报告](docs/stage3_report.md#第-12-周-层级与业务事务) |
 | 13 | 两会话锁等待、隔离级别、死锁、统一加锁顺序与库存竞争 | [重放说明](sql/stage3/README.md#重放第-1013-周)、[第三阶段结果](result/stage3/README.md) |
+| 14 | DeepSeek 自然语言转 SQL、两轮执行与空日复测 | [复现说明](analysis/nl2sql/README.md)、[实验分析](result/stage4/nl2sql/README.md)、[逐题对照](result/stage4/nl2sql/comparison.html) |
+| 15 | 90 天合成订单、商品日销量及时间划分 | [生成与复现](analysis/dataset/README.md)、[数据说明](result/stage4/dataset/README.md)、[质量检查](result/stage4/dataset/quality.json) |
+| 16 | 按商品线性回归、次日预测写回及原料建议 | [复现与结构图](analysis/prediction/README.md)、[实测报告](result/stage4/prediction/README.md)、[交互图表](result/stage4/prediction/forecast.html) |
+| 17 | 预测驱动补货、回滚反馈与并发去重 | [补货事务](sql/stage4/restock_transaction.sql)、[实测证据](result/stage4/restock/README.md)、[阶段报告](docs/stage4_report.md) |
 
 [阶段报告、分工与 AI 日志总览](result/README.md)
 
@@ -64,7 +86,9 @@ $env:TEA_TEST_INDEPENDENT='0'
 
 ## 目录
 
+- [analysis](analysis) 保存第四阶段自然语言查询、数据构造和销量预测脚本。
+
 - [docs](docs) 保存需求、数据字典、设计图源、手册、阶段报告、分工及 AI 日志。
-- [sql](sql) 保存基础库、查询、迁移、应用及第三阶段 SQL。
+- [sql](sql) 保存基础库、查询、迁移、应用、[第三阶段程序对象与并发实验](sql/stage3)及[第四阶段 SQL](sql/stage4)。
 - [webapp](webapp) 保存服务入口、应用、前端和测试。
 - [result](result) 保存正式验收证据。[archive](archive/README.md) 保存第一阶段及第二阶段应用的历史证据。

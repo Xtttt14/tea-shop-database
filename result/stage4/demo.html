@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>茶序 · 从一杯奶茶到一张补货单</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ea;color:#143e35;font:17px/1.7 "Microsoft YaHei",sans-serif}
+header,main,footer{max-width:1120px;margin:auto;padding:22px 4%}
+header,footer,nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #b1c8bb}header strong{font:700 26px serif}small{letter-spacing:2px;color:#576b62}
+a{color:#146452;text-underline-offset:5px}nav a,footer a{padding:7px 14px;text-decoration:none;border-radius:7px}
+a[aria-current],footer a{background:#164b40;color:white}
+article{display:none}article:target,main:not(:has(:target)) article:first-child{display:block}
+h1{font:700 clamp(30px,4vw,48px)/1.4 "Microsoft YaHei",sans-serif;letter-spacing:-1px;margin:12px 0 18px}
+h2{font-size:21px;margin:12px 0}p{max-width:900px;margin:12px 0 20px}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin:24px 0}
+section div{border-top:3px solid #337461;padding:15px 0}b{display:block;color:#a5461b;font:600 40px/1.35 Georgia,serif}
+table{border-collapse:collapse;width:100%;background:#fffef8}th,td{text-align:left;padding:10px 14px;border-bottom:1px solid #d3dfd6}
+aside{background:#e2ede4;padding:20px;border-left:4px solid #236a57;margin:20px 0}footer{border-top:1px solid #b1c8bb}
+@media print{article{display:block;break-after:page}nav,footer{display:none}}
+</style>
+<header><strong>茶序　<small>数据库实验 v3.0</small></strong>
+<nav><a href="#sql">01 查询</a><a href="#sales">02 销量</a><a href="#model">03 预测</a><a href="#stock">04 补货</a><a href="#check">05 验证</a></nav></header>
+<main>
+<article id="sql"><small>第 14 周　/　自然语言转 SQL</small><h1>一天没卖出奶茶，日报应该显示什么？</h1>
+<p>对同样 15 个业务问题，两轮生成的 SQL 在原始样本上全部通过。把 9 月 10 日的完成订单移出统计范围后，差异就出现了。</p>
+<table><tr><th>Q05 每日订单与营业额</th><th>9 月 9 日</th><th>9 月 10 日</th></tr>
+<tr><td>首轮 · 按订单分组</td><td>6 单，104.20 元</td><td>缺少整行</td></tr>
+<tr><td>第二轮 · 日期左连接订单</td><td>6 单，104.20 元</td><td>0 单，0 元</td></tr></table>
+<aside>改进模板时加入日期序列、保留零值和按业务粒度统计的要求。计入空日测试后，全部样本通过的题目由 14 道增至 15 道。</aside>
+<a href="nl2sql/comparison.html#q05">查看两轮原始 SQL 与实测结果 ↗</a></article>
+<article id="sales"><small>第 15 周　/　数据集</small><h1>90 天，每款商品每天都有一行</h1>
+<section><div><b>6,986</b>合成订单</div><div><b>6,721</b>已完成订单</div><div><b>10,930</b>售出杯数</div><div><b>810</b>商品日记录</div></section>
+<p>排除 265 笔取消订单，按完成日累加明细数量。把 9 款商品与 90 个日期组合后，炭焙乌龙的 3 个空销售日补为 0。</p>
+<aside>时间顺序固定。9 月 29 日至 12 月 9 日训练，12 月 10 日至 27 日测试。工作日、普通周末和国庆假期日均销量分别为 106.72、143.35 和 175.71 杯。</aside>
+<a href="dataset/full_dataset.csv">完整数据 ↗</a>　<a href="dataset/quality.json">质量检查 ↗</a></article>
+<article id="model"><small>第 16 周　/　线性回归</small><h1>明天预计卖 109.72 杯，按 114 杯备料</h1>
+<p>每款商品单独拟合。用周末、假期、昨日和上周同日销量、过去七日均值预测下一天。负数截为零，每款单独向上取整。</p>
+<table><tr><th>162 条测试记录</th><th>MAE（杯）</th><th>RMSE（杯）</th></tr>
+<tr><td>前一天销量</td><td>3.93</td><td>5.29</td></tr><tr><td>上周同日销量</td><td>4.20</td><td>5.37</td></tr>
+<tr><td>线性回归</td><td>3.00</td><td>3.97</td></tr></table>
+<aside>评估后再用全历史拟合，预测 2026 年 12 月 28 日。测试期没有法定假期，节日效果还需要更多样本验证。</aside>
+<a href="prediction/forecast.html">切换商品查看实际销量与预测曲线 ↗</a></article>
+<article id="stock"><small>第 17 周　/　运行 3　→　补货单 2</small><h1>五款饮品共用牛奶，库存只扣算一次</h1>
+<section><div><b>10,710</b>配方需求（毫升）</div><div><b>+ 2,400</b>安全库存</div><div><b>− 3,340</b>已有可用量</div><div><b>9,770</b>实际补入</div></section>
+<p>按商品杯数乘以每杯用量，再汇总到原料。牛奶库存由 3,340 毫升增至 13,110 毫升。</p>
+<aside>共 6 种原料入库。杯具、茉莉茶汤、白桃果肉库存充足，保留零值反馈，不创建无效单据行。</aside>
+<a href="restock/product_trace.csv">27 条配方贡献 ↗</a>　<a href="restock/feedback.csv">反馈明细 ↗</a></article>
+<article id="check"><small>第 17 周　/　事务与并发</small><h1>两个会话同时收货，库存只增加一次</h1>
+<table><tr><th>测试</th><th>实测结果</th></tr>
+<tr><td>日期过期、岗位不符、预测不完整</td><td>均未进入实际入库</td></tr>
+<tr><td>写库存后、确认收货前注入异常</td><td>单据和库存回滚，独立保留失败反馈</td></tr>
+<tr><td>两个会话并发提交</td><td>均返回补货单 2，仅一次 Changed 为真</td></tr>
+<tr><td>再次提交</td><td>单据、库存、流水和审计数量不变</td></tr></table>
+<aside>从原始订单到预测，再到原料入库，每一步均可按运行编号、商品编号和补货单号核查。</aside>
+<a href="restock/checks.json">并发与回滚证据 ↗</a>　<a href="restock/movements.csv">库存流水 ↗</a></article>
+</main><footer><a id="prev" href="#check">← 上一页</a><small id="position">01 / 05</small><a id="next" href="#sales">下一页 →</a></footer>
+<script>
+const pages=[...document.querySelectorAll('nav a')];
+function show(){
+ const i=Math.max(0,pages.findIndex(a=>a.hash===location.hash));
+ pages.forEach((a,j)=>a.toggleAttribute('aria-current',i===j));
+ document.querySelector('#position').textContent='0'+(i+1)+' / 05';
+ document.querySelector('#prev').href=pages[(i+4)%5].hash;
+ document.querySelector('#next').href=pages[(i+1)%5].hash;
+ window.scrollTo(0,0);
+}
+addEventListener('hashchange',show);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')location.hash=document.querySelector('#next').hash;
+ if(e.key==='ArrowLeft')location.hash=document.querySelector('#prev').hash});
+show();
+</script></html>

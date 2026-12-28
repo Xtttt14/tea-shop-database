@@ -1,0 +1,21 @@
+{
+  "database": "TeaShopTest_W15_20261227",
+  "run_ids": [
+    1,
+    2,
+    3
+  ],
+  "forecast_date": "2026-12-28",
+  "data_version": "666f0cee783c2c750a1ada8f68aba51eb45f66b6a9976d447ac0846ed19abb1c",
+  "test_rows": 162,
+  "mae": 3.0038510447241378,
+  "rmse": 3.9657096116715076,
+  "predicted": 109.72322620445956,
+  "planned": 114,
+  "positive_suggestions": 6,
+  "rollback": "PASS",
+  "repeat": "PASS",
+  "metrics": "PASS",
+  "recipe": "PASS",
+  "inventory_unchanged": "PASS"
+}

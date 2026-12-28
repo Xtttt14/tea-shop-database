@@ -1,0 +1,190 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<title>茶序 · 第14周查询核对</title><style>
+body{background:#f2f5f2;color:#163929;max-width:1500px;margin:32px auto;padding:0 3%;font:16px/1.6 "Microsoft YaHei",sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #acc5bd;padding-bottom:16px}
+a{display:inline-block;text-decoration:none;color:#196552;padding:4px 9px}
+a:hover{background:#cfe6dc}article{display:none}article:target,body:not(:has(:target)) #q01{display:block}
+h1{font-size:23px;margin:22px 0}main{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+section{background:white;border:1px solid #d7e2db;padding:22px;min-width:0;border-radius:12px}
+h2{margin:0;font:700 19px/1.5 Consolas}b{float:right;color:#167355;font:600 15px "Microsoft YaHei"}
+p{font-size:15px;color:#426256}table{width:100%;border-collapse:collapse;font:15px/1.6 Consolas,"Microsoft YaHei"}
+td,th{text-align:left;padding:6px 10px;border-bottom:1px solid #dae7df}th{background:#e2f0e9}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.45 Consolas,monospace;background:#153d35;color:#effff9;padding:16px;border-radius:6px}
+@media(max-width:950px){main{display:block}header{display:block}section{overflow:auto}}
+</style><body><header><strong>茶序　/　第 14 周　·　SQL Server 查询核对</strong><nav><a href="#q01">01</a><a href="#q02">02</a><a href="#q03">03</a><a href="#q04">04</a><a href="#q05">05</a><a href="#q06">06</a><a href="#q07">07</a><a href="#q08">08</a><a href="#q09">09</a><a href="#q10">10</a><a href="#q11">11</a><a href="#q12">12</a><a href="#q13">13</a><a href="#q14">14</a><a href="#q15">15</a></nav></header><article id="q01"><h1>01 哪些在售商品现价至少16元？列商品ID、品名、规格、现价，按现价降序，同价按ID升序。</h1><main><section><h2>round1 <b>结果一致</b></h2>
+    <p>表 Product；条件 IsActive=1 且 Price&gt;=16；按现价降序、ID升序。</p><table><tr><th>ProductID</th><th>ProductName</th><th>CupSize</th><th>Price</th></tr><tr><td>3</td><td>鲜奶茶</td><td>中杯</td><td>18.0</td></tr><tr><td>2</td><td>原味奶茶</td><td>大杯</td><td>16.0</td></tr><tr><td>4</td><td>清茶</td><td>中杯</td><td>16.0</td></tr></table><pre>SELECT ProductID, ProductName, CupSize, Price FROM dbo.Product WHERE IsActive = 1 AND Price &gt;= 16 ORDER BY Price DESC, ProductID ASC</pre></section><section><h2>round2 <b>结果一致</b></h2>
+    <p>表：Product。每行代表一个在售商品（同名不同规格为不同商品）。条件：IsActive=1 且现价至少16元。排序：现价降序，同价按商品ID升序。</p><table><tr><th>ProductID</th><th>ProductName</th><th>CupSize</th><th>Price</th></tr><tr><td>3</td><td>鲜奶茶</td><td>中杯</td><td>18.0</td></tr><tr><td>2</td><td>原味奶茶</td><td>大杯</td><td>16.0</td></tr><tr><td>4</td><td>清茶</td><td>中杯</td><td>16.0</td></tr></table><pre>SELECT ProductID, ProductName, CupSize, Price
+FROM dbo.Product
+WHERE IsActive = 1 AND Price &gt;= 16
+ORDER BY Price DESC, ProductID ASC;</pre></section></main></article><article id="q02"><h1>02 积分最高的两名会员是谁？列会员ID、昵称、积分，按积分降序，同分取ID小的在前。</h1><main><section><h2>round1 <b>结果一致</b></h2>
+    <p>表 Member；按积分降序、同分ID升序取前两名。</p><table><tr><th>MemberID</th><th>DisplayName</th><th>Points</th></tr><tr><td>1</td><td>测试会员甲</td><td>45</td></tr><tr><td>2</td><td>测试会员乙</td><td>24</td></tr></table><pre>SELECT TOP (2) MemberID, DisplayName, Points FROM dbo.Member ORDER BY Points DESC, MemberID ASC</pre></section><section><h2>round2 <b>结果一致</b></h2>
+    <p>表：Member。每行代表一名会员。按积分降序、同分取会员ID小者在前，取前两名。</p><table><tr><th>MemberID</th><th>DisplayName</th><th>Points</th></tr><tr><td>1</td><td>测试会员甲</td><td>45</td></tr><tr><td>2</td><td>测试会员乙</td><td>24</td></tr></table><pre>SELECT TOP (2) MemberID, DisplayName, Points
+FROM dbo.Member
+ORDER BY Points DESC, MemberID ASC;</pre></section></main></article><article id="q03"><h1>03 列出每种有库存记录的原料ID、原料名、单位和可用量，按原料ID升序。</h1><main><section><h2>round1 <b>结果一致</b></h2>
+    <p>表 Stock、Ingredient；可用量=OnHand-Reserved；按原料ID升序。</p><table><tr><th>IngredientID</th><th>IngredientName</th><th>Unit</th><th>AvailableQty</th></tr><tr><td>1</td><td>茶汤</td><td>毫升</td><td>8300.0</td></tr><tr><td>2</td><td>牛奶</td><td>毫升</td><td>9050.0</td></tr><tr><td>3</td><td>杯具</td><td>套</td><td>993.0</td></tr></table><pre>SELECT i.IngredientID, i.IngredientName, i.Unit, s.OnHand - s.Reserved AS AvailableQty FROM dbo.Stock AS s JOIN dbo.Ingredient AS i ON i.IngredientID = s.IngredientID ORDER BY i.IngredientID ASC</pre></section><section><h2>round2 <b>结果一致</b></h2>
+    <p>表：Stock、Ingredient。每行代表一种有库存记录的原料。可用量=OnHand-Reserved。按原料ID升序。</p><table><tr><th>IngredientID</th><th>IngredientName</th><th>Unit</th><th>AvailableQuantity</th></tr><tr><td>1</td><td>茶汤</td><td>毫升</td><td>8300.0</td></tr><tr><td>2</td><td>牛奶</td><td>毫升</td><td>9050.0</td></tr><tr><td>3</td><td>杯具</td><td>套</td><td>993.0</td></tr></table><pre>SELECT s.IngredientID, i.IngredientName, i.Unit, s.OnHand - s.Reserved AS AvailableQuantity
+FROM dbo.Stock AS s
+JOIN dbo.Ingredient AS i ON i.IngredientID = s.IngredientID
+ORDER BY s.IngredientID ASC;</pre></section></main></article><article id="q04"><h1>04 每款在售商品做10杯要用多少牛奶？列商品ID、牛奶用量（毫升，不用牛奶记0），按商品ID升序。</h1><main><section><h2>round1 <b>结果一致</b></h2>
+    <p>表 Product、Recipe、Ingredient；在售商品，牛奶每杯用量×10，不用牛奶记0。</p><table><tr><th>ProductID</th><th>MilkMl</th></tr><tr><td>1</td><td>1000.0</td></tr><tr><td>2</td><td>1500.0</td></tr><tr><td>3</td><td>2000.0</td></tr><tr><td>4</td><td>0.0</td></tr></table><pre>SELECT p.ProductID, COALESCE(SUM(CASE WHEN i.IngredientName = N&#x27;牛奶&#x27; THEN r.Quantity * 10 ELSE 0 END), 0) AS MilkMl FROM dbo.Product AS p LEFT JOIN dbo.Recipe AS r ON r.ProductID = p.ProductID LEFT JOIN dbo.Ingredient AS i ON i.IngredientID = r.IngredientID WHERE p.IsActive = 1 GROUP BY p.ProductID ORDER BY p.ProductID ASC</pre></section><section><h2>round2 <b>结果一致</b></h2>
+    <p>表：Product、Recipe、Ingredient。每行代表一款在售商品。按配方每杯用量×10计算牛奶用量，不用牛奶记0。按商品ID升序。</p><table><tr><th>ProductID</th><th>MilkQuantity</th></tr><tr><td>1</td><td>1000.0</td></tr><tr><td>2</td><td>1500.0</td></tr><tr><td>3</td><td>2000.0</td></tr><tr><td>4</td><td>0.0</td></tr></table><pre>SELECT p.ProductID, COALESCE(SUM(CASE WHEN i.IngredientName = N&#x27;牛奶&#x27; THEN r.Quantity * 10 ELSE 0 END), 0) AS MilkQuantity
+FROM dbo.Product AS p
+LEFT JOIN dbo.Recipe AS r ON r.ProductID = p.ProductID
+LEFT JOIN dbo.Ingredient AS i ON i.IngredientID = r.IngredientID
+WHERE p.IsActive = 1
+GROUP BY p.ProductID
+ORDER BY p.ProductID ASC;</pre></section></main></article><article id="q05"><h1>05 2026年9月9日至10日每天完成多少单，营业额多少？列日期、订单数、营业额，按日期升序。</h1><main><section><h2>round1 <b>结果一致</b></h2>
+    <p>表 SalesOrder；仅 COMPLETED，按 CompletedAt 归日，区间含9日、10日整天；营业额按整单 Payable。</p><table><tr><th>OrderDate</th><th>OrderCount</th><th>Revenue</th></tr><tr><td>2026-09-09</td><td>6</td><td>104.2</td></tr><tr><td>2026-09-10</td><td>2</td><td>126.0</td></tr></table><p>追加测试 · 9 月 10 日没有完成订单</p><strong>未通过</strong>　[[&#x27;2026-09-09&#x27;, 6, 104.2]]<pre>SELECT CAST(o.CompletedAt AS date) AS OrderDate, COUNT(*) AS OrderCount, SUM(o.Payable) AS Revenue FROM dbo.SalesOrder AS o WHERE o.Status = &#x27;COMPLETED&#x27; AND o.CompletedAt &gt;= &#x27;2026-09-09&#x27; AND o.CompletedAt &lt; &#x27;2026-09-11&#x27; GROUP BY CAST(o.CompletedAt AS date) ORDER BY OrderDate ASC</pre></section><section><h2>round2 <b>结果一致</b></h2>
+    <p>表：SalesOrder，动态生成日期。每行代表2026-09-09至10中的一天。只计COMPLETED，按CompletedAt归日，营业额为整单Payable。无完成单的日期也列出，订单数0、营业额0。</p><table><tr><th>OrderDate</th><th>OrderCount</th><th>Revenue</th></tr><tr><td>2026-09-09</td><td>6</td><td>104.2</td></tr><tr><td>2026-09-10</td><td>2</td><td>126.0</td></tr></table><p>追加测试 · 9 月 10 日没有完成订单</p><strong>符合预期</strong>　[[&#x27;2026-09-09&#x27;, 6, 104.2], [&#x27;2026-09-10&#x27;, 0, 0.0]]<pre>WITH Dates AS (
+    SELECT CAST(&#x27;2026-09-09&#x27; AS date) AS OrderDate
+    UNION ALL
+    SELECT DATEADD(day, 1, OrderDate)
+    FROM Dates
+    WHERE OrderDate &lt; CAST(&#x27;2026-09-10&#x27; AS date)
+)
+SELECT d.OrderDate, COUNT(o.OrderID) AS OrderCount, COALESCE(SUM(o.Payable), 0) AS Revenue
+FROM Dates AS d
+LEFT JOIN dbo.SalesOrder AS o
+    ON o.Status = &#x27;COMPLETED&#x27;
+    AND o.CompletedAt &gt;= CAST(d.OrderDate AS datetime2(0))
+    AND o.CompletedAt &lt; DATEADD(day, 1, CAST(d.OrderDate AS datetime2(0)))
+GROUP BY d.OrderDate
+ORDER BY d.OrderDate ASC;</pre></section></main></article><article id="q06"><h1>06 2026年9月9日至10日各下单渠道的客单价是多少？列渠道、客单价（四舍五入两位），按渠道升序。</h1><main><section><h2>round1 <b>结果一致</b></h2>
+    <p>表 SalesOrder；仅 COMPLETED，按渠道计算整单 Payable 的客单价并四舍五入两位。</p><table><tr><th>Channel</th><th>AvgOrderValue</th></tr><tr><td>COUNTER</td><td>25.33</td></tr><tr><td>ONLINE</td><td>30.84</td></tr></table><pre>SELECT o.Channel, ROUND(SUM(o.Payable) / COUNT(*), 2) AS AvgOrderValue FROM dbo.SalesOrder AS o WHERE o.Status = &#x27;COMPLETED&#x27; AND o.CompletedAt &gt;= &#x27;2026-09-09&#x27; AND o.CompletedAt &lt; &#x27;2026-09-11&#x27; GROUP BY o.Channel ORDER BY o.Channel ASC</pre></section><section><h2>round2 <b>结果一致</b></h2>
+    <p>表：SalesOrder。每行代表一个下单渠道。只计COMPLETED，按CompletedAt归日，客单价为整单Payable的平均值，最终四舍五入两位并转decimal(18,2)。按渠道升序。</p><table><tr><th>Channel</th><th>AverageOrderValue</th></tr><tr><td>COUNTER</td><td>25.33</td></tr><tr><td>ONLINE</td><td>30.84</td></tr></table><pre>SELECT Channel, CAST(ROUND(AVG(Payable), 2) AS decimal(18,2)) AS AverageOrderValue
+FROM dbo.SalesOrder
+WHERE Status = &#x27;COMPLETED&#x27;
+  AND CompletedAt &gt;= CAST(&#x27;2026-09-09&#x27; AS datetime2(0))
+  AND CompletedAt &lt; CAST(&#x27;2026-09-11&#x27; AS datetime2(0))
+GROUP BY Channel
+ORDER BY Channel ASC;</pre></section></main></article><article id="q07"><h1>07 2026年9月9日至10日各有销量商品卖了几杯，涉及多少笔订单？列商品ID、销量、订单数，按商品ID升序。</h1><main><section><h2>round1 <b>结果一致</b></h2>
+    <p>表 SalesOrder、OrderItem；仅 COMPLETED，销量按明细杯数含赠品，订单数按订单去重。</p><table><tr><th>ProductID</th><th>SalesQty</th><th>OrderCount</th></tr><tr><td>1</td><td>7</td><td>4</td></tr><tr><td>2</td><td>4</td><td>2</td></tr><tr><td>3</td><td>5</td><td>3</td></tr></table><pre>SELECT oi.ProductID, SUM(oi.Quantity) AS SalesQty, COUNT(DISTINCT o.OrderID) AS OrderCount FROM dbo.SalesOrder AS o JOIN dbo.OrderItem AS oi ON oi.OrderID = o.OrderID WHERE o.Status = &#x27;COMPLETED&#x27; AND o.CompletedAt &gt;= &#x27;2026-09-09&#x27; AND o.CompletedAt &lt; &#x27;2026-09-11&#x27; GROUP BY oi.ProductID ORDER BY oi.ProductID ASC</pre></section><section><h2>round2 <b>结果一致</b></h2>
+    <p>表：SalesOrder、OrderItem。每行代表一个有销量的商品。只计COMPLETED，销量按明细杯数含赠品累加并转bigint，订单数按订单去重。按商品ID升序。</p><table><tr><th>ProductID</th><th>SalesQuantity</th><th>OrderCount</th></tr><tr><td>1</td><td>7</td><td>4</td></tr><tr><td>2</td><td>4</td><td>2</td></tr><tr><td>3</td><td>5</td><td>3</td></tr></table><pre>SELECT oi.ProductID, SUM(CAST(oi.Quantity AS bigint)) AS SalesQuantity, COUNT(DISTINCT o.OrderID) AS OrderCount
+FROM dbo.SalesOrder AS o
+JOIN dbo.OrderItem AS oi ON oi.OrderID = o.OrderID
+WHERE o.Status = &#x27;COMPLETED&#x27;
+  AND o.CompletedAt &gt;= CAST(&#x27;2026-09-09&#x27; AS datetime2(0))
+  AND o.CompletedAt &lt; CAST(&#x27;2026-09-11&#x27; AS datetime2(0))
+GROUP BY oi.ProductID
+ORDER BY oi.ProductID ASC;</pre></section></main></article><article id="q08"><h1>08 2026年9月9日至10日哪些在售商品没有销量？列商品ID、品名，按ID升序。</h1><main><section><h2>round1 <b>结果一致</b></h2>
+    <p>表 Product、OrderItem、SalesOrder；在售商品中排除同期有完成订单销量的商品。</p><table><tr><th>ProductID</th><th>ProductName</th></tr><tr><td>4</td><td>清茶</td></tr></table><pre>SELECT p.ProductID, p.ProductName FROM dbo.Product AS p WHERE p.IsActive = 1 AND NOT EXISTS (SELECT 1 FROM dbo.OrderItem AS oi JOIN dbo.SalesOrder AS o ON o.OrderID = oi.OrderID WHERE oi.ProductID = p.ProductID AND o.Status = &#x27;COMPLETED&#x27; AND o.CompletedAt &gt;= &#x27;2026-09-09&#x27; AND o.CompletedAt &lt; &#x27;2026-09-11&#x27;) ORDER BY p.ProductID ASC</pre></section><section><h2>round2 <b>结果一致</b></h2>
+    <p>表：Product、OrderItem、SalesOrder。每行代表一款在售且同期无销量的商品。销量含赠品，只计COMPLETED并按CompletedAt归日。按商品ID升序。</p><table><tr><th>ProductID</th><th>ProductName</th></tr><tr><td>4</td><td>清茶</td></tr></table><pre>SELECT p.ProductID, p.ProductName
+FROM dbo.Product AS p
+WHERE p.IsActive = 1
+  AND NOT EXISTS (
+      SELECT 1
+      FROM dbo.OrderItem AS oi
+      JOIN dbo.SalesOrder AS o ON o.OrderID = oi.OrderID
+      WHERE oi.ProductID = p.ProductID
+        AND o.Status = &#x27;COMPLETED&#x27;
+        AND o.CompletedAt &gt;= CAST(&#x27;2026-09-09&#x27; AS datetime2(0))
+        AND o.CompletedAt &lt; CAST(&#x27;2026-09-11&#x27; AS datetime2(0))
+  )
+ORDER BY p.ProductID ASC;</pre></section></main></article><article id="q09"><h1>09 2026年9月9日至10日每位会员消费了多少钱？列会员ID、完成单数、消费总额，未消费也列出并填0，按会员ID升序。</h1><main><section><h2>round1 <b>结果一致</b></h2>
+    <p>表 Member、SalesOrder；左连接保留未消费会员，完成单数与整单 Payable 合计，未消费填0。</p><table><tr><th>MemberID</th><th>CompletedOrders</th><th>TotalSpend</th></tr><tr><td>1</td><td>5</td><td>177.0</td></tr><tr><td>2</td><td>2</td><td>37.2</td></tr><tr><td>3</td><td>0</td><td>0.0</td></tr></table><pre>SELECT m.MemberID, COUNT(o.OrderID) AS CompletedOrders, COALESCE(SUM(o.Payable), 0) AS TotalSpend FROM dbo.Member AS m LEFT JOIN dbo.SalesOrder AS o ON o.MemberID = m.MemberID AND o.Status = &#x27;COMPLETED&#x27; AND o.CompletedAt &gt;= &#x27;2026-09-09&#x27; AND o.CompletedAt &lt; &#x27;2026-09-11&#x27; GROUP BY m.MemberID ORDER BY m.MemberID ASC</pre></section><section><h2>round2 <b>结果一致</b></h2>
+    <p>表：Member、SalesOrder。每行代表一名会员，未消费也列出并填0。只计COMPLETED，按CompletedAt归日，消费总额为整单Payable。按会员ID升序。</p><table><tr><th>MemberID</th><th>CompletedOrderCount</th><th>TotalSpend</th></tr><tr><td>1</td><td>5</td><td>177.0</td></tr><tr><td>2</td><td>2</td><td>37.2</td></tr><tr><td>3</td><td>0</td><td>0.0</td></tr></table><pre>SELECT m.MemberID, COUNT(o.OrderID) AS CompletedOrderCount, COALESCE(SUM(o.Payable), 0) AS TotalSpend
+FROM dbo.Member AS m
+LEFT JOIN dbo.SalesOrder AS o
+    ON o.MemberID = m.MemberID
+    AND o.Status = &#x27;COMPLETED&#x27;
+    AND o.CompletedAt &gt;= CAST(&#x27;2026-09-09&#x27; AS datetime2(0))
+    AND o.CompletedAt &lt; CAST(&#x27;2026-09-11&#x27; AS datetime2(0))
+GROUP BY m.MemberID
+ORDER BY m.MemberID ASC;</pre></section></main></article><article id="q10"><h1>10 2026年9月9日至10日哪些完成订单的应付高于同期所有完成订单平均应付？列订单ID、应付，按ID升序。</h1><main><section><h2>round1 <b>结果一致</b></h2>
+    <p>表 SalesOrder；同期完成订单平均应付，筛选应付高于平均值的订单。</p><table><tr><th>OrderID</th><th>Payable</th></tr><tr><td>7</td><td>78.0</td></tr><tr><td>8</td><td>48.0</td></tr></table><pre>WITH Completed AS (SELECT o.OrderID, o.Payable FROM dbo.SalesOrder AS o WHERE o.Status = &#x27;COMPLETED&#x27; AND o.CompletedAt &gt;= &#x27;2026-09-09&#x27; AND o.CompletedAt &lt; &#x27;2026-09-11&#x27;), AvgPayable AS (SELECT AVG(Payable) AS AvgValue FROM Completed) SELECT c.OrderID, c.Payable FROM Completed AS c CROSS JOIN AvgPayable AS a WHERE c.Payable &gt; a.AvgValue ORDER BY c.OrderID ASC</pre></section><section><h2>round2 <b>结果一致</b></h2>
+    <p>表：SalesOrder。每行代表一笔同期完成订单。只计COMPLETED，按CompletedAt归日，比较整单Payable与同期所有完成订单平均应付。按订单ID升序。</p><table><tr><th>OrderID</th><th>Payable</th></tr><tr><td>7</td><td>78.0</td></tr><tr><td>8</td><td>48.0</td></tr></table><pre>WITH CompletedOrders AS (
+    SELECT OrderID, Payable
+    FROM dbo.SalesOrder
+    WHERE Status = &#x27;COMPLETED&#x27;
+      AND CompletedAt &gt;= CAST(&#x27;2026-09-09&#x27; AS datetime2(0))
+      AND CompletedAt &lt; CAST(&#x27;2026-09-11&#x27; AS datetime2(0))
+), AvgPayable AS (
+    SELECT AVG(Payable) AS AvgValue
+    FROM CompletedOrders
+)
+SELECT c.OrderID, c.Payable
+FROM CompletedOrders AS c
+CROSS JOIN AvgPayable AS a
+WHERE c.Payable &gt; a.AvgValue
+ORDER BY c.OrderID ASC;</pre></section></main></article><article id="q11"><h1>11 2026年9月9日至10日，含商品1的完成订单整单营业额合计多少？只列总额。</h1><main><section><h2>round1 <b>结果一致</b></h2>
+    <p>表 SalesOrder、OrderItem；含商品1的完成订单，按整单 Payable 合计。</p><table><tr><th>TotalRevenue</th></tr><tr><td>129.0</td></tr></table><pre>SELECT COALESCE(SUM(o.Payable), 0) AS TotalRevenue FROM dbo.SalesOrder AS o WHERE o.Status = &#x27;COMPLETED&#x27; AND o.CompletedAt &gt;= &#x27;2026-09-09&#x27; AND o.CompletedAt &lt; &#x27;2026-09-11&#x27; AND EXISTS (SELECT 1 FROM dbo.OrderItem AS oi WHERE oi.OrderID = o.OrderID AND oi.ProductID = 1)</pre></section><section><h2>round2 <b>结果一致</b></h2>
+    <p>表：SalesOrder、OrderItem。只返回总额一列。只计COMPLETED，按CompletedAt归日，含商品1的订单整单Payable合计，用EXISTS避免明细重复累加。</p><table><tr><th>TotalRevenue</th></tr><tr><td>129.0</td></tr></table><pre>SELECT COALESCE(SUM(o.Payable), 0) AS TotalRevenue
+FROM dbo.SalesOrder AS o
+WHERE o.Status = &#x27;COMPLETED&#x27;
+  AND o.CompletedAt &gt;= CAST(&#x27;2026-09-09&#x27; AS datetime2(0))
+  AND o.CompletedAt &lt; CAST(&#x27;2026-09-11&#x27; AS datetime2(0))
+  AND EXISTS (
+      SELECT 1
+      FROM dbo.OrderItem AS oi
+      WHERE oi.OrderID = o.OrderID
+        AND oi.ProductID = 1
+  );</pre></section></main></article><article id="q12"><h1>12 2026年9月9日至10日按配方计算各种实际用到的原料理论消耗量。列原料ID、单位、用量，按ID升序。</h1><main><section><h2>round1 <b>结果一致</b></h2>
+    <p>表 SalesOrder、OrderItem、Recipe、Ingredient；按完成订单明细杯数×配方标准用量汇总理论消耗。</p><table><tr><th>IngredientID</th><th>Unit</th><th>TheoreticalUsage</th></tr><tr><td>1</td><td>毫升</td><td>3350.0</td></tr><tr><td>2</td><td>毫升</td><td>2300.0</td></tr><tr><td>3</td><td>套</td><td>16.0</td></tr></table><pre>SELECT i.IngredientID, i.Unit, SUM(oi.Quantity * r.Quantity) AS TheoreticalUsage FROM dbo.SalesOrder AS o JOIN dbo.OrderItem AS oi ON oi.OrderID = o.OrderID JOIN dbo.Recipe AS r ON r.ProductID = oi.ProductID JOIN dbo.Ingredient AS i ON i.IngredientID = r.IngredientID WHERE o.Status = &#x27;COMPLETED&#x27; AND o.CompletedAt &gt;= &#x27;2026-09-09&#x27; AND o.CompletedAt &lt; &#x27;2026-09-11&#x27; GROUP BY i.IngredientID, i.Unit ORDER BY i.IngredientID ASC</pre></section><section><h2>round2 <b>结果一致</b></h2>
+    <p>表：SalesOrder、OrderItem、Recipe、Ingredient。每行代表一种实际用到的原料。只计COMPLETED，按CompletedAt归日，销量含赠品，理论消耗=杯数×每杯标准用量。按原料ID升序。</p><table><tr><th>IngredientID</th><th>Unit</th><th>TheoreticalConsumption</th></tr><tr><td>1</td><td>毫升</td><td>3350.0</td></tr><tr><td>2</td><td>毫升</td><td>2300.0</td></tr><tr><td>3</td><td>套</td><td>16.0</td></tr></table><pre>SELECT i.IngredientID, i.Unit, SUM(CAST(oi.Quantity AS bigint) * r.Quantity) AS TheoreticalConsumption
+FROM dbo.SalesOrder AS o
+JOIN dbo.OrderItem AS oi ON oi.OrderID = o.OrderID
+JOIN dbo.Recipe AS r ON r.ProductID = oi.ProductID
+JOIN dbo.Ingredient AS i ON i.IngredientID = r.IngredientID
+WHERE o.Status = &#x27;COMPLETED&#x27;
+  AND o.CompletedAt &gt;= CAST(&#x27;2026-09-09&#x27; AS datetime2(0))
+  AND o.CompletedAt &lt; CAST(&#x27;2026-09-11&#x27; AS datetime2(0))
+GROUP BY i.IngredientID, i.Unit
+ORDER BY i.IngredientID ASC;</pre></section></main></article><article id="q13"><h1>13 2026年9月9日至10日每个有消费的会员最后一笔完成订单是什么？完成时刻相同取订单ID大的。列会员ID、订单ID，按会员ID升序。</h1><main><section><h2>round1 <b>结果一致</b></h2>
+    <p>表 SalesOrder；有消费会员的完成订单按完成时刻降序、订单ID降序取最后一笔。</p><table><tr><th>MemberID</th><th>OrderID</th></tr><tr><td>1</td><td>8</td></tr><tr><td>2</td><td>6</td></tr></table><pre>WITH Ranked AS (SELECT o.MemberID, o.OrderID, ROW_NUMBER() OVER (PARTITION BY o.MemberID ORDER BY o.CompletedAt DESC, o.OrderID DESC) AS rn FROM dbo.SalesOrder AS o WHERE o.Status = &#x27;COMPLETED&#x27; AND o.MemberID IS NOT NULL AND o.CompletedAt &gt;= &#x27;2026-09-09&#x27; AND o.CompletedAt &lt; &#x27;2026-09-11&#x27;) SELECT MemberID, OrderID FROM Ranked WHERE rn = 1 ORDER BY MemberID ASC</pre></section><section><h2>round2 <b>结果一致</b></h2>
+    <p>表：SalesOrder。每行代表一个有消费会员的最后一笔完成订单。只计COMPLETED，按CompletedAt归日，完成时刻相同取订单ID大者。按会员ID升序。</p><table><tr><th>MemberID</th><th>OrderID</th></tr><tr><td>1</td><td>8</td></tr><tr><td>2</td><td>6</td></tr></table><pre>WITH Ranked AS (
+    SELECT o.MemberID, o.OrderID,
+           ROW_NUMBER() OVER (PARTITION BY o.MemberID ORDER BY o.CompletedAt DESC, o.OrderID DESC) AS rn
+    FROM dbo.SalesOrder AS o
+    WHERE o.Status = &#x27;COMPLETED&#x27;
+      AND o.MemberID IS NOT NULL
+      AND o.CompletedAt &gt;= CAST(&#x27;2026-09-09&#x27; AS datetime2(0))
+      AND o.CompletedAt &lt; CAST(&#x27;2026-09-11&#x27; AS datetime2(0))
+)
+SELECT MemberID, OrderID
+FROM Ranked
+WHERE rn = 1
+ORDER BY MemberID ASC;</pre></section></main></article><article id="q14"><h1>14 2026年9月9日至10日每天销量最高的商品有哪些？保留并列第一，列日期、商品ID、杯数，按日期和商品ID升序。</h1><main><section><h2>round1 <b>结果一致</b></h2>
+    <p>表 SalesOrder、OrderItem；按日汇总商品杯数，RANK 保留并列第一。</p><table><tr><th>OrderDate</th><th>ProductID</th><th>Qty</th></tr><tr><td>2026-09-09</td><td>1</td><td>4</td></tr><tr><td>2026-09-10</td><td>1</td><td>3</td></tr><tr><td>2026-09-10</td><td>2</td><td>3</td></tr><tr><td>2026-09-10</td><td>3</td><td>3</td></tr></table><pre>WITH DailyQty AS (SELECT CAST(o.CompletedAt AS date) AS OrderDate, oi.ProductID, SUM(oi.Quantity) AS Qty FROM dbo.SalesOrder AS o JOIN dbo.OrderItem AS oi ON oi.OrderID = o.OrderID WHERE o.Status = &#x27;COMPLETED&#x27; AND o.CompletedAt &gt;= &#x27;2026-09-09&#x27; AND o.CompletedAt &lt; &#x27;2026-09-11&#x27; GROUP BY CAST(o.CompletedAt AS date), oi.ProductID), Ranked AS (SELECT OrderDate, ProductID, Qty, RANK() OVER (PARTITION BY OrderDate ORDER BY Qty DESC) AS rn FROM DailyQty) SELECT OrderDate, ProductID, Qty FROM Ranked WHERE rn = 1 ORDER BY OrderDate ASC, ProductID ASC</pre></section><section><h2>round2 <b>结果一致</b></h2>
+    <p>表：SalesOrder、OrderItem。每行代表某天销量并列第一的商品。只计COMPLETED，按CompletedAt归日，销量含赠品并转bigint，用RANK保留并列第一。按日期和商品ID升序。</p><table><tr><th>SaleDate</th><th>ProductID</th><th>Cups</th></tr><tr><td>2026-09-09</td><td>1</td><td>4</td></tr><tr><td>2026-09-10</td><td>1</td><td>3</td></tr><tr><td>2026-09-10</td><td>2</td><td>3</td></tr><tr><td>2026-09-10</td><td>3</td><td>3</td></tr></table><pre>WITH DailySales AS (
+    SELECT CAST(o.CompletedAt AS date) AS SaleDate, oi.ProductID, SUM(CAST(oi.Quantity AS bigint)) AS Cups
+    FROM dbo.SalesOrder AS o
+    JOIN dbo.OrderItem AS oi ON oi.OrderID = o.OrderID
+    WHERE o.Status = &#x27;COMPLETED&#x27;
+      AND o.CompletedAt &gt;= CAST(&#x27;2026-09-09&#x27; AS datetime2(0))
+      AND o.CompletedAt &lt; CAST(&#x27;2026-09-11&#x27; AS datetime2(0))
+    GROUP BY CAST(o.CompletedAt AS date), oi.ProductID
+), Ranked AS (
+    SELECT SaleDate, ProductID, Cups,
+           RANK() OVER (PARTITION BY SaleDate ORDER BY Cups DESC) AS rnk
+    FROM DailySales
+)
+SELECT SaleDate, ProductID, Cups
+FROM Ranked
+WHERE rnk = 1
+ORDER BY SaleDate ASC, ProductID ASC;</pre></section></main></article><article id="q15"><h1>15 2026年9月9日至11日所有在售商品每天的销量及从9日开始的累计销量是多少？包含零销量日。列商品ID、日期、当日杯数、累计杯数，按商品ID、日期升序。</h1><main><section><h2>round1 <b>结果一致</b></h2>
+    <p>表 Product、SalesOrder、OrderItem；在售商品×9至11日日期网格，零销量补0，窗口累计从9日开始。</p><table><tr><th>ProductID</th><th>OrderDate</th><th>DailyQty</th><th>CumulativeQty</th></tr><tr><td>1</td><td>2026-09-09</td><td>4</td><td>4</td></tr><tr><td>1</td><td>2026-09-10</td><td>3</td><td>7</td></tr><tr><td>1</td><td>2026-09-11</td><td>0</td><td>7</td></tr><tr><td>2</td><td>2026-09-09</td><td>1</td><td>1</td></tr><tr><td>2</td><td>2026-09-10</td><td>3</td><td>4</td></tr><tr><td>2</td><td>2026-09-11</td><td>0</td><td>4</td></tr><tr><td>3</td><td>2026-09-09</td><td>2</td><td>2</td></tr><tr><td>3</td><td>2026-09-10</td><td>3</td><td>5</td></tr><tr><td>3</td><td>2026-09-11</td><td>0</td><td>5</td></tr><tr><td>4</td><td>2026-09-09</td><td>0</td><td>0</td></tr><tr><td>4</td><td>2026-09-10</td><td>0</td><td>0</td></tr><tr><td>4</td><td>2026-09-11</td><td>1</td><td>1</td></tr></table><pre>WITH Dates AS (SELECT CAST(&#x27;2026-09-09&#x27; AS date) AS OrderDate UNION ALL SELECT CAST(&#x27;2026-09-10&#x27; AS date) UNION ALL SELECT CAST(&#x27;2026-09-11&#x27; AS date)), DailyQty AS (SELECT CAST(o.CompletedAt AS date) AS OrderDate, oi.ProductID, SUM(oi.Quantity) AS Qty FROM dbo.SalesOrder AS o JOIN dbo.OrderItem AS oi ON oi.OrderID = o.OrderID WHERE o.Status = &#x27;COMPLETED&#x27; AND o.CompletedAt &gt;= &#x27;2026-09-09&#x27; AND o.CompletedAt &lt; &#x27;2026-09-12&#x27; GROUP BY CAST(o.CompletedAt AS date), oi.ProductID), Grid AS (SELECT p.ProductID, d.OrderDate, COALESCE(q.Qty, 0) AS Qty FROM dbo.Product AS p CROSS JOIN Dates AS d LEFT JOIN DailyQty AS q ON q.ProductID = p.ProductID AND q.OrderDate = d.OrderDate WHERE p.IsActive = 1) SELECT ProductID, OrderDate, Qty AS DailyQty, SUM(Qty) OVER (PARTITION BY ProductID ORDER BY OrderDate ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS CumulativeQty FROM Grid ORDER BY ProductID ASC, OrderDate ASC</pre></section><section><h2>round2 <b>结果一致</b></h2>
+    <p>表：Product、SalesOrder、OrderItem，动态生成日期。每行代表一款在售商品在2026-09-09至11中的一天，包含零销量日。只计COMPLETED，按CompletedAt归日，销量含赠品并转bigint，累计从9日开始。按商品ID、日期升序。</p><table><tr><th>ProductID</th><th>SaleDate</th><th>DailyCups</th><th>CumulativeCups</th></tr><tr><td>1</td><td>2026-09-09</td><td>4</td><td>4</td></tr><tr><td>1</td><td>2026-09-10</td><td>3</td><td>7</td></tr><tr><td>1</td><td>2026-09-11</td><td>0</td><td>7</td></tr><tr><td>2</td><td>2026-09-09</td><td>1</td><td>1</td></tr><tr><td>2</td><td>2026-09-10</td><td>3</td><td>4</td></tr><tr><td>2</td><td>2026-09-11</td><td>0</td><td>4</td></tr><tr><td>3</td><td>2026-09-09</td><td>2</td><td>2</td></tr><tr><td>3</td><td>2026-09-10</td><td>3</td><td>5</td></tr><tr><td>3</td><td>2026-09-11</td><td>0</td><td>5</td></tr><tr><td>4</td><td>2026-09-09</td><td>0</td><td>0</td></tr><tr><td>4</td><td>2026-09-10</td><td>0</td><td>0</td></tr><tr><td>4</td><td>2026-09-11</td><td>1</td><td>1</td></tr></table><pre>WITH Dates AS (
+    SELECT CAST(&#x27;2026-09-09&#x27; AS date) AS SaleDate
+    UNION ALL
+    SELECT DATEADD(day, 1, SaleDate)
+    FROM Dates
+    WHERE SaleDate &lt; CAST(&#x27;2026-09-11&#x27; AS date)
+), DailySales AS (
+    SELECT CAST(o.CompletedAt AS date) AS SaleDate, oi.ProductID, SUM(CAST(oi.Quantity AS bigint)) AS Cups
+    FROM dbo.SalesOrder AS o
+    JOIN dbo.OrderItem AS oi ON oi.OrderID = o.OrderID
+    WHERE o.Status = &#x27;COMPLETED&#x27;
+      AND o.CompletedAt &gt;= CAST(&#x27;2026-09-09&#x27; AS datetime2(0))
+      AND o.CompletedAt &lt; CAST(&#x27;2026-09-12&#x27; AS datetime2(0))
+    GROUP BY CAST(o.CompletedAt AS date), oi.ProductID
+), ProductDates AS (
+    SELECT p.ProductID, d.SaleDate
+    FROM dbo.Product AS p
+    CROSS JOIN Dates AS d
+    WHERE p.IsActive = 1
+)
+SELECT pd.ProductID, pd.SaleDate, COALESCE(ds.Cups, 0) AS DailyCups,
+       SUM(COALESCE(ds.Cups, 0)) OVER (PARTITION BY pd.ProductID ORDER BY pd.SaleDate ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS CumulativeCups
+FROM ProductDates AS pd
+LEFT JOIN DailySales AS ds ON ds.ProductID = pd.ProductID AND ds.SaleDate = pd.SaleDate
+ORDER BY pd.ProductID ASC, pd.SaleDate ASC;</pre></section></main></article></body></html>

@@ -1,0 +1,1 @@
+SELECT m.MemberID, COUNT(o.OrderID) AS CompletedOrders, COALESCE(SUM(o.Payable), 0) AS TotalSpend FROM dbo.Member AS m LEFT JOIN dbo.SalesOrder AS o ON o.MemberID = m.MemberID AND o.Status = 'COMPLETED' AND o.CompletedAt >= '2026-09-09' AND o.CompletedAt < '2026-09-11' GROUP BY m.MemberID ORDER BY m.MemberID ASC

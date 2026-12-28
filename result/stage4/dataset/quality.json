@@ -1,0 +1,95 @@
+{
+  "orders": {
+    "COMPLETED": 6721,
+    "CANCELLED": 265
+  },
+  "lines": 10646,
+  "cups": 10930,
+  "stock_rows": 810,
+  "zero_rows": 3,
+  "daily_sales": {
+    "workday": {
+      "days": 60,
+      "average": 106.72
+    },
+    "holiday": {
+      "days": 7,
+      "average": 175.71
+    },
+    "weekend": {
+      "days": 23,
+      "average": 143.35
+    }
+  },
+  "product_sales": [
+    {
+      "id": 1,
+      "cups": 2146,
+      "zeros": 0
+    },
+    {
+      "id": 2,
+      "cups": 1241,
+      "zeros": 0
+    },
+    {
+      "id": 3,
+      "cups": 1442,
+      "zeros": 0
+    },
+    {
+      "id": 4,
+      "cups": 917,
+      "zeros": 0
+    },
+    {
+      "id": 5,
+      "cups": 329,
+      "zeros": 3
+    },
+    {
+      "id": 6,
+      "cups": 998,
+      "zeros": 0
+    },
+    {
+      "id": 7,
+      "cups": 757,
+      "zeros": 0
+    },
+    {
+      "id": 8,
+      "cups": 1836,
+      "zeros": 0
+    },
+    {
+      "id": 9,
+      "cups": 1264,
+      "zeros": 0
+    }
+  ],
+  "train": {
+    "start": "2026-09-29",
+    "end": "2026-12-09",
+    "rows": 648,
+    "cups": 8668
+  },
+  "test": {
+    "start": "2026-12-10",
+    "end": "2026-12-27",
+    "rows": 162,
+    "cups": 2262
+  },
+  "database": "TeaShopTest_W15_20261227",
+  "seed": 20261228,
+  "rows": 810,
+  "checks": "PASS",
+  "sha256": {
+    "full_dataset": "666f0cee783c2c750a1ada8f68aba51eb45f66b6a9976d447ac0846ed19abb1c",
+    "order_lines": "fab02d633d1163cce2d2b0ed2ec039958c6eaaec5a63e79610ec9d9d42d1a9ff",
+    "daily_stock": "33b149e19ac0cedf544941d1b5421ad55ad08ce49124bbe5bc9d1510b314c394",
+    "recipes": "b0421f47966325910db78d1e3da83d42fbfd590109cec7ce967428d455af7dd0",
+    "train": "bcbe56c364bfc47091aee1214dc8e10507b5af4a9c173ce703171d354bdf9ca1",
+    "test": "51d6ae8f63e994a6de8c9cf1e3ffd8109df4ca11dd1f19a98c6c67d087849a74"
+  }
+}

@@ -1,0 +1,1 @@
+SELECT i.IngredientID, i.IngredientName, i.Unit, s.OnHand - s.Reserved AS AvailableQty FROM dbo.Stock AS s JOIN dbo.Ingredient AS i ON i.IngredientID = s.IngredientID ORDER BY i.IngredientID ASC

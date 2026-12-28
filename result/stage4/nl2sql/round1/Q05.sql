@@ -1,0 +1,1 @@
+SELECT CAST(o.CompletedAt AS date) AS OrderDate, COUNT(*) AS OrderCount, SUM(o.Payable) AS Revenue FROM dbo.SalesOrder AS o WHERE o.Status = 'COMPLETED' AND o.CompletedAt >= '2026-09-09' AND o.CompletedAt < '2026-09-11' GROUP BY CAST(o.CompletedAt AS date) ORDER BY OrderDate ASC

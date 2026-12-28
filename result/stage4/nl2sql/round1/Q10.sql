@@ -1,0 +1,1 @@
+WITH Completed AS (SELECT o.OrderID, o.Payable FROM dbo.SalesOrder AS o WHERE o.Status = 'COMPLETED' AND o.CompletedAt >= '2026-09-09' AND o.CompletedAt < '2026-09-11'), AvgPayable AS (SELECT AVG(Payable) AS AvgValue FROM Completed) SELECT c.OrderID, c.Payable FROM Completed AS c CROSS JOIN AvgPayable AS a WHERE c.Payable > a.AvgValue ORDER BY c.OrderID ASC

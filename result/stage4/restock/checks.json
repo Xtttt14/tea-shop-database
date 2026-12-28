@@ -1,0 +1,153 @@
+{
+  "database": "TeaShopTest_W15_20261227",
+  "date": "2026-12-28",
+  "replay": false,
+  "eligible": [
+    3,
+    1
+  ],
+  "selected": 3,
+  "incomplete_excluded": true,
+  "rejected": [
+    {
+      "attempt": 1,
+      "code": 57702,
+      "unchanged": true
+    },
+    {
+      "attempt": 2,
+      "code": 57703,
+      "unchanged": true
+    },
+    {
+      "attempt": 3,
+      "code": 57309,
+      "unchanged": true
+    }
+  ],
+  "concurrent": [
+    {
+      "AttemptID": 4,
+      "RunID": 3,
+      "RestockID": 2,
+      "Status": "RECEIVED",
+      "Changed": true
+    },
+    {
+      "AttemptID": 4,
+      "RunID": 3,
+      "RestockID": 2,
+      "Status": "RECEIVED",
+      "Changed": false
+    }
+  ],
+  "repeat_unchanged": true,
+  "received": 6,
+  "skipped": 3,
+  "before": {
+    "app.Restock": 0,
+    "app.RestockLine": 0,
+    "dbo.StockMovement": 26489,
+    "app.StockAudit": 814,
+    "stock": [
+      [
+        1,
+        "4320.000",
+        "0.000"
+      ],
+      [
+        2,
+        "3340.000",
+        "0.000"
+      ],
+      [
+        3,
+        "863.000",
+        "0.000"
+      ],
+      [
+        4,
+        "8540.000",
+        "0.000"
+      ],
+      [
+        5,
+        "4080.000",
+        "0.000"
+      ],
+      [
+        6,
+        "90.000",
+        "0.000"
+      ],
+      [
+        7,
+        "3225.000",
+        "0.000"
+      ],
+      [
+        8,
+        "1020.000",
+        "0.000"
+      ],
+      [
+        9,
+        "780.000",
+        "0.000"
+      ]
+    ]
+  },
+  "after": {
+    "app.Restock": 1,
+    "app.RestockLine": 6,
+    "dbo.StockMovement": 26495,
+    "app.StockAudit": 820,
+    "stock": [
+      [
+        1,
+        "16040.000",
+        "0.000"
+      ],
+      [
+        2,
+        "13110.000",
+        "0.000"
+      ],
+      [
+        3,
+        "863.000",
+        "0.000"
+      ],
+      [
+        4,
+        "8540.000",
+        "0.000"
+      ],
+      [
+        5,
+        "9480.000",
+        "0.000"
+      ],
+      [
+        6,
+        "1095.000",
+        "0.000"
+      ],
+      [
+        7,
+        "3225.000",
+        "0.000"
+      ],
+      [
+        8,
+        "1590.000",
+        "0.000"
+      ],
+      [
+        9,
+        "860.000",
+        "0.000"
+      ]
+    ]
+  }
+}
