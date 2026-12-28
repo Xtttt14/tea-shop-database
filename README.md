@@ -35,7 +35,7 @@ $py = 'analysis/prediction/.venv/Scripts/python.exe'
 | 11 | 库存审计与订单完成触发器、排名、累计、移动平均 | [窗口函数](sql/stage3/window_query.sql)、[触发器](sql/stage3/trigger.sql) |
 | 12 | 递归层级查询、订单和补货事务、回滚与重复操作 | [递归查询](sql/stage3/recursive_query.sql)、[第三阶段报告](docs/stage3_report.md#第-12-周-层级与业务事务) |
 | 13 | 两会话锁等待、隔离级别、死锁、统一加锁顺序与库存竞争 | [重放说明](sql/stage3/README.md#重放第-1013-周)、[第三阶段结果](result/stage3/README.md) |
-| 14 | DeepSeek 自然语言转 SQL、两轮执行与空日复测 | [复现说明](analysis/nl2sql/README.md)、[实验分析](result/stage4/nl2sql/README.md)、[逐题对照](result/stage4/nl2sql/comparison.html) |
+| 14 | DeepSeek 自然语言转 SQL、两轮执行与结果核对 | [复现说明](analysis/nl2sql/README.md)、[实验分析](result/stage4/nl2sql/README.md)、[逐题对照](result/stage4/nl2sql/comparison.html) |
 | 15 | 90 天合成订单、商品日销量及时间划分 | [生成与复现](analysis/dataset/README.md)、[数据说明](result/stage4/dataset/README.md)、[质量检查](result/stage4/dataset/quality.json) |
 | 16 | 按商品线性回归、次日预测写回及原料建议 | [复现与结构图](analysis/prediction/README.md)、[实测报告](result/stage4/prediction/README.md)、[交互图表](result/stage4/prediction/forecast.html) |
 | 17 | 预测驱动补货、回滚反馈与并发去重 | [补货事务](sql/stage4/restock_transaction.sql)、[实测证据](result/stage4/restock/README.md)、[阶段报告](docs/stage4_report.md) |

@@ -22,11 +22,9 @@ def panel(folder, n, raw, result):
         rows = "".join("<tr>" + "".join(f"<td>{escape(str(v))}</td>" for v in row)
                        + "</tr>" for row in result["rows"])
         table = f"<table><tr>{head}</tr>{rows}</table>"
-    if n == 5 and (folder/"empty_day.json").is_file():
-        extra = json.loads(read(folder/"empty_day.json"))["queries"]["05"]
-        table += "<p>追加测试 · 9 月 10 日没有完成订单</p>"
-        table += "<strong>" + ("符合预期" if extra["match"] else "未通过") + "</strong>　"
-        table += escape(str(extra.get("rows", extra.get("error"))))
+    if not result["match"]:
+        table += "<p>预期结果（按题目列顺序）</p><pre>" + escape(
+            json.dumps(result["expected"], ensure_ascii=False)) + "</pre>"
     return f"""<section><h2>{folder.name} <b>{status}</b></h2>
     <p>{escape(raw['note'])}</p>{table}<pre>{escape(sql)}</pre></section>"""
 
@@ -35,8 +33,13 @@ def build(root):
     questions = read(HERE/"questions.txt").splitlines()
     rounds = []
     for folder in (root/"round1", root/"round2"):
+        if folder.name == "round2" and not (folder/"results.json").exists():
+            continue
         raw = json.loads(read(folder/"raw.txt"))["questions"]
         data = json.loads(read(folder/"results.json"))
+        expected = json.loads(read(HERE/"expected.json"))
+        if {k: v["expected"] for k, v in data["queries"].items()} != expected:
+            raise ValueError(f"Re-evaluate {folder} with the current expected.json")
         rounds.append((folder, raw, data["queries"]))
     nav = "".join(f'<a href="#q{i:02}">{i:02}</a>' for i in range(1, 16))
     pages = []
@@ -50,7 +53,7 @@ body{background:#f2f5f2;color:#163929;max-width:1500px;margin:32px auto;padding:
 header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #acc5bd;padding-bottom:16px}
 a{display:inline-block;text-decoration:none;color:#196552;padding:4px 9px}
 a:hover{background:#cfe6dc}article{display:none}article:target,body:not(:has(:target)) #q01{display:block}
-h1{font-size:23px;margin:22px 0}main{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+h1{font-size:23px;margin:22px 0}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:22px}
 section{background:white;border:1px solid #d7e2db;padding:22px;min-width:0;border-radius:12px}
 h2{margin:0;font:700 19px/1.5 Consolas}b{float:right;color:#167355;font:600 15px "Microsoft YaHei"}
 p{font-size:15px;color:#426256}table{width:100%;border-collapse:collapse;font:15px/1.6 Consolas,"Microsoft YaHei"}
