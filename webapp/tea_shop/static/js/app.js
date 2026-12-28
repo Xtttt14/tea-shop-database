@@ -16,6 +16,7 @@ async function api(path,method='GET',body,key){
 }
 function header(){
   const a=state.actor;
+  updateAssistant(a);
   $('#identity').innerHTML=a?`<strong>${esc(a.name)}</strong><span class="badge">${a.kind==='CUSTOMER'?'会员':can('MANAGE')?'店长':'店员'}</span><button class="quiet" data-action="logout">退出</button>`:'<small>欢迎，今天喝点什么？</small><button data-view="welcome">选择登录入口</button>';
   const links=[['menu',can('CASHIER')?'柜台点单':'今日菜单']];
   if(a&&(a.kind==='CUSTOMER'||can('CASHIER')))links.push(['orders',a.kind==='CUSTOMER'?'我的订单':'门店订单']);

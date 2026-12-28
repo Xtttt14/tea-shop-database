@@ -4,6 +4,8 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#193c32"><title>茶序 · 门店</title>
   <link rel="stylesheet" href="{{ url_for('static',filename='css/app.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static',filename='css/assistant.css') }}">
+  <script defer src="{{ url_for('static',filename='js/assistant.js') }}"></script>
   <script defer src="{{ url_for('static',filename='js/app.js') }}"></script>
   <script defer src="{{ url_for('static',filename='js/maintenance.js') }}"></script>
   <script defer src="{{ url_for('static',filename='js/stage3.js') }}"></script>
@@ -21,6 +23,23 @@
     <section id="content" aria-live="polite"><p class="empty">正在准备今日菜单…</p></section>
     <footer>茶有次序，事有始终。<span>商品 · 订单 · 制作 · 交付</span></footer>
   </main>
+  <div id="ask" hidden>
+    <section id="ask-panel" role="dialog" aria-label="茶序问数" hidden>
+      <div class="ask-head"><strong>茶序问数</strong><span>只读查询</span>
+        <button type="button" id="ask-clear">清空</button>
+        <button type="button" id="ask-close" aria-label="收起查询窗口">×</button>
+      </div>
+      <div id="ask-log" role="log" aria-live="polite"></div>
+      <form id="ask-form">
+        <div><input id="ask-text" aria-label="门店数据问题" placeholder="输入你想查的门店数据…" maxlength="240" autocomplete="off" required>
+          <button aria-label="发送问题" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button></div>
+        <small>问题将发送至 DeepSeek，请勿输入个人信息</small>
+      </form>
+    </section>
+    <button type="button" id="ask-open" title="茶序问数" aria-label="打开门店查询" aria-expanded="false" aria-controls="ask-panel">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 1 0 0 26h12a1 1 0 0 0 1-1V16A13 13 0 0 0 16 3Z"/><path fill="#14604c" d="M9 19Q8 10 23 9q-1 14-12 12l8-8Z"/></svg>
+    </button>
+  </div>
   <dialog id="dialog"><div id="dialog-content"></div></dialog>
 </body>
 </html>

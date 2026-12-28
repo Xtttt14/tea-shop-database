@@ -1,5 +1,5 @@
 from flask import Blueprint, request, session, render_template
-from . import services, admin, queries
+from . import services, admin, queries, assistant
 from .security import actor, csrf_token
 from .errors import require
 
@@ -92,6 +92,11 @@ def reconcile(oid):
 @bp.get('/api/me/points')
 def points():
     return queries.points(actor())
+
+
+@bp.post('/api/staff/ask')
+def ask():
+    return assistant.ask(actor(), body())
 
 
 @bp.post('/api/staff/orders')
