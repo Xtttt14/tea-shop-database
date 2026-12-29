@@ -8,7 +8,7 @@ from tea_shop.db import base_connection
 
 load_env()
 root=Path(__file__).resolve().parents[1]
-out=root/'docs/diagrams'
+out=root/'docs/stage2/diagrams'
 out.mkdir(parents=True,exist_ok=True)
 conn=pyodbc.connect(base_connection(),autocommit=True)
 try:

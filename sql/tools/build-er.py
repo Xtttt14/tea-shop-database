@@ -5,7 +5,7 @@ import html
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / 'docs' / 'diagrams'
+OUT = ROOT / 'docs' / 'stage2' / 'diagrams'
 
 def split_columns(body):
     return re.split(r',\s*(?![^()]*\))', body)
@@ -185,7 +185,7 @@ if __name__ == '__main__':
 
 | 问题 | 处置 |
 | --- | --- |
-| 第五周已重做模型与清单 | 使用week5目录为权威基准，本页迁移前图只作历史对照；完整I01—I12处置见design/issues.md |
+| 第五周已重做模型与清单 | 使用design目录为权威基准，本页迁移前图只作历史对照；完整I01—I12处置见design/issues.md |
 | PointExchange重复券归属/规则，单列FK允许矛盾 | 分解为事件+已有会员券；旧表归档，联接视图兼容读取 |
 | 计算列、历史快照、跨表汇总被笼统视为同种冗余 | 分别说明时间语义、计算FD与事务维护成本 |
 | WalletLedger/PointLedger等保留持有人冗余 | 明确为约束债务，后续统一事务入口校验；不冒称完全3NF |
@@ -204,7 +204,7 @@ if __name__ == '__main__':
 '''+new+'''
 ```
 
-完整规范化证明见[第六周报告](../result/stage2/design/normalization.md)，字段变更见[v1.0字典](data-dictionary-v1.md)。图形可由`python sql/tools/build-er.py`离线重建。
+完整规范化证明见[第六周报告](normalization.md)，字段变更见[v1.0字典](data-dictionary-v1.md)。图形可由`python sql/tools/build-er.py`离线重建。
 '''
-    (ROOT/'docs/er-model.md').write_text(doc,encoding='utf-8')
+    (ROOT/'docs/stage2/er-model.md').write_text(doc,encoding='utf-8')
     print(f'Generated 20 entities per version; FK relationships: {oe} -> {ne}')

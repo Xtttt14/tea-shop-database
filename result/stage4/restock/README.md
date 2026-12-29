@@ -30,7 +30,7 @@
 
 ## 复现
 
-已有实验库可直接运行只读查询。完整验收请在仓库根目录按[阶段报告](../../../docs/stage4_report.md)使用新的临时库重放。若已单独准备好第 16 周的新库，可执行以下命令。此命令会实际改变该实验库的库存，每个新库只运行一次。
+已有实验库可直接运行只读查询。完整验收请在仓库根目录按[阶段报告](../../../docs/stage4/report.md)使用新的临时库重放。若已单独准备好第 16 周的新库，可执行以下命令。此命令会实际改变该实验库的库存，每个新库只运行一次。
 
 ```powershell
 analysis/prediction/.venv/Scripts/python.exe analysis/restock/verify.py --database TeaShopTest_W15_Replay01 --replay

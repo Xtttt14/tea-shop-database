@@ -10,8 +10,8 @@ import json
 import re
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / 'docs/design'
-DIA = ROOT / 'docs/diagrams'
+OUT = ROOT / 'docs/stage2/design'
+DIA = ROOT / 'docs/stage2/diagrams'
 OUT.mkdir(parents=True, exist_ok=True)
 DIA.mkdir(parents=True, exist_ok=True)
 schema = (ROOT / 'sql/01-schema.sql').read_text(encoding='utf-8-sig')
@@ -253,7 +253,7 @@ for i,(p,c,f,opt) in enumerate(edges,1):
     null='可空FK' if opt else '非空FK'
     unique='；该外键即子PK' if one_child(p,c,f) else '；子FK非全局唯一'
     maximum='0..1' if one_child(p,c,f) else '0..3' if i==26 else '0..2' if i==27 else '0..N'
-    rel.append(f'| R{i:02} | {names[i-1]} | {p}.({parent_cols}) ← {c}.({f}) | {"0..1" if opt else "1..1"} | {maximum} | D：[{c} DDL](../../sql/01-schema.sql#L{start})，{null}{unique}。{conditions[i]} |')
+    rel.append(f'| R{i:02} | {names[i-1]} | {p}.({parent_cols}) ← {c}.({f}) | {"0..1" if opt else "1..1"} | {maximum} | D：[{c} DDL](../../../sql/01-schema.sql#L{start})，{null}{unique}。{conditions[i]} |')
 rel += ['', '## 多对多、重复路径与高阶联系', '',
  'Recipe实现Product–Ingredient的M:N，联合主键保留Quantity；StockReservation实现SalesOrder–Ingredient的M:N，联合候选键保留数量与生命周期；MemberCoupon实现Member–Coupon的M:N，但同会员同规则限一张并保留实例状态。OrderItem是订单–商品的关联弱实体，可用多个行号重复同商品，不设(OrderID,ProductID)唯一。', '',
  'SalesOrder既关联Member，又通过复合FK关联MemberCoupon，是两条用途不同的联系。订单头的券与OrderPromotionUsage的券是两条不同路径，不能合并掩盖未校验的一致性。StockMovement与StockReservation都引用Ingredient，但没有直接引用Stock；共用字段名不能创造额外FK。', '',
@@ -268,7 +268,7 @@ for name in tables: entity.append(f'| {name} | {meaning[name][0]} | {meaning[nam
 for name,cols in tables.items():
     start=line_number(schema,f'CREATE TABLE dbo.{name} (')
     entity += ['',f'## {name}：{meaning[name][0]}','',
-      f'依据：[{name}建表](../../sql/01-schema.sql#L{start})。主键 `({",".join(keys[name])})`。']
+      f'依据：[{name}建表](../../../sql/01-schema.sql#L{start})。主键 `({",".join(keys[name])})`。']
     us=unique_sets(name)
     candidates=[u for u in us if not any(set(k.split(','))<set(u.split(',')) for k in [','.join(keys[name])]+us)]
     entity.append('其他最小候选键：'+('；'.join('`('+u+')`' for u in candidates) if candidates else '无其他声明')+'。')
@@ -332,7 +332,7 @@ report={
  'filteredUniqueIndexes':re.findall(r'CREATE UNIQUE INDEX (\w+)',schema),
  'modules':modules,'rules':rule_ids,'issues':[f'I{i:02}' for i in range(1,13)],
  'historicalMetadataSource':str(saved_path.relative_to(ROOT)).replace('\\','/'),
- 'sourceSHA256':{p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in ['sql/01-schema.sql','sql/constraint.sql','docs/business.md','sql/services.sql','sql/cancellation.sql','sql/crud.sql','sql/test.sql','sql/query.sql','sql/view.sql','sql/role.sql','sql/02-seed.sql','sql/migration.sql','sql/tools/build-week5-er.py','sql/week5-audit.sql']},
+ 'sourceSHA256':{p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in ['sql/01-schema.sql','sql/constraint.sql','docs/stage1/business.md','sql/services.sql','sql/cancellation.sql','sql/crud.sql','sql/test.sql','sql/query.sql','sql/view.sql','sql/role.sql','sql/02-seed.sql','sql/migration.sql','sql/tools/build-week5-er.py','sql/week5-audit.sql']},
  'assertions':['20 tables, all columns and 34 FKs match saved v01 SQL Server metadata',
  'all diagram modules partition the 34 relationship IDs exactly once',
  'full and overview diagrams have all 20 entities and 34 edges',

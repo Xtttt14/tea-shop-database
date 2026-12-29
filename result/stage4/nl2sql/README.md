@@ -1,6 +1,6 @@
 # 第 14 周实验 · 自然语言转 SQL
 
-[打开两轮逐题对照页](comparison.html)（下载后用浏览器打开） · [问题清单](../../../analysis/nl2sql/questions.txt) · [脚本与复现](../../../analysis/nl2sql/README.md) · [AI 辅助记录](../../../docs/stage4_ailog.md)
+[打开两轮逐题对照页](comparison.html)（下载后用浏览器打开） · [问题清单](../../../analysis/nl2sql/questions.txt) · [脚本与复现](../../../analysis/nl2sql/README.md) · [AI 辅助记录](../../../docs/stage4/ailog.md)
 
 两轮 SQL 使用[同一套测试数据](../../../analysis/nl2sql/fixture.sql)。9 月 10 日没有完成订单。首轮 Q05 直接按订单分组，漏掉了这一天。第二轮先生成日期，再左连接完成订单，用 COUNT(OrderID) 避免把空行计作一单。
 

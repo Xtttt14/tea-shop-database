@@ -40,7 +40,7 @@ try{
  Run-File $source 'week5-audit.sql' 'v01-week5-audit'
  # Freeze the exact rebuilt week-five checklist used for this run.
  $manifest.week5Files=@{}
- foreach($relative in @('docs/design/entities.md','docs/design/relationships.md','docs/design/rules.md','docs/design/issues.md','docs/design/coverage.json')){
+ foreach($relative in @('docs/stage2/design/entities.md','docs/stage2/design/relationships.md','docs/stage2/design/rules.md','docs/stage2/design/issues.md','docs/stage2/design/coverage.json')){
   $manifest.week5Files[$relative]=(Get-FileHash -LiteralPath (Join-Path $root $relative) -Algorithm SHA256).Hash
  }
  # SQL Server writes the COPY_ONLY backup in its own default data directory.

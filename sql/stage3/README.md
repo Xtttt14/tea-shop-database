@@ -63,4 +63,4 @@ python -m pytest tests -q --junitxml=../result/generated/stage3/web-regression.x
 
 浏览器回归使用可写的独立演示副本。启动应用后运行 `python tests/browser_flow.py`。可以设置 `TEA_BROWSER_URL`、`TEA_DEMO_PASSWORD` 和 `TEA_BROWSER_OUTPUT` 指定测试环境。
 
-交付报告见 [第三阶段报告](../../docs/stage3_report.md)，组内分工见 [分工表](../../docs/stage3_team.md)，AI 辅助过程见 [AI 记录](../../docs/stage3_ailog.md)。
+交付报告见 [第三阶段报告](../../docs/stage3/report.md)，组内分工见 [分工表](../../docs/stage3/team.md)，AI 辅助过程见 [AI 记录](../../docs/stage3/ailog.md)。

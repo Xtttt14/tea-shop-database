@@ -42,4 +42,4 @@
 
 ## 4. 应用升级与部署结果
 
-[v2精简升级](../../../archive/stage2/application/v2/upgrade.json)记录备份校验、删除5字段和20业务表全行保持；[v3部署](../application/evidence/deployment.json)记录当前原子库存过程安装、8个旧过程移除和20业务表保持。[v3最终核验](../application/evidence/final-check.json)记录当前身份/过程与库存、积分、金额对账。两次应用部署不替代第六周迁移回归。
+[v2精简升级](../history/application/v2/upgrade.json)记录备份校验、删除5字段和20业务表全行保持；[v3部署](../application/evidence/deployment.json)记录当前原子库存过程安装、8个旧过程移除和20业务表保持。[v3最终核验](../application/evidence/final-check.json)记录当前身份/过程与库存、积分、金额对账。两次应用部署不替代第六周迁移回归。

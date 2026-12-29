@@ -13,7 +13,7 @@ browser=json.loads((out/'browser/results.json').read_text(encoding='utf-8'))
 assert browser['status']=='PASSED' and not browser['javascript_errors']
 assert 'PASSED' in (out/'app-reconciliation.txt').read_text(encoding='utf-8-sig')
 paths=[]
-for directory in ('webapp','sql/app','docs/application','docs/design','docs/diagrams'):
+for directory in ('webapp','sql/app','docs/stage2/application','docs/stage2/design','docs/stage2/diagrams'):
     for path in (root/directory).rglob('*'):
         if path.is_file() and path.suffix in ('.py','.html','.css','.js','.sql','.md','.txt','.svg','.mmd','.json') and not any(
             part.startswith('.') or part in ('logs','__pycache__') for part in path.relative_to(root/directory).parts):

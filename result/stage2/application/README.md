@@ -16,7 +16,7 @@
 
 订单状态：PENDING→PAID→MAKING→READY→COMPLETED。下单预留，制作消耗现存并写SALE流水，完成才发分。CANCELLED与退款分支须检查支付及制作状态；制作后拒绝顾客取消。
 
-详细操作、账号、安装及启动见[应用手册](../../../docs/application/manual.md)，输入/输出及校验见[接口合同](../../../docs/application/api.md)。浏览器步骤的实际订单编号见[results.json](evidence/browser/results.json)，不用示例编号代替真实运行记录。
+详细操作、账号、安装及启动见[应用手册](../../../docs/stage2/application/manual.md)，输入/输出及校验见[接口合同](../../../docs/stage2/application/api.md)。浏览器步骤的实际订单编号见[results.json](evidence/browser/results.json)，不用示例编号代替真实运行记录。
 
 ## 2. 角色权限差异
 
@@ -80,12 +80,12 @@
 
 ### 响应、日志与异常处理结果
 
-[v2的8组真实HTTP样例](../../../archive/stage2/application/v2/responses.json)及[脱敏日志](../../../archive/stage2/application/v2/response-logs.txt)保留成功和出错反馈，按request_id关联。它们只证明v2样例，不冒充v3新导出。当前异常实现见[统一处理](../../../webapp/tea_shop/__init__.py)和[数据库错误分类](../../../webapp/tea_shop/database_errors.py)。
+[v2的8组真实HTTP样例](../history/application/v2/responses.json)及[脱敏日志](../history/application/v2/response-logs.txt)保留成功和出错反馈，按request_id关联。它们只证明v2样例，不冒充v3新导出。当前异常实现见[统一处理](../../../webapp/tea_shop/__init__.py)和[数据库错误分类](../../../webapp/tea_shop/database_errors.py)。
 
 参数化访问由固定注册表加占位符绑定完成。业务、数据库、HTTP和未知异常统一反馈code/message/request_id；不返回原始SQL/连接/堆栈。日志区分约束、事务、超时和连接失败，脱敏保存定位信息。密码、连接串、手机号及原始SQL参数不进入样例日志。
 
 ## 5. 复现与证据边界
 
-[验收复现](../../../README.md#验收复现)提供当前测试命令，第二阶段独立连接配置参见[应用手册](../../../docs/application/manual.md)。浏览器测试会在目标应用生成模拟订单，pytest 会创建独立测试库。
+[验收复现](../../../README.md#验收复现)提供当前测试命令，第二阶段独立连接配置参见[应用手册](../../../docs/stage2/application/manual.md)。浏览器测试会在目标应用生成模拟订单，pytest 会创建独立测试库。
 
-本次整理后的说明文件哈希见[整理清单](../organization-manifest.json)，不更新旧测试批次的哈希以假装文档在当时已存在。后续补充的AI辅助过程见[第二阶段AI使用记录](../../../docs/stage2_ailog.md)；该记录于2026-10-28整理，不属于10月21日的原始验收文件。
+本次整理后的说明文件哈希见[整理清单](../organization-manifest.json)，不更新旧测试批次的哈希以假装文档在当时已存在。后续补充的AI辅助过程见[第二阶段AI使用记录](../../../docs/stage2/ailog.md)；该记录于2026-10-28整理，不属于10月21日的原始验收文件。
